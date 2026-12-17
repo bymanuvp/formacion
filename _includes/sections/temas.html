@@ -1,0 +1,42 @@
+<section  class="view active stack">
+      <div class="sec-head">
+        <span class="badge badge-sust">Modo Lectura · Temario Íntegro</span>
+        <h2>Temas Completos (Sostenibilidad &amp; Digitalización)</h2>
+        <p>Elige un tema, ajusta el tamaño de letra, navega por el índice lateral y márcalo como leído.</p>
+      </div>
+
+      <div class="reader-toolbar">
+        <div class="reader-tabs" role="tablist">
+          <button id="rtab-sost1" class="reader-tab" onclick="renderFullTopic('sost1')">Sostenibilidad T1</button>
+          <button id="rtab-sost2" class="reader-tab" onclick="renderFullTopic('sost2')">Sostenibilidad T2</button>
+          <button id="rtab-dig1" class="reader-tab" onclick="renderFullTopic('dig1')">Digitalización T1</button>
+          <button id="rtab-dig2" class="reader-tab" onclick="renderFullTopic('dig2')">Digitalización T2</button>
+        </div>
+
+        <div class="row">
+          <div class="font-ctrl" aria-label="Tamaño de fuente">
+            <button onclick="changeFontSize(-1)" title="Reducir texto">A-</button>
+            <button onclick="changeFontSize(0)" title="Texto normal">A</button>
+            <button onclick="changeFontSize(1)" title="Aumentar texto">A+</button>
+          </div>
+          <button id="reader-read-btn" class="btn btn-outline btn-sm read-done-btn" onclick="toggleMarkRead(currentTopicId)">Marcar como leído</button>
+        </div>
+      </div>
+
+      <div class="reader-layout">
+        <aside class="bento bento-pad reader-toc-card">
+          <button class="toc-toggle-btn" onclick="toggleToc()">
+            <span>Índice de contenidos</span>
+            <svg id="toc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul id="reader-toc" class="toc-list"></ul>
+          <div class="stack-sm" style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--border);">
+            <button class="btn btn-outline btn-sm" onclick="jumpFromReader('summary')">Ver Resumen</button>
+            <button class="btn btn-outline btn-sm" onclick="jumpFromReader('svg')">Ver Esquema SVG</button>
+            <button id="reader-jump-quiz" class="btn btn-sust btn-sm" onclick="jumpFromReader('quiz')">Ir al Test (15 preg.)</button>
+          </div>
+        </aside>
+
+        <article id="reader-content" class="bento bento-pad reader-prose" style="font-size:16px;"></article>
+      </div>
+    </section>

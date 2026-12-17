@@ -1,0 +1,108 @@
+<section  class="view active stack">
+      <div class="sec-head">
+        <span class="badge badge-sust">Temario Esquematizado</span>
+        <h2>Resúmenes por Temas</h2>
+        <p>Guías rápidas con tablas comparativas, claves de examen, buscador y acceso directo al tema completo y al test.</p>
+      </div>
+
+      <div class="bento bento-pad stack-sm">
+        <div class="row">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="sum-search" class="search-input" type="text" oninput="filterSummaries()" placeholder="Buscar en apuntes (ej: CSRD, Alcance 3, EMAS, IT/OT, Zero Trust, SaaS, 5G)..." />
+          </div>
+          <div class="row">
+            <button class="btn btn-primary btn-sm sum-filter" data-filter="all" onclick="setSumFilter('all')">Todos</button>
+            <button class="btn btn-outline btn-sm sum-filter" data-filter="sust" onclick="setSumFilter('sust')">Sostenibilidad</button>
+            <button class="btn btn-outline btn-sm sum-filter" data-filter="digi" onclick="setSumFilter('digi')">Digitalización</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOST T1 -->
+      <article id="res-sost1" data-mod="sust" class="summary-article bento bento-pad border-top-sust stack">
+        <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:0.85rem;">
+          <div>
+            <span class="badge badge-sust">Sostenibilidad · Tema 1</span>
+            <h3>Desarrollo Sostenible, ASG, Agenda 2030 y Marco Normativo</h3>
+          </div>
+          <div class="row">
+            <button class="btn btn-sust-soft btn-sm" onclick="openFullTopic('sost1')">Leer tema completo</button>
+            <button class="btn btn-sust btn-sm" onclick="openQuiz('sost1')">Evaluar Tema (15) →</button>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="sub-card"><h4>A · Ambiental</h4><p>Emisiones GEI, eficiencia energética, renovables, gestión de residuos y huella hídrica.</p></div>
+          <div class="sub-card"><h4>S · Social</h4><p>Condiciones laborales, prevención de riesgos, igualdad salarial, conciliación e impacto local.</p></div>
+          <div class="sub-card"><h4>G · Gobernanza</h4><p>Ética empresarial, transparencia fiscal, anticorrupción, compliance y diversidad directiva.</p></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="callout callout-key"><div class="callout-title">Clave de Examen</div><strong>Brundtland = 1987</strong>, <strong>Pacto Mundial ONU = 2000</strong>, <strong>Agenda 2030 = 2015 (17 ODS)</strong>, <strong>Pacto Verde = 2019</strong>, <strong>Emisiones netas cero UE = 2050</strong>.</div>
+          <div class="callout callout-trap"><div class="callout-title">Concepto Trampa: Greenwashing</div>Marketing engañoso para aparentar sostenibilidad sin respaldo real. La Taxonomía Verde y la CSRD nacen para combatirlo.</div>
+        </div>
+      </article>
+
+      <!-- SOST T2 -->
+      <article id="res-sost2" data-mod="sust" class="summary-article bento bento-pad border-top-sust stack">
+        <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:0.85rem;">
+          <div>
+            <span class="badge badge-sust">Sostenibilidad · Tema 2</span>
+            <h3>Economía Circular, 7R, Huellas Ambientales, ISO 14001 y Ecoetiquetas</h3>
+          </div>
+          <div class="row">
+            <button class="btn btn-sust-soft btn-sm" onclick="openFullTopic('sost2')">Leer tema completo</button>
+            <button class="btn btn-sust btn-sm" onclick="openQuiz('sost2')">Evaluar Tema (15) →</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tipo</th><th>Norma ISO</th><th>Características y ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Tipo I</strong></td><td>ISO 14024</td><td>Certificada por <strong>tercero independiente</strong>. Ej: <em>Ecolabel UE</em>.</td></tr>
+              <tr><td><strong>Tipo II</strong></td><td>ISO 14021</td><td><strong>Autodeclaraciones</strong> del propio fabricante.</td></tr>
+              <tr><td><strong>Tipo III</strong></td><td>ISO 14025</td><td><strong>DAP (Declaración Ambiental de Producto)</strong> cuantitativa verificada.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-2">
+          <div class="callout callout-key"><div class="callout-title">Clave de Examen</div><strong>ISO 14001</strong> (internacional, ciclo PDCA) vs. <strong>EMAS</strong> (europea, exige Declaración Ambiental pública verificada).</div>
+          <div class="callout callout-trap"><div class="callout-title">Concepto Trampa: Huella Hídrica Gris</div>NO es agua reciclada. Es el volumen teórico de agua dulce necesario para <em>diluir los contaminantes</em>.</div>
+        </div>
+      </article>
+
+      <!-- DIGI T1 -->
+      <article id="res-dig1" data-mod="digi" class="summary-article bento bento-pad border-top-digi stack">
+        <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:0.85rem;">
+          <div>
+            <span class="badge badge-digi">Digitalización · Tema 1</span>
+            <h3>Industria 4.0, Convergencia IT/OT, Datos, Metadatos y Procesos</h3>
+          </div>
+          <div class="row">
+            <button class="btn btn-digi-soft btn-sm" onclick="openFullTopic('dig1')">Leer tema completo</button>
+            <button class="btn btn-digi btn-sm" onclick="openQuiz('dig1')">Evaluar Tema (15) →</button>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="callout callout-key-digi"><div class="callout-title">Clave de Examen</div><strong>IT = oficina / datos</strong> (ERP, CRM, Cloud) frente a <strong>OT = planta / control físico</strong> (sensores, PLC, robótica).</div>
+          <div class="callout callout-trap"><div class="callout-title">Concepto Trampa: RPA vs. IA</div>Un bot <strong>RPA</strong> sigue reglas fijas y repetitivas (no "piensa"); solo combinado con <strong>IA/OCR</strong> toma decisiones complejas.</div>
+        </div>
+      </article>
+
+      <!-- DIGI T2 -->
+      <article id="res-dig2" data-mod="digi" class="summary-article bento bento-pad border-top-digi stack">
+        <div class="between" style="border-bottom:1px solid var(--border);padding-bottom:0.85rem;">
+          <div>
+            <span class="badge badge-digi">Digitalización · Tema 2</span>
+            <h3>Tecnologías Habilitadoras Digitales (THD), Cloud, IA y Ciberseguridad</h3>
+          </div>
+          <div class="row">
+            <button class="btn btn-digi-soft btn-sm" onclick="openFullTopic('dig2')">Leer tema completo</button>
+            <button class="btn btn-digi btn-sm" onclick="openQuiz('dig2')">Evaluar Tema (15) →</button>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="callout callout-key-digi"><div class="callout-title">Clave de Examen</div>En <strong>5G</strong>: <strong>eMBB = velocidad</strong>, <strong>URLLC = latencia mínima</strong>, <strong>mMTC = sensores masivos IoT</strong>.</div>
+          <div class="callout callout-trap"><div class="callout-title">Concepto Trampa: Phishing vs. Ransomware</div><strong>Phishing</strong> engaña para robar claves. <strong>Ransomware</strong> cifra archivos para pedir un rescate.</div>
+        </div>
+      </article>
+    </section>

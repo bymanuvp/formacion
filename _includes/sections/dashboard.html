@@ -1,0 +1,112 @@
+<section  class="view active stack">
+      <div class="bento bento-pad hero">
+        <div class="stack-sm">
+          <span class="badge badge-sust" style="align-self:flex-start;">● Sin dependencias · Listo para GitHub Pages</span>
+          <h1>Aprende por módulos: Sostenibilidad &amp; Digitalización</h1>
+          <p>
+            Avanza por lecciones, practica con ejercicios y comprueba lo aprendido con cuestionarios. Tu progreso se guarda en este dispositivo.
+          </p>
+          <div class="row" style="padding-top:0.5rem;">
+            <button class="btn btn-sust" onclick="switchView('modulos')">Explorar módulos</button>
+            <button class="btn btn-sust" onclick="openFullTopic('sost1')">Leer Temas Completos</button>
+            <button class="btn btn-outline" onclick="switchView('resumenes')">Abrir Resúmenes</button>
+            <button class="btn btn-primary" onclick="switchView('quizzes')">Ir a los Quizzes (60)</button>
+            <button class="btn btn-outline" onclick="switchView('flashcards')">Flashcards 3D</button>
+          </div>
+        </div>
+
+        <div class="bento bento-pad stack-sm">
+          <div class="between">
+            <span style="font-size:0.74rem;font-weight:800;text-transform:uppercase;color:var(--text-soft);">Progreso Global</span>
+            <span id="dash-pct" style="font-size:0.95rem;font-weight:800;color:var(--sust-dark);">0%</span>
+          </div>
+          <div class="progress-track"><div id="dash-bar" class="progress-fill"></div></div>
+          <div class="grid grid-3" style="gap:0.55rem;margin-top:0.25rem;">
+            <div class="stat-box">
+              <div id="dash-read" class="stat-val">0/4</div>
+              <div class="stat-lbl">Temas leídos</div>
+            </div>
+            <div class="stat-box">
+              <div id="dash-done" class="stat-val">0/4</div>
+              <div class="stat-lbl">Quizzes hechos</div>
+            </div>
+            <div class="stat-box">
+              <div id="dash-avg" class="stat-val">--</div>
+              <div class="stat-lbl">Nota media</div>
+            </div>
+            <div class="stat-box">
+              <div id="dash-exercises" class="stat-val">0/4</div>
+              <div class="stat-lbl">Ejercicios</div>
+            </div>
+          </div>
+          <button class="btn btn-outline btn-sm" style="margin-top:0.25rem;" onclick="resetAllProgress()">Reiniciar progreso guardado</button>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="bento bento-pad border-top-sust stack-sm" style="justify-content:space-between;">
+          <div class="stack-sm">
+            <div class="between">
+              <span class="badge badge-sust">Módulo 1 · Verde</span>
+              <span style="font-size:0.76rem;color:var(--text-soft);">30 preguntas en 2 quizzes</span>
+            </div>
+            <h2 style="font-size:1.3rem;font-weight:800;">Sostenibilidad Aplicada al Sistema Productivo</h2>
+            <p style="font-size:0.88rem;color:var(--text-muted);">
+              Brundtland (1987), 3 pilares, criterios ASG/ESG, Agenda 2030 y 17 ODS, Pacto Verde Europeo, CSRD, Greenwashing, Economía Circular, 7R, Ecodiseño, ACV, Huellas (Carbono alcances 1-2-3, Hídrica, Ecológica), ISO 14001, EMAS y Ecoetiquetas.
+            </p>
+          </div>
+          <div class="row" style="padding-top:0.5rem;">
+            <button class="btn btn-sust-soft btn-sm" onclick="openFullTopic('sost1')">Leer T1 completo</button>
+            <button class="btn btn-sust-soft btn-sm" onclick="openFullTopic('sost2')">Leer T2 completo</button>
+            <button class="btn btn-outline btn-sm" onclick="openSummary('res-sost1')">Resumen T1</button>
+            <button class="btn btn-outline btn-sm" onclick="openSummary('res-sost2')">Resumen T2</button>
+            <button class="btn btn-sust btn-sm" onclick="openQuiz('sost1')">Quiz T1 (15)</button>
+            <button class="btn btn-sust btn-sm" onclick="openQuiz('sost2')">Quiz T2 (15)</button>
+          </div>
+        </div>
+
+        <div class="bento bento-pad border-top-digi stack-sm" style="justify-content:space-between;">
+          <div class="stack-sm">
+            <div class="between">
+              <span class="badge badge-digi">Módulo 2 · Azul</span>
+              <span style="font-size:0.76rem;color:var(--text-soft);">30 preguntas en 2 quizzes</span>
+            </div>
+            <h2 style="font-size:1.3rem;font-weight:800;">Digitalización Aplicada a los Sectores Productivos</h2>
+            <p style="font-size:0.88rem;color:var(--text-muted);">
+              1.ª a 4.ª Revolución Industrial, Industria 4.0, CPS, convergencia IT/OT, dato vs información vs conocimiento, metadatos, OCR/RPA, gemelos digitales, Cloud/Fog/Edge/Mist, SaaS/PaaS/IaaS, 5G, IoT/IIoT, Big Data (5V), IA/ML/DL, Blockchain y Ciberseguridad.
+            </p>
+          </div>
+          <div class="row" style="padding-top:0.5rem;">
+            <button class="btn btn-digi-soft btn-sm" onclick="openFullTopic('dig1')">Leer T1 completo</button>
+            <button class="btn btn-digi-soft btn-sm" onclick="openFullTopic('dig2')">Leer T2 completo</button>
+            <button class="btn btn-outline btn-sm" onclick="openSummary('res-dig1')">Resumen T1</button>
+            <button class="btn btn-outline btn-sm" onclick="openSummary('res-dig2')">Resumen T2</button>
+            <button class="btn btn-digi btn-sm" onclick="openQuiz('dig1')">Quiz T1 (15)</button>
+            <button class="btn btn-digi btn-sm" onclick="openQuiz('dig2')">Quiz T2 (15)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <button class="bento bento-pad" style="text-align:left;" onclick="openFullTopic('sost1')">
+          <span class="badge badge-sust">Modo Lectura</span>
+          <h3 style="margin-top:0.5rem;font-size:1.05rem;">4 Temas Completos</h3>
+          <p style="font-size:0.82rem;color:var(--text-soft);margin-top:0.25rem;">Índice lateral, ajuste de fuente y marca de leído guardada.</p>
+        </button>
+        <button class="bento bento-pad" style="text-align:left;" onclick="switchView('esquemas')">
+          <span class="badge badge-digi">Infografías</span>
+          <h3 style="margin-top:0.5rem;font-size:1.05rem;">Esquemas SVG</h3>
+          <p style="font-size:0.82rem;color:var(--text-soft);margin-top:0.25rem;">3 Pilares + ASG, Lineal vs Circular 7R y capas Cloud → Mist.</p>
+        </button>
+        <button class="bento bento-pad" style="text-align:left;" onclick="switchView('flashcards')">
+          <span class="badge badge-sust">Active Recall</span>
+          <h3 style="margin-top:0.5rem;font-size:1.05rem;">16 Flashcards 3D</h3>
+          <p style="font-size:0.82rem;color:var(--text-soft);margin-top:0.25rem;">Repasa siglas, normas, fechas y diferencias clave.</p>
+        </button>
+        <button class="bento bento-pad" style="text-align:left;" onclick="switchView('chuleta')">
+          <span class="badge badge-amber">Antitrampas</span>
+          <h3 style="margin-top:0.5rem;font-size:1.05rem;">Chuleta de Examen</h3>
+          <p style="font-size:0.82rem;color:var(--text-soft);margin-top:0.25rem;">Conceptos que más se confunden en preguntas tipo test.</p>
+        </button>
+      </div>
+    </section>

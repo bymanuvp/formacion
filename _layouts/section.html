@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% include site-header.html %}
+<main class="container">
+  {% if page.quiz_id %}
+  <section class="view active stack">
+    <div class="sec-head">
+      <a class="btn btn-outline btn-sm" href="{{ '/quizzes/' | relative_url }}">← Volver a los cuestionarios</a>
+      <span class="badge {% if page.quiz_id contains 'sost' %}badge-sust{% else %}badge-digi{% endif %}">Cuestionario individual · 15 preguntas</span>
+      <h1>{{ page.quiz_title }}</h1>
+      <p>Responde una pregunta cada vez, consulta la explicación y revisa tus errores al terminar.</p>
+    </div>
+    <div id="quiz-box" class="bento bento-pad" style="max-width:860px;width:100%;margin:0 auto;">
+      <p>Cargando el cuestionario…</p>
+    </div>
+  </section>
+  {% else %}
+  {% include page.section %}
+  {% endif %}
+</main>
+<footer>Plan de Estudio Interactivo · Sostenibilidad &amp; Digitalización (FP)</footer>

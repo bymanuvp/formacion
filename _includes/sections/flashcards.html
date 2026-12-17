@@ -1,0 +1,15 @@
+<section  class="view active stack">
+      <div class="between sec-head">
+        <div>
+          <span class="badge badge-sust">Active Recall</span>
+          <h2>16 Flashcards 3D Interactivas</h2>
+          <p>Pulsa cualquier tarjeta para girarla y comprobar la respuesta.</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary btn-sm fc-filter" data-filter="all" onclick="renderFlashcards('all')">Todas (16)</button>
+          <button class="btn btn-outline btn-sm fc-filter" data-filter="sust" onclick="renderFlashcards('sust')">Sostenibilidad (8)</button>
+          <button class="btn btn-outline btn-sm fc-filter" data-filter="digi" onclick="renderFlashcards('digi')">Digitalización (8)</button>
+        </div>
+      </div>
+      <div id="flashcards-grid" class="grid grid-3"></div>
+    </section>
