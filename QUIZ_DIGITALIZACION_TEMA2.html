@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digitalización</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --card-bg: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --correct: #16a34a;
+    --incorrect: #dc2626;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px 16px 60px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin: 0;
+    width: auto;
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); background: none; opacity: 1; }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .question-number {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .question-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: #eef2ff;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+  .question-prompt {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .option:hover { background: #f0f4ff; }
+  .option input { margin-top: 3px; }
+  .option label { cursor: pointer; line-height: 1.4; }
+  .option.correct { border-color: var(--correct); background: #f0fdf4; }
+  .option.incorrect { border-color: var(--incorrect); background: #fef2f2; }
+
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .match-row.correct { border-color: var(--correct); background: #f0fdf4; }
+  .match-row.incorrect { border-color: var(--incorrect); background: #fef2f2; }
+  .match-label { flex: 1; min-width: 200px; line-height: 1.4; }
+  .match-row select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    min-width: 160px;
+    background: #fff;
+    font-size: 0.95rem;
+  }
+
+  .explanation {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 0.9rem;
+    color: #374151;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .verdict { font-weight: 700; margin-bottom: 4px; }
+  .verdict.correct { color: var(--correct); }
+  .verdict.incorrect { color: var(--incorrect); }
+  button.next-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+  }
+  button.next-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.next-btn:hover:not(:disabled) { opacity: 0.9; }
+  .results {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .results.show { display: block; }
+  .score { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 8px 0; }
+  .score-label { color: var(--muted); margin-bottom: 20px; }
+  .restart-btn { background: #374151; }
+  #quiz-root.hidden { display: none; }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Digitalización - TEMA 2</h1>
+  <div class="subtitle" id="examSubtitle">Examen 1</div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div id="quiz-root"></div>
+
+  <div class="results" id="results">
+    <div class="score-label">Tu puntuación</div>
+    <div class="score" id="scoreText">0/10</div>
+    <div id="scoreDetail" style="color:var(--muted); margin-bottom:20px;"></div>
+    <button class="next-btn restart-btn" onclick="restartQuiz()">Repetir examen</button>
+  </div>
+</div>
+
+<script>
+// Cada examen es un array de 10 preguntas.
+// type: "single" (una respuesta correcta, a/b/c/d) o "select" (emparejar filas con un desplegable).
+const exams = {
+  1: [
+    {
+      "type": "single",
+      "prompt": "¿Qué debes tener en cuenta para usar Edge Computing?",
+      "options": {
+        "a": "Todas son correctas.",
+        "b": "Identifica las necesidades de tu organización.",
+        "c": "Configura tu red.",
+        "d": "Selecciona el hardware y software adecuados."
+      },
+      "correct": "a",
+      "explanation": "Hay que identificar las necesidades de la organización, configurar la red y seleccionar el hardware y software adecuados."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles de las siguientes es una criptomoneda?",
+      "options": {
+        "a": "Bitcoin.",
+        "b": "Batman.",
+        "c": "Bitman.",
+        "d": "Batcoin."
+      },
+      "correct": "a",
+      "explanation": "Bitcoin es la criptomoneda más conocida. Las demás opciones no existen o son personajes."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la ciberseguridad?",
+      "options": {
+        "a": "Protección de los sistemas informáticos.",
+        "b": "Seguridad de empresas.",
+        "c": "Seguros personales.",
+        "d": "Protección de animales."
+      },
+      "correct": "a",
+      "explanation": "La ciberseguridad es la protección de los sistemas informáticos, las redes y los datos frente a ataques y accesos no autorizados."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es Edge Computing?",
+      "options": {
+        "a": "Una arquitectura de computación distribuida que traslada el procesamiento de datos y la informática más cerca del origen de los datos.",
+        "b": "Una aplicación que traslada el procesamiento de datos y la informática más cerca del origen de los datos.",
+        "c": "Una web que traslada el procesamiento de datos y la informática más cerca del origen de los datos.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "Es una arquitectura de computación distribuida, no una aplicación ni una web, que acerca el procesamiento al origen de los datos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es gmail?",
+      "options": {
+        "a": "Un servicio de correo electrónico gratuito proporcionado por Google.",
+        "b": "Un servicio de correo electrónico gratuito proporcionado por Dropbox.",
+        "c": "Un servicio de correo electrónico gratuito proporcionado por Big data.",
+        "d": "Un servicio de correo electrónico gratuito proporcionado por Firefox."
+      },
+      "correct": "a",
+      "explanation": "Gmail es el servicio de correo electrónico gratuito de Google."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Ventajas del blockchain?",
+      "options": {
+        "a": "Transparencia y seguridad.",
+        "b": "Eliminación de intermediarios.",
+        "c": "Rapidez en las transacciones.",
+        "d": "Todas son correctas."
+      },
+      "correct": "d",
+      "explanation": "El blockchain aporta transparencia y seguridad, elimina intermediarios y agiliza las transacciones."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué son los cobots?",
+      "options": {
+        "a": "Robótica colaborativa.",
+        "b": "Humanos y robots.",
+        "c": "Televisores.",
+        "d": "Tablets."
+      },
+      "correct": "a",
+      "explanation": "Cobot es la abreviatura de robot colaborativo: robots diseñados para trabajar junto a las personas."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es un motor de búsqueda?",
+      "options": {
+        "a": "Agenda de teléfonos.",
+        "b": "Buscar personas.",
+        "c": "Una enciclopedia.",
+        "d": "Permite a los usuarios encontrar información en línea en segundos."
+      },
+      "correct": "d",
+      "explanation": "Un motor de búsqueda permite encontrar información en línea en segundos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles de los siguientes servicios son sistemas basados en la nube ?",
+      "options": {
+        "a": "Drive.",
+        "b": "Icloud.",
+        "c": "Dropbox.",
+        "d": "Todas son ciertas."
+      },
+      "correct": "d",
+      "explanation": "Google Drive, iCloud y Dropbox son servicios de almacenamiento en la nube."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es Fog computing?",
+      "options": {
+        "a": "Una web famosa.",
+        "b": "Buscador.",
+        "c": "Modelo Tecnológico.",
+        "d": "Modelo de computación distribuida que se lleva a cabo en el borde de la red."
+      },
+      "correct": "d",
+      "explanation": "El Fog computing es un modelo de computación distribuida que se lleva a cabo en el borde de la red."
+    }
+  ],
+  2: [
+    {
+      "type": "single",
+      "prompt": "¿Qué siginifican las siglas loT?",
+      "options": {
+        "a": "Internet en casa.",
+        "b": "Todo es posible.",
+        "c": "El internet de las cosas.",
+        "d": "Beneficios para las empresas."
+      },
+      "correct": "c",
+      "explanation": "IoT son las siglas de Internet of Things, el internet de las cosas."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es Mist computing?",
+      "options": {
+        "a": "Todas son correctas",
+        "b": "Modelo de computación distribuida que se enfoca en el procesamiento de datos en tiempo real.",
+        "c": "Modelo de gestión de productos.",
+        "d": "Modelo de d.istribución"
+      },
+      "correct": "b",
+      "explanation": "El Mist computing es un modelo de computación distribuida centrado en el procesamiento de datos en tiempo real. Como las demás opciones son incorrectas, \"Todas son correctas\" no vale."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué tipos de tareas se realizan con la inteligencia artificial?",
+      "options": {
+        "a": "Aquellas que necesitan la inteligencia humana.",
+        "b": "Aquellas que necesitan resolver enigmas.",
+        "c": "Ninguna de las respuestas.",
+        "d": "Fomentar la digitalización."
+      },
+      "correct": "a",
+      "explanation": "La inteligencia artificial realiza tareas que normalmente requieren inteligencia humana."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Tecnologías que van de la mano con la THD?",
+      "options": {
+        "a": "Computación en la nube.",
+        "b": "Bibliotecas.",
+        "c": "Móviles.",
+        "d": "Tablets."
+      },
+      "correct": "a",
+      "explanation": "Las tecnologías habilitadoras digitales (THD) van de la mano de la computación en la nube, junto con el IoT o la inteligencia artificial."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Características de la tecnologías 5G?",
+      "options": {
+        "a": "Mayor velocidad.",
+        "b": "Integración de nuevas habilidades.",
+        "c": "Todo.",
+        "d": "Ninguna."
+      },
+      "correct": "a",
+      "explanation": "El 5G se caracteriza por su mayor velocidad, además de menor latencia y más capacidad de conexión."
+    },
+    {
+      "type": "single",
+      "prompt": "Marca qué dispositivo tiene tecnología 5G.",
+      "options": {
+        "a": "Una calculadora.",
+        "b": "Un frigorífico.",
+        "c": "Tecnología móvil.",
+        "d": "Ninguna."
+      },
+      "correct": "c",
+      "explanation": "La tecnología móvil (smartphones) es el dispositivo que incorpora el 5G."
+    },
+    {
+      "type": "single",
+      "prompt": "Herramientas de inteligencia artificial.",
+      "options": {
+        "a": "Google.",
+        "b": "Grammarly.",
+        "c": "Firefox.",
+        "d": "Ninguna."
+      },
+      "correct": "b",
+      "explanation": "Grammarly usa inteligencia artificial para corregir y mejorar textos. Google y Firefox son un buscador y un navegador."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es iCloud?",
+      "options": {
+        "a": "Un servicio de almacenamiento en la nube.",
+        "b": "Un servicio de mensajería.",
+        "c": "Una web de consulta.",
+        "d": "Todas son ciertas."
+      },
+      "correct": "a",
+      "explanation": "iCloud es el servicio de almacenamiento en la nube de Apple."
+    },
+    {
+      "type": "single",
+      "prompt": "Herramientas de analíticas de datos.",
+      "options": {
+        "a": "Layout.",
+        "b": "Power BI.",
+        "c": "Mis datos.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "b",
+      "explanation": "Power BI es una herramienta de Microsoft para el análisis y la visualización de datos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué son los sistemas basados en la nube y servicios digitalizados ?",
+      "options": {
+        "a": "Son herramientas tecnológicas que permiten a las organizaciones almacenar, gestionar y acceder a sus datos e información de forma remota a través de internet.",
+        "b": "Son herramientas offline que permiten a las organizaciones almacenar, gestionar y acceder a sus datos e información.",
+        "c": "Herrmientas para las empresas.",
+        "d": "La integración de la tecnología."
+      },
+      "correct": "a",
+      "explanation": "Permiten almacenar, gestionar y acceder a datos e información de forma remota a través de internet. Las herramientas offline no son de la nube."
+    }
+  ],
+  3: [
+    {
+      "type": "single",
+      "prompt": "¿Cuál son las funciones de cloud y la nube?",
+      "options": {
+        "a": "Almacenamiento en la nube.",
+        "b": "Mapas en papel.",
+        "c": "Compra de productos.",
+        "d": "Ninguna de las anteriores."
+      },
+      "correct": "a",
+      "explanation": "La función principal de la nube es almacenar datos y acceder a ellos de forma remota."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo se conoce la tecnología 5G?",
+      "options": {
+        "a": "Brecha digital.",
+        "b": "Internet moderno.",
+        "c": "Quinta generación de las redes móviles.",
+        "d": "Nueva generación de las redes."
+      },
+      "correct": "c",
+      "explanation": "5G significa quinta generación de las redes móviles."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la realidad aumentada?",
+      "options": {
+        "a": "Tecnologías que permiten superponer o crear entornos virtuales",
+        "b": "Tecnologías con aumento.",
+        "c": "Crecimiento de la realidad.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "La realidad aumentada superpone elementos virtuales sobre el entorno real."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es una sugerencia para proteger tus datos y dispositivos?",
+      "options": {
+        "a": "Utilizar contraseñas seguras.",
+        "b": "Claves fáciles de recordar.",
+        "c": "No actualizar los dispositivos.",
+        "d": "Todas son correctas."
+      },
+      "correct": "a",
+      "explanation": "Usar contraseñas seguras protege los datos. Las claves fáciles y no actualizar los dispositivos son malas prácticas, así que \"Todas son correctas\" no vale."
+    },
+    {
+      "type": "single",
+      "prompt": "Ejemplos de servicios digitalizados.",
+      "options": {
+        "a": "Todas son correctas.",
+        "b": "Streaming de música y vídeos.",
+        "c": "Redes sociales.",
+        "d": "Telemedicina."
+      },
+      "correct": "a",
+      "explanation": "El streaming, las redes sociales y la telemedicina son servicios digitalizados."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Para qué sirve Big Data?",
+      "options": {
+        "a": "Inteligencia artificial.",
+        "b": "Reproductor de música.",
+        "c": "Recopilar, procesar y analizar grandes volúmenes de datos.",
+        "d": "Realidad aumentada."
+      },
+      "correct": "c",
+      "explanation": "El Big Data sirve para recopilar, procesar y analizar grandes volúmenes de datos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Principales características de Big Data?",
+      "options": {
+        "a": "Todas son correctas.",
+        "b": "Volumen.",
+        "c": "Velocidad.",
+        "d": "Veracidad."
+      },
+      "correct": "a",
+      "explanation": "Entre las características del Big Data están el volumen, la velocidad y la veracidad (las famosas \"V\")."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es el blockchain?",
+      "options": {
+        "a": "Móviles.",
+        "b": "Cadena de bloques.",
+        "c": "Diagramas.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "b",
+      "explanation": "Blockchain significa cadena de bloques."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué significan las siglas THD?",
+      "options": {
+        "a": "Transporte de datos.",
+        "b": "Estructuras de la transformación digital.",
+        "c": "Administración de las transformación digital.",
+        "d": "Tecnologías habilitadoras de la transformación digital."
+      },
+      "correct": "d",
+      "explanation": "THD significa Tecnologías Habilitadoras de la transformación Digital."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué servicios se consideran digitalizados?",
+      "options": {
+        "a": "Aquel que ha sido adaptado para funcionar a través de plataformas digitales y tecnológicas.",
+        "b": "Energías renovables.",
+        "c": "Aquel que no se usa papel.",
+        "d": "Ninguna opción es correcta."
+      },
+      "correct": "a",
+      "explanation": "Un servicio digitalizado es el que se ha adaptado para funcionar mediante plataformas digitales y tecnológicas."
+    }
+  ],
+  4: [
+    {
+      "type": "single",
+      "prompt": "Marca qué dispositivo tiene tecnología 5G.",
+      "options": {
+        "a": "Una calculadora.",
+        "b": "Un frigorífico.",
+        "c": "Tecnología móvil.",
+        "d": "Ninguna."
+      },
+      "correct": "c",
+      "explanation": "La tecnología móvil (smartphones) es el dispositivo que incorpora el 5G."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Para qué sirve Big Data?",
+      "options": {
+        "a": "Inteligencia artificial.",
+        "b": "Reproductor de música.",
+        "c": "Recopilar, procesar y analizar grandes volúmenes de datos.",
+        "d": "Realidad aumentada."
+      },
+      "correct": "c",
+      "explanation": "El Big Data sirve para recopilar, procesar y analizar grandes volúmenes de datos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es un motor de búsqueda?",
+      "options": {
+        "a": "Agenda de teléfonos.",
+        "b": "Buscar personas.",
+        "c": "Una enciclopedia.",
+        "d": "Permite a los usuarios encontrar información en línea en segundos."
+      },
+      "correct": "d",
+      "explanation": "Un motor de búsqueda permite encontrar información en línea en segundos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Características de la tecnologías 5G?",
+      "options": {
+        "a": "Mayor velocidad.",
+        "b": "Integración de nuevas habilidades.",
+        "c": "Todo.",
+        "d": "Ninguna."
+      },
+      "correct": "a",
+      "explanation": "El 5G se caracteriza por su mayor velocidad, además de menor latencia y más capacidad de conexión."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué siginifican las siglas loT?",
+      "options": {
+        "a": "Internet en casa.",
+        "b": "Todo es posible.",
+        "c": "El internet de las cosas.",
+        "d": "Beneficios para las empresas."
+      },
+      "correct": "c",
+      "explanation": "IoT son las siglas de Internet of Things, el internet de las cosas."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué significan las siglas THD?",
+      "options": {
+        "a": "Transporte de datos.",
+        "b": "Estructuras de la transformación digital.",
+        "c": "Administración de las transformación digital.",
+        "d": "Tecnologías habilitadoras de la transformación digital."
+      },
+      "correct": "d",
+      "explanation": "THD significa Tecnologías Habilitadoras de la transformación Digital."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál son las funciones de cloud y la nube?",
+      "options": {
+        "a": "Almacenamiento en la nube.",
+        "b": "Mapas en papel.",
+        "c": "Compra de productos.",
+        "d": "Ninguna de las anteriores."
+      },
+      "correct": "a",
+      "explanation": "La función principal de la nube es almacenar datos y acceder a ellos de forma remota."
+    },
+    {
+      "type": "single",
+      "prompt": "Herramientas de analíticas de datos.",
+      "options": {
+        "a": "Layout.",
+        "b": "Power BI.",
+        "c": "Mis datos.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "b",
+      "explanation": "Power BI es una herramienta de Microsoft para el análisis y la visualización de datos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles de los siguientes servicios son sistemas basados en la nube ?",
+      "options": {
+        "a": "Drive.",
+        "b": "Icloud.",
+        "c": "Dropbox.",
+        "d": "Todas son ciertas."
+      },
+      "correct": "d",
+      "explanation": "Google Drive, iCloud y Dropbox son servicios de almacenamiento en la nube."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es Mist computing?",
+      "options": {
+        "a": "Todas son correctas",
+        "b": "Modelo de computación distribuida que se enfoca en el procesamiento de datos en tiempo real.",
+        "c": "Modelo de gestión de productos.",
+        "d": "Modelo de d.istribución"
+      },
+      "correct": "b",
+      "explanation": "El Mist computing es un modelo de computación distribuida centrado en el procesamiento de datos en tiempo real. Como las demás opciones son incorrectas, \"Todas son correctas\" no vale."
+    }
+  ],
+  5: [
+    {
+      "type": "single",
+      "prompt": "¿Qué es gmail?",
+      "options": {
+        "a": "Un servicio de correo electrónico gratuito proporcionado por Google.",
+        "b": "Un servicio de correo electrónico gratuito proporcionado por Dropbox.",
+        "c": "Un servicio de correo electrónico gratuito proporcionado por Big data.",
+        "d": "Un servicio de correo electrónico gratuito proporcionado por Firefox."
+      },
+      "correct": "a",
+      "explanation": "Gmail es el servicio de correo electrónico gratuito de Google."
+    },
+    {
+      "type": "single",
+      "prompt": "Herramientas de inteligencia artificial.",
+      "options": {
+        "a": "Google.",
+        "b": "Grammarly.",
+        "c": "Firefox.",
+        "d": "Ninguna."
+      },
+      "correct": "b",
+      "explanation": "Grammarly usa inteligencia artificial para corregir y mejorar textos. Google y Firefox son un buscador y un navegador."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la realidad aumentada?",
+      "options": {
+        "a": "Tecnologías que permiten superponer o crear entornos virtuales",
+        "b": "Tecnologías con aumento.",
+        "c": "Crecimiento de la realidad.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "La realidad aumentada superpone elementos virtuales sobre el entorno real."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué servicios se consideran digitalizados?",
+      "options": {
+        "a": "Aquel que ha sido adaptado para funcionar a través de plataformas digitales y tecnológicas.",
+        "b": "Energías renovables.",
+        "c": "Aquel que no se usa papel.",
+        "d": "Ninguna opción es correcta."
+      },
+      "correct": "a",
+      "explanation": "Un servicio digitalizado es el que se ha adaptado para funcionar mediante plataformas digitales y tecnológicas."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es el blockchain?",
+      "options": {
+        "a": "Móviles.",
+        "b": "Cadena de bloques.",
+        "c": "Diagramas.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "b",
+      "explanation": "Blockchain significa cadena de bloques."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Principales características de Big Data?",
+      "options": {
+        "a": "Todas son correctas.",
+        "b": "Volumen.",
+        "c": "Velocidad.",
+        "d": "Veracidad."
+      },
+      "correct": "a",
+      "explanation": "Entre las características del Big Data están el volumen, la velocidad y la veracidad (las famosas \"V\")."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo se conoce la tecnología 5G?",
+      "options": {
+        "a": "Brecha digital.",
+        "b": "Internet moderno.",
+        "c": "Quinta generación de las redes móviles.",
+        "d": "Nueva generación de las redes."
+      },
+      "correct": "c",
+      "explanation": "5G significa quinta generación de las redes móviles."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué tipos de tareas se realizan con la inteligencia artificial?",
+      "options": {
+        "a": "Aquellas que necesitan la inteligencia humana.",
+        "b": "Aquellas que necesitan resolver enigmas.",
+        "c": "Ninguna de las respuestas.",
+        "d": "Fomentar la digitalización."
+      },
+      "correct": "a",
+      "explanation": "La inteligencia artificial realiza tareas que normalmente requieren inteligencia humana."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué debes tener en cuenta para usar Edge Computing?",
+      "options": {
+        "a": "Todas son correctas.",
+        "b": "Identifica las necesidades de tu organización.",
+        "c": "Configura tu red.",
+        "d": "Selecciona el hardware y software adecuados."
+      },
+      "correct": "a",
+      "explanation": "Hay que identificar las necesidades de la organización, configurar la red y seleccionar el hardware y software adecuados."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué son los sistemas basados en la nube y servicios digitalizados ?",
+      "options": {
+        "a": "Son herramientas tecnológicas que permiten a las organizaciones almacenar, gestionar y acceder a sus datos e información de forma remota a través de internet.",
+        "b": "Son herramientas offline que permiten a las organizaciones almacenar, gestionar y acceder a sus datos e información.",
+        "c": "Herrmientas para las empresas.",
+        "d": "La integración de la tecnología."
+      },
+      "correct": "a",
+      "explanation": "Permiten almacenar, gestionar y acceder a datos e información de forma remota a través de internet. Las herramientas offline no son de la nube."
+    }
+  ],
+  6: [
+      {
+          "type": "single",
+          "prompt": "¿Qué debes tener en cuenta para usar Edge Computing?",
+          "options": {
+              "a": "Todas son correctas.",
+              "b": "Identifica las necesidades de tu organización.",
+              "c": "Configura tu red.",
+              "d": "Selecciona el hardware y software adecuados."
+          },
+          "correct": "a",
+          "explanation": "Hay que identificar las necesidades de la organización, configurar la red y seleccionar el hardware y software adecuados."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles de las siguientes es una criptomoneda?",
+          "options": {
+              "a": "Bitcoin.",
+              "b": "Batman.",
+              "c": "Bitman.",
+              "d": "Batcoin."
+          },
+          "correct": "a",
+          "explanation": "Bitcoin es la criptomoneda más conocida. Las demás opciones no existen o son personajes."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es la ciberseguridad?",
+          "options": {
+              "a": "Protección de los sistemas informáticos.",
+              "b": "Seguridad de empresas.",
+              "c": "Seguros personales.",
+              "d": "Protección de animales."
+          },
+          "correct": "a",
+          "explanation": "La ciberseguridad es la protección de los sistemas informáticos, las redes y los datos frente a ataques y accesos no autorizados."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es Edge Computing?",
+          "options": {
+              "a": "Una arquitectura de computación distribuida que traslada el procesamiento de datos y la informática más cerca del origen de los datos.",
+              "b": "Una aplicación que traslada el procesamiento de datos y la informática más cerca del origen de los datos.",
+              "c": "Una web que traslada el procesamiento de datos y la informática más cerca del origen de los datos.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "a",
+          "explanation": "Es una arquitectura de computación distribuida, no una aplicación ni una web, que acerca el procesamiento al origen de los datos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es gmail?",
+          "options": {
+              "a": "Un servicio de correo electrónico gratuito proporcionado por Google.",
+              "b": "Un servicio de correo electrónico gratuito proporcionado por Dropbox.",
+              "c": "Un servicio de correo electrónico gratuito proporcionado por Big data.",
+              "d": "Un servicio de correo electrónico gratuito proporcionado por Firefox."
+          },
+          "correct": "a",
+          "explanation": "Gmail es el servicio de correo electrónico gratuito de Google."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Ventajas del blockchain?",
+          "options": {
+              "a": "Transparencia y seguridad.",
+              "b": "Eliminación de intermediarios.",
+              "c": "Rapidez en las transacciones.",
+              "d": "Todas son correctas."
+          },
+          "correct": "d",
+          "explanation": "El blockchain aporta transparencia y seguridad, elimina intermediarios y agiliza las transacciones."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué son los cobots?",
+          "options": {
+              "a": "Robótica colaborativa.",
+              "b": "Humanos y robots.",
+              "c": "Televisores.",
+              "d": "Tablets."
+          },
+          "correct": "a",
+          "explanation": "Cobot es la abreviatura de robot colaborativo: robots diseñados para trabajar junto a las personas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es un motor de búsqueda?",
+          "options": {
+              "a": "Agenda de teléfonos.",
+              "b": "Buscar personas.",
+              "c": "Una enciclopedia.",
+              "d": "Permite a los usuarios encontrar información en línea en segundos."
+          },
+          "correct": "d",
+          "explanation": "Un motor de búsqueda permite encontrar información en línea en segundos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles de los siguientes servicios son sistemas basados en la nube ?",
+          "options": {
+              "a": "Drive.",
+              "b": "Icloud.",
+              "c": "Dropbox.",
+              "d": "Todas son ciertas."
+          },
+          "correct": "d",
+          "explanation": "Google Drive, iCloud y Dropbox son servicios de almacenamiento en la nube."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es Fog computing?",
+          "options": {
+              "a": "Una web famosa.",
+              "b": "Buscador.",
+              "c": "Modelo Tecnológico.",
+              "d": "Modelo de computación distribuida que se lleva a cabo en el borde de la red."
+          },
+          "correct": "d",
+          "explanation": "El Fog computing es un modelo de computación distribuida que se lleva a cabo en el borde de la red."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué siginifican las siglas loT?",
+          "options": {
+              "a": "Internet en casa.",
+              "b": "Todo es posible.",
+              "c": "El internet de las cosas.",
+              "d": "Beneficios para las empresas."
+          },
+          "correct": "c",
+          "explanation": "IoT son las siglas de Internet of Things, el internet de las cosas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es Mist computing?",
+          "options": {
+              "a": "Todas son correctas",
+              "b": "Modelo de computación distribuida que se enfoca en el procesamiento de datos en tiempo real.",
+              "c": "Modelo de gestión de productos.",
+              "d": "Modelo de d.istribución"
+          },
+          "correct": "b",
+          "explanation": "El Mist computing es un modelo de computación distribuida centrado en el procesamiento de datos en tiempo real. Como las demás opciones son incorrectas, \"Todas son correctas\" no vale."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué tipos de tareas se realizan con la inteligencia artificial?",
+          "options": {
+              "a": "Aquellas que necesitan la inteligencia humana.",
+              "b": "Aquellas que necesitan resolver enigmas.",
+              "c": "Ninguna de las respuestas.",
+              "d": "Fomentar la digitalización."
+          },
+          "correct": "a",
+          "explanation": "La inteligencia artificial realiza tareas que normalmente requieren inteligencia humana."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Tecnologías que van de la mano con la THD?",
+          "options": {
+              "a": "Computación en la nube.",
+              "b": "Bibliotecas.",
+              "c": "Móviles.",
+              "d": "Tablets."
+          },
+          "correct": "a",
+          "explanation": "Las tecnologías habilitadoras digitales (THD) van de la mano de la computación en la nube, junto con el IoT o la inteligencia artificial."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Características de la tecnologías 5G?",
+          "options": {
+              "a": "Mayor velocidad.",
+              "b": "Integración de nuevas habilidades.",
+              "c": "Todo.",
+              "d": "Ninguna."
+          },
+          "correct": "a",
+          "explanation": "El 5G se caracteriza por su mayor velocidad, además de menor latencia y más capacidad de conexión."
+      },
+      {
+          "type": "single",
+          "prompt": "Marca qué dispositivo tiene tecnología 5G.",
+          "options": {
+              "a": "Una calculadora.",
+              "b": "Un frigorífico.",
+              "c": "Tecnología móvil.",
+              "d": "Ninguna."
+          },
+          "correct": "c",
+          "explanation": "La tecnología móvil (smartphones) es el dispositivo que incorpora el 5G."
+      },
+      {
+          "type": "single",
+          "prompt": "Herramientas de inteligencia artificial.",
+          "options": {
+              "a": "Google.",
+              "b": "Grammarly.",
+              "c": "Firefox.",
+              "d": "Ninguna."
+          },
+          "correct": "b",
+          "explanation": "Grammarly usa inteligencia artificial para corregir y mejorar textos. Google y Firefox son un buscador y un navegador."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es iCloud?",
+          "options": {
+              "a": "Un servicio de almacenamiento en la nube.",
+              "b": "Un servicio de mensajería.",
+              "c": "Una web de consulta.",
+              "d": "Todas son ciertas."
+          },
+          "correct": "a",
+          "explanation": "iCloud es el servicio de almacenamiento en la nube de Apple."
+      },
+      {
+          "type": "single",
+          "prompt": "Herramientas de analíticas de datos.",
+          "options": {
+              "a": "Layout.",
+              "b": "Power BI.",
+              "c": "Mis datos.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "b",
+          "explanation": "Power BI es una herramienta de Microsoft para el análisis y la visualización de datos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué son los sistemas basados en la nube y servicios digitalizados ?",
+          "options": {
+              "a": "Son herramientas tecnológicas que permiten a las organizaciones almacenar, gestionar y acceder a sus datos e información de forma remota a través de internet.",
+              "b": "Son herramientas offline que permiten a las organizaciones almacenar, gestionar y acceder a sus datos e información.",
+              "c": "Herrmientas para las empresas.",
+              "d": "La integración de la tecnología."
+          },
+          "correct": "a",
+          "explanation": "Permiten almacenar, gestionar y acceder a datos e información de forma remota a través de internet. Las herramientas offline no son de la nube."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál son las funciones de cloud y la nube?",
+          "options": {
+              "a": "Almacenamiento en la nube.",
+              "b": "Mapas en papel.",
+              "c": "Compra de productos.",
+              "d": "Ninguna de las anteriores."
+          },
+          "correct": "a",
+          "explanation": "La función principal de la nube es almacenar datos y acceder a ellos de forma remota."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo se conoce la tecnología 5G?",
+          "options": {
+              "a": "Brecha digital.",
+              "b": "Internet moderno.",
+              "c": "Quinta generación de las redes móviles.",
+              "d": "Nueva generación de las redes."
+          },
+          "correct": "c",
+          "explanation": "5G significa quinta generación de las redes móviles."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es la realidad aumentada?",
+          "options": {
+              "a": "Tecnologías que permiten superponer o crear entornos virtuales",
+              "b": "Tecnologías con aumento.",
+              "c": "Crecimiento de la realidad.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "a",
+          "explanation": "La realidad aumentada superpone elementos virtuales sobre el entorno real."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una sugerencia para proteger tus datos y dispositivos?",
+          "options": {
+              "a": "Utilizar contraseñas seguras.",
+              "b": "Claves fáciles de recordar.",
+              "c": "No actualizar los dispositivos.",
+              "d": "Todas son correctas."
+          },
+          "correct": "a",
+          "explanation": "Usar contraseñas seguras protege los datos. Las claves fáciles y no actualizar los dispositivos son malas prácticas, así que \"Todas son correctas\" no vale."
+      },
+      {
+          "type": "single",
+          "prompt": "Ejemplos de servicios digitalizados.",
+          "options": {
+              "a": "Todas son correctas.",
+              "b": "Streaming de música y vídeos.",
+              "c": "Redes sociales.",
+              "d": "Telemedicina."
+          },
+          "correct": "a",
+          "explanation": "El streaming, las redes sociales y la telemedicina son servicios digitalizados."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Para qué sirve Big Data?",
+          "options": {
+              "a": "Inteligencia artificial.",
+              "b": "Reproductor de música.",
+              "c": "Recopilar, procesar y analizar grandes volúmenes de datos.",
+              "d": "Realidad aumentada."
+          },
+          "correct": "c",
+          "explanation": "El Big Data sirve para recopilar, procesar y analizar grandes volúmenes de datos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Principales características de Big Data?",
+          "options": {
+              "a": "Todas son correctas.",
+              "b": "Volumen.",
+              "c": "Velocidad.",
+              "d": "Veracidad."
+          },
+          "correct": "a",
+          "explanation": "Entre las características del Big Data están el volumen, la velocidad y la veracidad (las famosas \"V\")."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es el blockchain?",
+          "options": {
+              "a": "Móviles.",
+              "b": "Cadena de bloques.",
+              "c": "Diagramas.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "b",
+          "explanation": "Blockchain significa cadena de bloques."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué significan las siglas THD?",
+          "options": {
+              "a": "Transporte de datos.",
+              "b": "Estructuras de la transformación digital.",
+              "c": "Administración de las transformación digital.",
+              "d": "Tecnologías habilitadoras de la transformación digital."
+          },
+          "correct": "d",
+          "explanation": "THD significa Tecnologías Habilitadoras de la transformación Digital."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué servicios se consideran digitalizados?",
+          "options": {
+              "a": "Aquel que ha sido adaptado para funcionar a través de plataformas digitales y tecnológicas.",
+              "b": "Energías renovables.",
+              "c": "Aquel que no se usa papel.",
+              "d": "Ninguna opción es correcta."
+          },
+          "correct": "a",
+          "explanation": "Un servicio digitalizado es el que se ha adaptado para funcionar mediante plataformas digitales y tecnológicas."
+      }
+  ]
+};
+
+const examNames = { 6: 'EXAMEN TOTAL' };
+function examLabel(num) { return examNames[num] || ('Examen ' + num); }
+
+let currentExam = 1;
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let selectedMulti = new Set();
+
+function renderTabs() {
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = '';
+  Object.keys(exams).map(Number).forEach(num => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (num === currentExam ? ' active' : '');
+    btn.textContent = examLabel(num);
+    btn.onclick = () => switchExam(num);
+    tabsEl.appendChild(btn);
+  });
+}
+
+function switchExam(num) {
+  currentExam = num;
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('examSubtitle').textContent = examLabel(num);
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('quiz-root').classList.remove('hidden');
+  renderTabs();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const root = document.getElementById('quiz-root');
+  const questions = exams[currentExam];
+
+  if (!questions || questions.length === 0) {
+    root.innerHTML = `<div class="empty-state">Aún no hay preguntas cargadas para ${examLabel(currentExam)}.</div>`;
+    document.getElementById('progressFill').style.width = '0%';
+    return;
+  }
+
+  const q = questions[currentIndex];
+  answered = false;
+
+  if (q.type === 'select') {
+    renderSelectQuestion(q, questions);
+  } else {
+    renderChoiceQuestion(q, questions);
+  }
+  updateProgress();
+}
+
+function renderChoiceQuestion(q, questions) {
+  const root = document.getElementById('quiz-root');
+  const letters = ['a', 'b', 'c', 'd'];
+  const isMulti = q.type === 'multi';
+  selectedMulti = new Set();
+
+  let optionsHtml = '';
+  letters.forEach(letter => {
+    if (!q.options[letter]) return;
+    optionsHtml += `
+      <div class="option" id="opt-${letter}" onclick="selectOption('${letter}')">
+        <input type="${isMulti ? 'checkbox' : 'radio'}" name="q${currentIndex}" id="radio-${letter}">
+        <label for="radio-${letter}">${letter}) ${q.options[letter]}</label>
+      </div>
+    `;
+  });
+
+  root.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${currentIndex + 1} de ${questions.length}</div>
+      ${isMulti ? '<div class="question-tag">Selecciona una o más de una</div>' : ''}
+      <div class="question-prompt">${q.prompt}</div>
+      ${optionsHtml}
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled onclick="${isMulti ? 'confirmMulti()' : 'nextQuestion()'}">
+        ${isMulti ? 'Comprobar respuesta' : (currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta')}
+      </button>
+    </div>
+  `;
+}
+
+function renderSelectQuestion(q, questions) {
+  const root = document.getElementById('quiz-root');
+
+  let rowsHtml = '';
+  q.rows.forEach((row, ri) => {
+    let optsHtml = '<option value="">Elegir...</option>';
+    q.matchOptions.forEach(opt => {
+      optsHtml += `<option value="${opt}">${opt}</option>`;
+    });
+    rowsHtml += `
+      <div class="match-row" id="match-${ri}">
+        <div class="match-label">${row.label}</div>
+        <select id="select-${ri}" onchange="checkSelectReady()">${optsHtml}</select>
+      </div>
+    `;
+  });
+
+  root.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${currentIndex + 1} de ${questions.length}</div>
+      <div class="question-tag">Empareja cada elemento</div>
+      <div class="question-prompt">${q.prompt}</div>
+      ${rowsHtml}
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled onclick="confirmSelect()">Comprobar respuesta</button>
+    </div>
+  `;
+}
+
+function checkSelectReady() {
+  const q = exams[currentExam][currentIndex];
+  const allFilled = q.rows.every((row, ri) => document.getElementById(`select-${ri}`).value !== '');
+  document.getElementById('nextBtn').disabled = !allFilled;
+}
+
+function confirmSelect() {
+  if (answered) return;
+  answered = true;
+  const q = exams[currentExam][currentIndex];
+  let allCorrect = true;
+
+  q.rows.forEach((row, ri) => {
+    const sel = document.getElementById(`select-${ri}`);
+    sel.disabled = true;
+    const rowEl = document.getElementById(`match-${ri}`);
+    if (sel.value === row.correct) {
+      rowEl.classList.add('correct');
+    } else {
+      rowEl.classList.add('incorrect');
+      allCorrect = false;
+    }
+  });
+
+  if (allCorrect) score++;
+
+  showExplanation(allCorrect, q.explanation);
+
+  const questions = exams[currentExam];
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.textContent = currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta';
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = false;
+}
+
+function selectOption(letter) {
+  if (answered) return;
+  const q = exams[currentExam][currentIndex];
+
+  if (q.type === 'multi') {
+    const checkbox = document.getElementById(`radio-${letter}`);
+    checkbox.checked = !checkbox.checked;
+    if (checkbox.checked) selectedMulti.add(letter);
+    else selectedMulti.delete(letter);
+    document.getElementById('nextBtn').disabled = selectedMulti.size === 0;
+    return;
+  }
+
+  answered = true;
+  const letters = ['a', 'b', 'c', 'd'];
+
+  letters.forEach(l => {
+    const optEl = document.getElementById(`opt-${l}`);
+    if (!optEl) return;
+    optEl.style.pointerEvents = 'none';
+    if (l === q.correct) optEl.classList.add('correct');
+    else if (l === letter) optEl.classList.add('incorrect');
+  });
+
+  document.getElementById(`radio-${letter}`).checked = true;
+
+  const isCorrect = letter === q.correct;
+  if (isCorrect) score++;
+
+  showExplanation(isCorrect, q.explanation);
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function confirmMulti() {
+  if (answered) return;
+  answered = true;
+  const q = exams[currentExam][currentIndex];
+  const letters = ['a', 'b', 'c', 'd'];
+  const correctSet = new Set(q.correct);
+
+  const chosen = Array.from(selectedMulti);
+  const isCorrect = chosen.length === correctSet.size && chosen.every(l => correctSet.has(l));
+  if (isCorrect) score++;
+
+  letters.forEach(l => {
+    const optEl = document.getElementById(`opt-${l}`);
+    if (!optEl) return;
+    optEl.style.pointerEvents = 'none';
+    if (correctSet.has(l)) optEl.classList.add('correct');
+    else if (selectedMulti.has(l)) optEl.classList.add('incorrect');
+  });
+
+  showExplanation(isCorrect, q.explanation);
+
+  const nextBtn = document.getElementById('nextBtn');
+  const questions = exams[currentExam];
+  nextBtn.textContent = currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta';
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = false;
+}
+
+function showExplanation(isCorrect, explanationText) {
+  const expEl = document.getElementById('explanation');
+  expEl.innerHTML = `
+    <div class="verdict ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '¡Correcto!' : 'Incorrecto.'}</div>
+    <div>${explanationText}</div>
+  `;
+  expEl.classList.add('show');
+}
+
+function nextQuestion() {
+  currentIndex++;
+  const questions = exams[currentExam];
+  if (currentIndex < questions.length) {
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function updateProgress() {
+  const questions = exams[currentExam];
+  const pct = (currentIndex / questions.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function showResults() {
+  document.getElementById('quiz-root').classList.add('hidden');
+  document.getElementById('progressFill').style.width = '100%';
+  const resultsEl = document.getElementById('results');
+  resultsEl.classList.add('show');
+  const total = exams[currentExam].length;
+  document.getElementById('scoreText').textContent = `${score}/${total}`;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('scoreDetail').textContent = `${pct}% de aciertos`;
+}
+
+function restartQuiz() {
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('quiz-root').classList.remove('hidden');
+  renderQuestion();
+}
+
+renderTabs();
+renderQuestion();
+</script>
+</body>
+</html>

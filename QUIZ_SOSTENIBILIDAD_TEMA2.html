@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sostenibilidad</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --card-bg: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --correct: #16a34a;
+    --incorrect: #dc2626;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px 16px 60px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin: 0;
+    width: auto;
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); background: none; opacity: 1; }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .question-number {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .question-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: #eef2ff;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+  .question-prompt {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .option:hover { background: #f0f4ff; }
+  .option input { margin-top: 3px; }
+  .option label { cursor: pointer; line-height: 1.4; }
+  .option.correct { border-color: var(--correct); background: #f0fdf4; }
+  .option.incorrect { border-color: var(--incorrect); background: #fef2f2; }
+
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .match-row.correct { border-color: var(--correct); background: #f0fdf4; }
+  .match-row.incorrect { border-color: var(--incorrect); background: #fef2f2; }
+  .match-label { flex: 1; min-width: 200px; line-height: 1.4; }
+  .match-row select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    min-width: 160px;
+    background: #fff;
+    font-size: 0.95rem;
+  }
+
+  .explanation {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 0.9rem;
+    color: #374151;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .verdict { font-weight: 700; margin-bottom: 4px; }
+  .verdict.correct { color: var(--correct); }
+  .verdict.incorrect { color: var(--incorrect); }
+  button.next-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+  }
+  button.next-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.next-btn:hover:not(:disabled) { opacity: 0.9; }
+  .results {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .results.show { display: block; }
+  .score { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 8px 0; }
+  .score-label { color: var(--muted); margin-bottom: 20px; }
+  .restart-btn { background: #374151; }
+  #quiz-root.hidden { display: none; }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Sostenibilidad - TEMA 2</h1>
+  <div class="subtitle" id="examSubtitle">Examen 1</div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div id="quiz-root"></div>
+
+  <div class="results" id="results">
+    <div class="score-label">Tu puntuación</div>
+    <div class="score" id="scoreText">0/10</div>
+    <div id="scoreDetail" style="color:var(--muted); margin-bottom:20px;"></div>
+    <button class="next-btn restart-btn" onclick="restartQuiz()">Repetir examen</button>
+  </div>
+</div>
+
+<script>
+// Cada examen es un array de 10 preguntas.
+// type: "single" (una respuesta correcta, a/b/c/d) o "select" (emparejar filas con un desplegable).
+const exams = {
+  1: [
+    {
+      "type": "single",
+      "prompt": "¿Cuál de los siguientes factores es un reto ambiental actual?",
+      "options": {
+        "a": "La mejora de la biodiversidad.",
+        "b": "El crecimiento de bosques tropicales.",
+        "c": "La reducción de desechos urbanos.",
+        "d": "El cambio climático."
+      },
+      "correct": "d",
+      "explanation": "El cambio climático es uno de los grandes retos ambientales actuales. Las demás opciones son cambios positivos."
+    },
+    {
+      "type": "single",
+      "prompt": "El uso de compostaje doméstico permite:",
+      "options": {
+        "a": "Reducir los residuos orgánicos.",
+        "b": "Incrementar los gases contaminantes.",
+        "c": "Aumentar la generación de residuos no biodegradables.",
+        "d": "Fomentar la desertificación urbana."
+      },
+      "correct": "a",
+      "explanation": "El compostaje transforma los restos orgánicos en abono, lo que reduce los residuos orgánicos que acaban en el vertedero."
+    },
+    {
+      "type": "single",
+      "prompt": "Una organización que invierte en energías renovables está apostando por:",
+      "options": {
+        "a": "La intensificación del uso de combustibles fósiles.",
+        "b": "La producción de residuos no reciclables.",
+        "c": "La generación de energía nuclear.",
+        "d": "La mitigación del cambio climático."
+      },
+      "correct": "d",
+      "explanation": "Las energías renovables reducen las emisiones de gases de efecto invernadero, es decir, mitigan el cambio climático."
+    },
+    {
+      "type": "single",
+      "prompt": "La desertificación afecta principalmente a:",
+      "options": {
+        "a": "Las áreas costeras urbanas.",
+        "b": "Los bosques tropicales húmedos.",
+        "c": "Las zonas polares.",
+        "d": "Las zonas áridas y semiáridas."
+      },
+      "correct": "d",
+      "explanation": "La desertificación es la degradación del suelo en zonas áridas, semiáridas y subhúmedas secas."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es un ejemplo de acción para la adaptación al cambio climático?",
+      "options": {
+        "a": "Aumento del consumo de plásticos.",
+        "b": "Construcción de infraestructuras resistentes a desastres naturales.",
+        "c": "Reducción de áreas verdes urbanas.",
+        "d": "Incremento del uso de transporte privado."
+      },
+      "correct": "b",
+      "explanation": "Adaptarse es prepararse para los efectos del cambio climático, por ejemplo con infraestructuras resistentes a desastres naturales."
+    },
+    {
+      "type": "single",
+      "prompt": "El ODS 13 está relacionado principalmente con:",
+      "options": {
+        "a": "La educación de calidad.",
+        "b": "La igualdad de género.",
+        "c": "La acción por el clima.",
+        "d": "El trabajo decente y crecimiento económico."
+      },
+      "correct": "c",
+      "explanation": "El ODS 13 es \"Acción por el clima\"."
+    },
+    {
+      "type": "single",
+      "prompt": "La reforestación de zonas degradadas ayuda principalmente a:",
+      "options": {
+        "a": "Reducir la biodiversidad.",
+        "b": "Fomentar el calentamiento global.",
+        "c": "Incrementar los incendios forestales.",
+        "d": "Combatir la desertificación."
+      },
+      "correct": "d",
+      "explanation": "Reforestar protege el suelo, retiene el agua y ayuda a combatir la desertificación."
+    },
+    {
+      "type": "single",
+      "prompt": "Un agricultor que usa técnicas de rotación de cultivos está fomentando:",
+      "options": {
+        "a": "La pérdida de fertilidad.",
+        "b": "La erosión acelerada.",
+        "c": "La conservación del suelo.",
+        "d": "La desertificación."
+      },
+      "correct": "c",
+      "explanation": "La rotación de cultivos mantiene la fertilidad y protege el suelo."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué se entiende por riesgo ambiental?",
+      "options": {
+        "a": "La probabilidad de que un daño ambiental afecte a un sistema natural o social.",
+        "b": "La ventaja de explotar un recurso natural.",
+        "c": "El aumento de zonas verdes en entornos urbanos.",
+        "d": "La generación de políticas sostenibles."
+      },
+      "correct": "a",
+      "explanation": "El riesgo ambiental es la probabilidad de que un daño ambiental afecte a un sistema natural o social."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué sector tiene mayor impacto en la emisión de gases de efecto invernadero?",
+      "options": {
+        "a": "Sector energético.",
+        "b": "Sector educativo.",
+        "c": "Sector cultural.",
+        "d": "Sector bancario."
+      },
+      "correct": "a",
+      "explanation": "El sector energético, por la quema de combustibles fósiles, es el que más gases de efecto invernadero emite."
+    }
+  ],
+  2: [
+      {
+          "type": "single",
+          "prompt": "Una empresa que reduce su huella de carbono cumple con:",
+          "options": {
+              "a": "Programas de expansión industrial descontrolada.",
+              "b": "Campañas de consumo indiscriminado.",
+              "c": "Compromisos de sostenibilidad ambiental.",
+              "d": "Estrategias de obsolescencia programada."
+          },
+          "correct": "c",
+          "explanation": "Reducir la huella de carbono es un compromiso de sostenibilidad ambiental: se emiten menos gases de efecto invernadero."
+      },
+      {
+          "type": "single",
+          "prompt": "La recuperación de especies en peligro forma parte de:",
+          "options": {
+              "a": "La expansión urbana intensiva.",
+              "b": "La conservación de la biodiversidad.",
+              "c": "La degradación de ecosistemas.",
+              "d": "La pérdida de hábitats."
+          },
+          "correct": "b",
+          "explanation": "Recuperar especies amenazadas es una acción de conservación de la biodiversidad."
+      },
+      {
+          "type": "single",
+          "prompt": "La implementación de paneles solares en viviendas fomenta:",
+          "options": {
+              "a": "El aumento del consumo de combustibles fósiles.",
+              "b": "La contaminación de suelos urbanos.",
+              "c": "La dependencia del petróleo.",
+              "d": "La autosuficiencia energética."
+          },
+          "correct": "d",
+          "explanation": "Los paneles solares permiten generar energía propia, lo que fomenta la autosuficiencia energética."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que apuesta por el ecodiseño de productos está buscando:",
+          "options": {
+              "a": "Incrementar la generación de residuos.",
+              "b": "Reducir el impacto ambiental desde la fase de diseño.",
+              "c": "Fomentar el consumo desechable.",
+              "d": "Disminuir la vida útil de sus productos."
+          },
+          "correct": "b",
+          "explanation": "El ecodiseño integra criterios ambientales desde el diseño del producto para reducir su impacto durante todo su ciclo de vida."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué acción contribuye a la desertificación?",
+          "options": {
+              "a": "La rotación de cultivos.",
+              "b": "La deforestación intensiva.",
+              "c": "La plantación de árboles autóctonos.",
+              "d": "El uso responsable del agua."
+          },
+          "correct": "b",
+          "explanation": "La deforestación intensiva deja el suelo desprotegido, favorece la erosión y la pérdida de fertilidad, y contribuye a la desertificación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué representa el concepto de huella ecológica?",
+          "options": {
+              "a": "La medida del impacto humano sobre los ecosistemas.",
+              "b": "La cantidad de plantas autóctonas en una región.",
+              "c": "El volumen de aire limpio disponible.",
+              "d": "El número de especies migratorias en un ecosistema."
+          },
+          "correct": "a",
+          "explanation": "La huella ecológica mide la presión que ejerce la actividad humana sobre los ecosistemas (recursos consumidos y residuos generados)."
+      },
+      {
+          "type": "single",
+          "prompt": "En un municipio, la creación de parques urbanos responde a:",
+          "options": {
+              "a": "La adaptación al cambio climático.",
+              "b": "La reducción de biodiversidad.",
+              "c": "El aumento del tráfico rodado.",
+              "d": "La promoción de zonas industriales."
+          },
+          "correct": "a",
+          "explanation": "Los parques urbanos reducen el efecto isla de calor y mejoran la resiliencia de la ciudad: son una medida de adaptación al cambio climático."
+      },
+      {
+          "type": "single",
+          "prompt": "Una ciudad que implementa sistemas de transporte público eléctrico busca:",
+          "options": {
+              "a": "Reducir la emisión de gases contaminantes.",
+              "b": "Aumentar el tráfico privado.",
+              "c": "Incrementar la dependencia energética fósil.",
+              "d": "Reducir los espacios peatonales."
+          },
+          "correct": "a",
+          "explanation": "El transporte público eléctrico disminuye las emisiones de gases contaminantes y mejora la calidad del aire."
+      },
+      {
+          "type": "single",
+          "prompt": "Una de las consecuencias de la degradación del suelo es:",
+          "options": {
+              "a": "Aumento de la biodiversidad.",
+              "b": "Reducción de la capacidad agrícola.",
+              "c": "Recuperación de especies autóctonas.",
+              "d": "Mejora de la fertilidad natural."
+          },
+          "correct": "b",
+          "explanation": "Un suelo degradado pierde fertilidad y estructura, por lo que se reduce su capacidad agrícola."
+      },
+      {
+          "type": "single",
+          "prompt": "Un aspecto clave para alcanzar los ODS es:",
+          "options": {
+              "a": "La reducción de iniciativas educativas.",
+              "b": "El aislamiento de comunidades rurales.",
+              "c": "La cooperación internacional y multisectorial.",
+              "d": "El aumento del consumo desmedido."
+          },
+          "correct": "c",
+          "explanation": "La Agenda 2030 requiere alianzas y cooperación entre países y sectores (ODS 17)."
+      }
+  ],
+  3: [
+      {
+          "type": "single",
+          "prompt": "¿Qué componente no es característico de un modelo sostenible de ciudad?",
+          "options": {
+              "a": "Aumento de áreas verdes urbanas.",
+              "b": "Promoción de movilidad sostenible.",
+              "c": "Expansión ilimitada de zonas urbanas sin planificación.",
+              "d": "Eficiencia en la gestión de residuos."
+          },
+          "correct": "c",
+          "explanation": "Una ciudad sostenible planifica su crecimiento; la expansión ilimitada y sin planificación es justo lo contrario."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una medida efectiva para mitigar el cambio climático?",
+          "options": {
+              "a": "Incrementar el uso de fertilizantes químicos.",
+              "b": "Ampliar la producción industrial de carbón.",
+              "c": "Expandir la deforestación en zonas rurales.",
+              "d": "Reducir el consumo de combustibles fósiles."
+          },
+          "correct": "d",
+          "explanation": "Reducir los combustibles fósiles disminuye las emisiones de gases de efecto invernadero, que es la base de la mitigación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una de las principales causas de la pérdida de biodiversidad?",
+          "options": {
+              "a": "La conservación de parques nacionales.",
+              "b": "La implementación de energías renovables.",
+              "c": "La destrucción de hábitats naturales.",
+              "d": "La reforestación masiva."
+          },
+          "correct": "c",
+          "explanation": "La destrucción de hábitats es una de las principales causas de pérdida de especies."
+      },
+      {
+          "type": "single",
+          "prompt": "Un riesgo asociado a la falta de gestión de residuos sólidos es:",
+          "options": {
+              "a": "La restauración de ecosistemas.",
+              "b": "La mejora de la calidad del aire.",
+              "c": "La contaminación del suelo y del agua.",
+              "d": "La disminución de enfermedades infecciosas."
+          },
+          "correct": "c",
+          "explanation": "Los residuos mal gestionados filtran contaminantes al suelo y al agua."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué significa economía circular?",
+          "options": {
+              "a": "Un modelo basado en la extracción y el consumo masivo.",
+              "b": "Un sistema de comercio internacional de recursos naturales.",
+              "c": "Un modelo económico basado en la reducción, reutilización y reciclaje.",
+              "d": "Una forma de maximizar el uso de combustibles fósiles."
+          },
+          "correct": "c",
+          "explanation": "La economía circular busca mantener los materiales en uso el mayor tiempo posible: reducir, reutilizar y reciclar."
+      },
+      {
+          "type": "single",
+          "prompt": "Uno de los principales objetivos de la sostenibilidad social es:",
+          "options": {
+              "a": "Incrementar las diferencias económicas.",
+              "b": "Reducir los servicios básicos accesibles.",
+              "c": "Promover el consumo ilimitado.",
+              "d": "Lograr la equidad y la justicia social."
+          },
+          "correct": "d",
+          "explanation": "La sostenibilidad social persigue la equidad, la justicia social y el acceso a servicios básicos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de los siguientes es un principio de la economía circular?",
+          "options": {
+              "a": "Fabricación de productos de corta duración.",
+              "b": "Aumento del uso de materias primas vírgenes.",
+              "c": "Diseño de productos para facilitar su reparación y reciclaje.",
+              "d": "Promoción de la obsolescencia programada."
+          },
+          "correct": "c",
+          "explanation": "Diseñar productos reparables y reciclables alarga su vida útil y reduce residuos."
+      },
+      {
+          "type": "single",
+          "prompt": "Una comunidad que opta por energías limpias está apostando por:",
+          "options": {
+              "a": "Un futuro energético sostenible.",
+              "b": "La explotación intensiva de recursos fósiles.",
+              "c": "El aumento de la dependencia petrolera.",
+              "d": "La degradación de los suelos agrícolas."
+          },
+          "correct": "a",
+          "explanation": "Las energías limpias reducen emisiones y dependencia fósil, apostando por un futuro energético sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué actividad incrementa la huella hídrica de una región?",
+          "options": {
+              "a": "El desarrollo de energías renovables.",
+              "b": "La agricultura intensiva.",
+              "c": "La reforestación de bosques.",
+              "d": "La instalación de paneles solares."
+          },
+          "correct": "b",
+          "explanation": "La agricultura intensiva es la mayor consumidora de agua, por lo que incrementa la huella hídrica."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué tipo de energía es NO renovable?",
+          "options": {
+              "a": "Eólica.",
+              "b": "Solar.",
+              "c": "Carbón.",
+              "d": "Hidroeléctrica."
+          },
+          "correct": "c",
+          "explanation": "El carbón es un combustible fósil: se agota y no se regenera a escala humana."
+      }
+  ],
+  4: [
+      {
+          "type": "single",
+          "prompt": "¿Qué consecuencia tiene el cambio climático sobre los océanos?",
+          "options": {
+              "a": "Incremento de la biodiversidad marina.",
+              "b": "Disminución del nivel del mar.",
+              "c": "Estabilización de las corrientes oceánicas.",
+              "d": "Aumento de la acidificación del agua."
+          },
+          "correct": "d",
+          "explanation": "Los océanos absorben CO₂, lo que aumenta la acidificación del agua y daña a organismos como corales y moluscos."
+      },
+      {
+          "type": "single",
+          "prompt": "El consumo responsable implica:",
+          "options": {
+              "a": "Buscar siempre el producto más barato sin importar su impacto.",
+              "b": "Fomentar el consumismo desmedido.",
+              "c": "Ignorar el origen de los productos adquiridos.",
+              "d": "Adquirir productos respetuosos con el medio ambiente y socialmente justos."
+          },
+          "correct": "d",
+          "explanation": "Consumir de forma responsable es elegir productos respetuosos con el medio ambiente y socialmente justos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué dimensión del desarrollo sostenible abarca la erradicación de la pobreza?",
+          "options": {
+              "a": "Dimensión social.",
+              "b": "Dimensión ambiental.",
+              "c": "Dimensión tecnológica.",
+              "d": "Dimensión industrial."
+          },
+          "correct": "a",
+          "explanation": "La erradicación de la pobreza pertenece a la dimensión social del desarrollo sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que minimiza residuos, utiliza materiales reciclados y optimiza recursos está aplicando:",
+          "options": {
+              "a": "Modelo de producción lineal.",
+              "b": "Modelo extractivo intensivo.",
+              "c": "Principios de economía circular.",
+              "d": "Modelo de consumo acelerado."
+          },
+          "correct": "c",
+          "explanation": "Minimizar residuos, reciclar y optimizar recursos son principios de la economía circular."
+      },
+      {
+          "type": "single",
+          "prompt": "La reutilización de productos en vez de desecharlos contribuye a:",
+          "options": {
+              "a": "Aumentar la generación de basura.",
+              "b": "Incrementar la contaminación atmosférica.",
+              "c": "Reducir el volumen de residuos sólidos.",
+              "d": "Ampliar los vertederos."
+          },
+          "correct": "c",
+          "explanation": "Reutilizar alarga la vida de los productos y reduce el volumen de residuos sólidos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué prácticas impulsan el consumo sostenible?",
+          "options": {
+              "a": "Consumo de productos altamente procesados.",
+              "b": "Incremento del desperdicio alimentario.",
+              "c": "Preferencia por envases de un solo uso.",
+              "d": "Compra de productos locales y de temporada."
+          },
+          "correct": "d",
+          "explanation": "Los productos locales y de temporada reducen el transporte, el uso de recursos y las emisiones asociadas."
+      },
+      {
+          "type": "single",
+          "prompt": "Una familia que decide instalar un sistema de recogida de agua de lluvia está contribuyendo a:",
+          "options": {
+              "a": "El aumento del desperdicio hídrico.",
+              "b": "La contaminación de acuíferos.",
+              "c": "La gestión sostenible del agua.",
+              "d": "La reducción de áreas naturales."
+          },
+          "correct": "c",
+          "explanation": "Aprovechar el agua de lluvia reduce el consumo de agua potable: es gestión sostenible del agua."
+      },
+      {
+          "type": "single",
+          "prompt": "El ODS 7 busca:",
+          "options": {
+              "a": "Garantizar el acceso a una energía asequible, segura, sostenible y moderna para todos.",
+              "b": "Reducir la calidad del agua potable.",
+              "c": "Limitar el acceso a la educación básica.",
+              "d": "Fomentar el consumo masivo de combustibles fósiles."
+          },
+          "correct": "a",
+          "explanation": "El ODS 7 es «Energía asequible y no contaminante»: acceso a energía asequible, segura, sostenible y moderna para todos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿En qué consiste el desarrollo sostenible?",
+          "options": {
+              "a": "En maximizar los beneficios económicos a corto plazo.",
+              "b": "En satisfacer las necesidades actuales sin comprometer las de futuras generaciones.",
+              "c": "En fomentar el consumo masivo de recursos naturales.",
+              "d": "En priorizar el desarrollo industrial sobre el medio ambiente."
+          },
+          "correct": "b",
+          "explanation": "Es la definición del Informe Brundtland: satisfacer las necesidades presentes sin comprometer las de las generaciones futuras."
+      },
+      {
+          "type": "single",
+          "prompt": "Una comunidad que promueve el transporte en bicicleta frente al coche privado está fomentando:",
+          "options": {
+              "a": "Incremento de la contaminación atmosférica.",
+              "b": "Movilidad sostenible.",
+              "c": "Dependencia de combustibles fósiles.",
+              "d": "Reducción de áreas verdes."
+          },
+          "correct": "b",
+          "explanation": "La bicicleta no emite gases contaminantes y es un pilar de la movilidad sostenible."
+      }
+  ],
+  5: [
+      {
+          "type": "single",
+          "prompt": "Una empresa que apuesta por el ecodiseño de productos está buscando:",
+          "options": {
+              "a": "Incrementar la generación de residuos.",
+              "b": "Reducir el impacto ambiental desde la fase de diseño.",
+              "c": "Fomentar el consumo desechable.",
+              "d": "Disminuir la vida útil de sus productos."
+          },
+          "correct": "b",
+          "explanation": "El ecodiseño integra criterios ambientales desde el diseño del producto para reducir su impacto durante todo su ciclo de vida."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué se entiende por riesgo ambiental?",
+          "options": {
+              "a": "La probabilidad de que un daño ambiental afecte a un sistema natural o social.",
+              "b": "La ventaja de explotar un recurso natural.",
+              "c": "El aumento de zonas verdes en entornos urbanos.",
+              "d": "La generación de políticas sostenibles."
+          },
+          "correct": "a",
+          "explanation": "El riesgo ambiental es la probabilidad de que un daño ambiental afecte a un sistema natural o social."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué tipo de energía es NO renovable?",
+          "options": {
+              "a": "Eólica.",
+              "b": "Solar.",
+              "c": "Carbón.",
+              "d": "Hidroeléctrica."
+          },
+          "correct": "c",
+          "explanation": "El carbón es un combustible fósil: se agota y no se regenera a escala humana."
+      },
+      {
+          "type": "single",
+          "prompt": "Un riesgo asociado a la falta de gestión de residuos sólidos es:",
+          "options": {
+              "a": "La restauración de ecosistemas.",
+              "b": "La mejora de la calidad del aire.",
+              "c": "La contaminación del suelo y del agua.",
+              "d": "La disminución de enfermedades infecciosas."
+          },
+          "correct": "c",
+          "explanation": "Los residuos mal gestionados filtran contaminantes al suelo y al agua."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una medida efectiva para mitigar el cambio climático?",
+          "options": {
+              "a": "Incrementar el uso de fertilizantes químicos.",
+              "b": "Ampliar la producción industrial de carbón.",
+              "c": "Expandir la deforestación en zonas rurales.",
+              "d": "Reducir el consumo de combustibles fósiles."
+          },
+          "correct": "d",
+          "explanation": "Reducir los combustibles fósiles disminuye las emisiones de gases de efecto invernadero, que es la base de la mitigación."
+      },
+      {
+          "type": "single",
+          "prompt": "Una comunidad que promueve el transporte en bicicleta frente al coche privado está fomentando:",
+          "options": {
+              "a": "Incremento de la contaminación atmosférica.",
+              "b": "Movilidad sostenible.",
+              "c": "Dependencia de combustibles fósiles.",
+              "d": "Reducción de áreas verdes."
+          },
+          "correct": "b",
+          "explanation": "La bicicleta no emite gases contaminantes y es un pilar de la movilidad sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué representa el concepto de huella ecológica?",
+          "options": {
+              "a": "La medida del impacto humano sobre los ecosistemas.",
+              "b": "La cantidad de plantas autóctonas en una región.",
+              "c": "El volumen de aire limpio disponible.",
+              "d": "El número de especies migratorias en un ecosistema."
+          },
+          "correct": "a",
+          "explanation": "La huella ecológica mide la presión que ejerce la actividad humana sobre los ecosistemas (recursos consumidos y residuos generados)."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de los siguientes factores es un reto ambiental actual?",
+          "options": {
+              "a": "La mejora de la biodiversidad.",
+              "b": "El crecimiento de bosques tropicales.",
+              "c": "La reducción de desechos urbanos.",
+              "d": "El cambio climático."
+          },
+          "correct": "d",
+          "explanation": "El cambio climático es uno de los grandes retos ambientales actuales. Las demás opciones son cambios positivos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿En qué consiste el desarrollo sostenible?",
+          "options": {
+              "a": "En maximizar los beneficios económicos a corto plazo.",
+              "b": "En satisfacer las necesidades actuales sin comprometer las de futuras generaciones.",
+              "c": "En fomentar el consumo masivo de recursos naturales.",
+              "d": "En priorizar el desarrollo industrial sobre el medio ambiente."
+          },
+          "correct": "b",
+          "explanation": "Es la definición del Informe Brundtland: satisfacer las necesidades presentes sin comprometer las de las generaciones futuras."
+      },
+      {
+          "type": "single",
+          "prompt": "La implementación de paneles solares en viviendas fomenta:",
+          "options": {
+              "a": "El aumento del consumo de combustibles fósiles.",
+              "b": "La contaminación de suelos urbanos.",
+              "c": "La dependencia del petróleo.",
+              "d": "La autosuficiencia energética."
+          },
+          "correct": "d",
+          "explanation": "Los paneles solares permiten generar energía propia, lo que fomenta la autosuficiencia energética."
+      }
+  ],
+  6: [
+      {
+          "type": "single",
+          "prompt": "¿Qué prácticas impulsan el consumo sostenible?",
+          "options": {
+              "a": "Consumo de productos altamente procesados.",
+              "b": "Incremento del desperdicio alimentario.",
+              "c": "Preferencia por envases de un solo uso.",
+              "d": "Compra de productos locales y de temporada."
+          },
+          "correct": "d",
+          "explanation": "Los productos locales y de temporada reducen el transporte, el uso de recursos y las emisiones asociadas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una de las principales causas de la pérdida de biodiversidad?",
+          "options": {
+              "a": "La conservación de parques nacionales.",
+              "b": "La implementación de energías renovables.",
+              "c": "La destrucción de hábitats naturales.",
+              "d": "La reforestación masiva."
+          },
+          "correct": "c",
+          "explanation": "La destrucción de hábitats es una de las principales causas de pérdida de especies."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué sector tiene mayor impacto en la emisión de gases de efecto invernadero?",
+          "options": {
+              "a": "Sector energético.",
+              "b": "Sector educativo.",
+              "c": "Sector cultural.",
+              "d": "Sector bancario."
+          },
+          "correct": "a",
+          "explanation": "El sector energético, por la quema de combustibles fósiles, es el que más gases de efecto invernadero emite."
+      },
+      {
+          "type": "single",
+          "prompt": "Una comunidad que opta por energías limpias está apostando por:",
+          "options": {
+              "a": "Un futuro energético sostenible.",
+              "b": "La explotación intensiva de recursos fósiles.",
+              "c": "El aumento de la dependencia petrolera.",
+              "d": "La degradación de los suelos agrícolas."
+          },
+          "correct": "a",
+          "explanation": "Las energías limpias reducen emisiones y dependencia fósil, apostando por un futuro energético sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "En un municipio, la creación de parques urbanos responde a:",
+          "options": {
+              "a": "La adaptación al cambio climático.",
+              "b": "La reducción de biodiversidad.",
+              "c": "El aumento del tráfico rodado.",
+              "d": "La promoción de zonas industriales."
+          },
+          "correct": "a",
+          "explanation": "Los parques urbanos reducen el efecto isla de calor y mejoran la resiliencia de la ciudad: son una medida de adaptación al cambio climático."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de los siguientes es un principio de la economía circular?",
+          "options": {
+              "a": "Fabricación de productos de corta duración.",
+              "b": "Aumento del uso de materias primas vírgenes.",
+              "c": "Diseño de productos para facilitar su reparación y reciclaje.",
+              "d": "Promoción de la obsolescencia programada."
+          },
+          "correct": "c",
+          "explanation": "Diseñar productos reparables y reciclables alarga su vida útil y reduce residuos."
+      },
+      {
+          "type": "single",
+          "prompt": "El ODS 7 busca:",
+          "options": {
+              "a": "Garantizar el acceso a una energía asequible, segura, sostenible y moderna para todos.",
+              "b": "Reducir la calidad del agua potable.",
+              "c": "Limitar el acceso a la educación básica.",
+              "d": "Fomentar el consumo masivo de combustibles fósiles."
+          },
+          "correct": "a",
+          "explanation": "El ODS 7 es «Energía asequible y no contaminante»: acceso a energía asequible, segura, sostenible y moderna para todos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué significa economía circular?",
+          "options": {
+              "a": "Un modelo basado en la extracción y el consumo masivo.",
+              "b": "Un sistema de comercio internacional de recursos naturales.",
+              "c": "Un modelo económico basado en la reducción, reutilización y reciclaje.",
+              "d": "Una forma de maximizar el uso de combustibles fósiles."
+          },
+          "correct": "c",
+          "explanation": "La economía circular busca mantener los materiales en uso el mayor tiempo posible: reducir, reutilizar y reciclar."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué dimensión del desarrollo sostenible abarca la erradicación de la pobreza?",
+          "options": {
+              "a": "Dimensión social.",
+              "b": "Dimensión ambiental.",
+              "c": "Dimensión tecnológica.",
+              "d": "Dimensión industrial."
+          },
+          "correct": "a",
+          "explanation": "La erradicación de la pobreza pertenece a la dimensión social del desarrollo sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "La desertificación afecta principalmente a:",
+          "options": {
+              "a": "Las áreas costeras urbanas.",
+              "b": "Los bosques tropicales húmedos.",
+              "c": "Las zonas polares.",
+              "d": "Las zonas áridas y semiáridas."
+          },
+          "correct": "d",
+          "explanation": "La desertificación es la degradación del suelo en zonas áridas, semiáridas y subhúmedas secas."
+      }
+  ],
+  7: [
+      {
+          "type": "single",
+          "prompt": "El ODS 13 está relacionado principalmente con:",
+          "options": {
+              "a": "La educación de calidad.",
+              "b": "La igualdad de género.",
+              "c": "La acción por el clima.",
+              "d": "El trabajo decente y crecimiento económico."
+          },
+          "correct": "c",
+          "explanation": "El ODS 13 es «Acción por el clima»."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué consecuencia tiene el cambio climático sobre los océanos?",
+          "options": {
+              "a": "Incremento de la biodiversidad marina.",
+              "b": "Disminución del nivel del mar.",
+              "c": "Estabilización de las corrientes oceánicas.",
+              "d": "Aumento de la acidificación del agua."
+          },
+          "correct": "d",
+          "explanation": "Los océanos absorben CO₂, lo que aumenta la acidificación del agua y daña a organismos como corales y moluscos."
+      },
+      {
+          "type": "single",
+          "prompt": "La reutilización de productos en vez de desecharlos contribuye a:",
+          "options": {
+              "a": "Aumentar la generación de basura.",
+              "b": "Incrementar la contaminación atmosférica.",
+              "c": "Reducir el volumen de residuos sólidos.",
+              "d": "Ampliar los vertederos."
+          },
+          "correct": "c",
+          "explanation": "Reutilizar alarga la vida de los productos y reduce el volumen de residuos sólidos."
+      },
+      {
+          "type": "single",
+          "prompt": "Una organización que invierte en energías renovables está apostando por:",
+          "options": {
+              "a": "La intensificación del uso de combustibles fósiles.",
+              "b": "La producción de residuos no reciclables.",
+              "c": "La generación de energía nuclear.",
+              "d": "La mitigación del cambio climático."
+          },
+          "correct": "d",
+          "explanation": "Las energías renovables reducen las emisiones de gases de efecto invernadero, es decir, mitigan el cambio climático."
+      },
+      {
+          "type": "single",
+          "prompt": "La reforestación de zonas degradadas ayuda principalmente a:",
+          "options": {
+              "a": "Reducir la biodiversidad.",
+              "b": "Fomentar el calentamiento global.",
+              "c": "Incrementar los incendios forestales.",
+              "d": "Combatir la desertificación."
+          },
+          "correct": "d",
+          "explanation": "Reforestar protege el suelo, retiene el agua y ayuda a combatir la desertificación."
+      },
+      {
+          "type": "single",
+          "prompt": "Una de las consecuencias de la degradación del suelo es:",
+          "options": {
+              "a": "Aumento de la biodiversidad.",
+              "b": "Reducción de la capacidad agrícola.",
+              "c": "Recuperación de especies autóctonas.",
+              "d": "Mejora de la fertilidad natural."
+          },
+          "correct": "b",
+          "explanation": "Un suelo degradado pierde fertilidad y estructura, por lo que se reduce su capacidad agrícola."
+      },
+      {
+          "type": "single",
+          "prompt": "Una ciudad que implementa sistemas de transporte público eléctrico busca:",
+          "options": {
+              "a": "Reducir la emisión de gases contaminantes.",
+              "b": "Aumentar el tráfico privado.",
+              "c": "Incrementar la dependencia energética fósil.",
+              "d": "Reducir los espacios peatonales."
+          },
+          "correct": "a",
+          "explanation": "El transporte público eléctrico disminuye las emisiones de gases contaminantes y mejora la calidad del aire."
+      },
+      {
+          "type": "single",
+          "prompt": "El consumo responsable implica:",
+          "options": {
+              "a": "Buscar siempre el producto más barato sin importar su impacto.",
+              "b": "Fomentar el consumismo desmedido.",
+              "c": "Ignorar el origen de los productos adquiridos.",
+              "d": "Adquirir productos respetuosos con el medio ambiente y socialmente justos."
+          },
+          "correct": "d",
+          "explanation": "Consumir de forma responsable es elegir productos respetuosos con el medio ambiente y socialmente justos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué componente no es característico de un modelo sostenible de ciudad?",
+          "options": {
+              "a": "Aumento de áreas verdes urbanas.",
+              "b": "Promoción de movilidad sostenible.",
+              "c": "Expansión ilimitada de zonas urbanas sin planificación.",
+              "d": "Eficiencia en la gestión de residuos."
+          },
+          "correct": "c",
+          "explanation": "Una ciudad sostenible planifica su crecimiento; la expansión ilimitada y sin planificación es justo lo contrario."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que minimiza residuos, utiliza materiales reciclados y optimiza recursos está aplicando:",
+          "options": {
+              "a": "Modelo de producción lineal.",
+              "b": "Modelo extractivo intensivo.",
+              "c": "Principios de economía circular.",
+              "d": "Modelo de consumo acelerado."
+          },
+          "correct": "c",
+          "explanation": "Minimizar residuos, reciclar y optimizar recursos son principios de la economía circular."
+      }
+  ],
+  8: [
+      {
+          "type": "single",
+          "prompt": "Uno de los principales objetivos de la sostenibilidad social es:",
+          "options": {
+              "a": "Incrementar las diferencias económicas.",
+              "b": "Reducir los servicios básicos accesibles.",
+              "c": "Promover el consumo ilimitado.",
+              "d": "Lograr la equidad y la justicia social."
+          },
+          "correct": "d",
+          "explanation": "La sostenibilidad social persigue la equidad, la justicia social y el acceso a servicios básicos."
+      },
+      {
+          "type": "single",
+          "prompt": "Una familia que decide instalar un sistema de recogida de agua de lluvia está contribuyendo a:",
+          "options": {
+              "a": "El aumento del desperdicio hídrico.",
+              "b": "La contaminación de acuíferos.",
+              "c": "La gestión sostenible del agua.",
+              "d": "La reducción de áreas naturales."
+          },
+          "correct": "c",
+          "explanation": "Aprovechar el agua de lluvia reduce el consumo de agua potable: es gestión sostenible del agua."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué actividad incrementa la huella hídrica de una región?",
+          "options": {
+              "a": "El desarrollo de energías renovables.",
+              "b": "La agricultura intensiva.",
+              "c": "La reforestación de bosques.",
+              "d": "La instalación de paneles solares."
+          },
+          "correct": "b",
+          "explanation": "La agricultura intensiva es la mayor consumidora de agua, por lo que incrementa la huella hídrica."
+      },
+      {
+          "type": "single",
+          "prompt": "Un agricultor que usa técnicas de rotación de cultivos está fomentando:",
+          "options": {
+              "a": "La pérdida de fertilidad.",
+              "b": "La erosión acelerada.",
+              "c": "La conservación del suelo.",
+              "d": "La desertificación."
+          },
+          "correct": "c",
+          "explanation": "La rotación de cultivos mantiene la fertilidad y protege el suelo."
+      },
+      {
+          "type": "single",
+          "prompt": "La recuperación de especies en peligro forma parte de:",
+          "options": {
+              "a": "La expansión urbana intensiva.",
+              "b": "La conservación de la biodiversidad.",
+              "c": "La degradación de ecosistemas.",
+              "d": "La pérdida de hábitats."
+          },
+          "correct": "b",
+          "explanation": "Recuperar especies amenazadas es una acción de conservación de la biodiversidad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué acción contribuye a la desertificación?",
+          "options": {
+              "a": "La rotación de cultivos.",
+              "b": "La deforestación intensiva.",
+              "c": "La plantación de árboles autóctonos.",
+              "d": "El uso responsable del agua."
+          },
+          "correct": "b",
+          "explanation": "La deforestación intensiva deja el suelo desprotegido, favorece la erosión y la pérdida de fertilidad, y contribuye a la desertificación."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que reduce su huella de carbono cumple con:",
+          "options": {
+              "a": "Programas de expansión industrial descontrolada.",
+              "b": "Campañas de consumo indiscriminado.",
+              "c": "Compromisos de sostenibilidad ambiental.",
+              "d": "Estrategias de obsolescencia programada."
+          },
+          "correct": "c",
+          "explanation": "Reducir la huella de carbono es un compromiso de sostenibilidad ambiental: se emiten menos gases de efecto invernadero."
+      },
+      {
+          "type": "single",
+          "prompt": "Un aspecto clave para alcanzar los ODS es:",
+          "options": {
+              "a": "La reducción de iniciativas educativas.",
+              "b": "El aislamiento de comunidades rurales.",
+              "c": "La cooperación internacional y multisectorial.",
+              "d": "El aumento del consumo desmedido."
+          },
+          "correct": "c",
+          "explanation": "La Agenda 2030 requiere alianzas y cooperación entre países y sectores (ODS 17)."
+      },
+      {
+          "type": "single",
+          "prompt": "El uso de compostaje doméstico permite:",
+          "options": {
+              "a": "Reducir los residuos orgánicos.",
+              "b": "Incrementar los gases contaminantes.",
+              "c": "Aumentar la generación de residuos no biodegradables.",
+              "d": "Fomentar la desertificación urbana."
+          },
+          "correct": "a",
+          "explanation": "El compostaje transforma los restos orgánicos en abono, lo que reduce los residuos orgánicos que acaban en el vertedero."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es un ejemplo de acción para la adaptación al cambio climático?",
+          "options": {
+              "a": "Aumento del consumo de plásticos.",
+              "b": "Construcción de infraestructuras resistentes a desastres naturales.",
+              "c": "Reducción de áreas verdes urbanas.",
+              "d": "Incremento del uso de transporte privado."
+          },
+          "correct": "b",
+          "explanation": "Adaptarse es prepararse para los efectos del cambio climático, por ejemplo con infraestructuras resistentes a desastres naturales."
+      }
+  ],
+  9: [
+      {
+          "type": "single",
+          "prompt": "El consumo responsable implica:",
+          "options": {
+              "a": "Buscar siempre el producto más barato sin importar su impacto.",
+              "b": "Fomentar el consumismo desmedido.",
+              "c": "Ignorar el origen de los productos adquiridos.",
+              "d": "Adquirir productos respetuosos con el medio ambiente y socialmente justos."
+          },
+          "correct": "d",
+          "explanation": "Consumir de forma responsable es elegir productos respetuosos con el medio ambiente y socialmente justos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una de las principales causas de la pérdida de biodiversidad?",
+          "options": {
+              "a": "La conservación de parques nacionales.",
+              "b": "La implementación de energías renovables.",
+              "c": "La destrucción de hábitats naturales.",
+              "d": "La reforestación masiva."
+          },
+          "correct": "c",
+          "explanation": "La destrucción de hábitats es una de las principales causas de pérdida de especies."
+      },
+      {
+          "type": "single",
+          "prompt": "Una comunidad que promueve el transporte en bicicleta frente al coche privado está fomentando:",
+          "options": {
+              "a": "Incremento de la contaminación atmosférica.",
+              "b": "Movilidad sostenible.",
+              "c": "Dependencia de combustibles fósiles.",
+              "d": "Reducción de áreas verdes."
+          },
+          "correct": "b",
+          "explanation": "La bicicleta no emite gases contaminantes y es un pilar de la movilidad sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué representa el concepto de huella ecológica?",
+          "options": {
+              "a": "La medida del impacto humano sobre los ecosistemas.",
+              "b": "La cantidad de plantas autóctonas en una región.",
+              "c": "El volumen de aire limpio disponible.",
+              "d": "El número de especies migratorias en un ecosistema."
+          },
+          "correct": "a",
+          "explanation": "La huella ecológica mide la presión que ejerce la actividad humana sobre los ecosistemas (recursos consumidos y residuos generados)."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué actividad incrementa la huella hídrica de una región?",
+          "options": {
+              "a": "El desarrollo de energías renovables.",
+              "b": "La agricultura intensiva.",
+              "c": "La reforestación de bosques.",
+              "d": "La instalación de paneles solares."
+          },
+          "correct": "b",
+          "explanation": "La agricultura intensiva es la mayor consumidora de agua, por lo que incrementa la huella hídrica."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué tipo de energía es NO renovable?",
+          "options": {
+              "a": "Eólica.",
+              "b": "Solar.",
+              "c": "Carbón.",
+              "d": "Hidroeléctrica."
+          },
+          "correct": "c",
+          "explanation": "El carbón es un combustible fósil: se agota y no se regenera a escala humana."
+      },
+      {
+          "type": "single",
+          "prompt": "Una de las consecuencias de la degradación del suelo es:",
+          "options": {
+              "a": "Aumento de la biodiversidad.",
+              "b": "Reducción de la capacidad agrícola.",
+              "c": "Recuperación de especies autóctonas.",
+              "d": "Mejora de la fertilidad natural."
+          },
+          "correct": "b",
+          "explanation": "Un suelo degradado pierde fertilidad y estructura, por lo que se reduce su capacidad agrícola."
+      },
+      {
+          "type": "single",
+          "prompt": "Uno de los principales objetivos de la sostenibilidad social es:",
+          "options": {
+              "a": "Incrementar las diferencias económicas.",
+              "b": "Reducir los servicios básicos accesibles.",
+              "c": "Promover el consumo ilimitado.",
+              "d": "Lograr la equidad y la justicia social."
+          },
+          "correct": "d",
+          "explanation": "La sostenibilidad social persigue la equidad, la justicia social y el acceso a servicios básicos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de los siguientes es un principio de la economía circular?",
+          "options": {
+              "a": "Fabricación de productos de corta duración.",
+              "b": "Aumento del uso de materias primas vírgenes.",
+              "c": "Diseño de productos para facilitar su reparación y reciclaje.",
+              "d": "Promoción de la obsolescencia programada."
+          },
+          "correct": "c",
+          "explanation": "Diseñar productos reparables y reciclables alarga su vida útil y reduce residuos."
+      },
+      {
+          "type": "single",
+          "prompt": "Una organización que invierte en energías renovables está apostando por:",
+          "options": {
+              "a": "La intensificación del uso de combustibles fósiles.",
+              "b": "La producción de residuos no reciclables.",
+              "c": "La generación de energía nuclear.",
+              "d": "La mitigación del cambio climático."
+          },
+          "correct": "d",
+          "explanation": "Las energías renovables reducen las emisiones de gases de efecto invernadero, es decir, mitigan el cambio climático."
+      }
+  ],
+  10: [
+      {
+          "type": "single",
+          "prompt": "Una comunidad que opta por energías limpias está apostando por:",
+          "options": {
+              "a": "Un futuro energético sostenible.",
+              "b": "La explotación intensiva de recursos fósiles.",
+              "c": "El aumento de la dependencia petrolera.",
+              "d": "La degradación de los suelos agrícolas."
+          },
+          "correct": "a",
+          "explanation": "Las energías limpias reducen emisiones y dependencia fósil, apostando por un futuro energético sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que minimiza residuos, utiliza materiales reciclados y optimiza recursos está aplicando:",
+          "options": {
+              "a": "Modelo de producción lineal.",
+              "b": "Modelo extractivo intensivo.",
+              "c": "Principios de economía circular.",
+              "d": "Modelo de consumo acelerado."
+          },
+          "correct": "c",
+          "explanation": "Minimizar residuos, reciclar y optimizar recursos son principios de la economía circular."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué sector tiene mayor impacto en la emisión de gases de efecto invernadero?",
+          "options": {
+              "a": "Sector energético.",
+              "b": "Sector educativo.",
+              "c": "Sector cultural.",
+              "d": "Sector bancario."
+          },
+          "correct": "a",
+          "explanation": "El sector energético, por la quema de combustibles fósiles, es el que más gases de efecto invernadero emite."
+      },
+      {
+          "type": "single",
+          "prompt": "En un municipio, la creación de parques urbanos responde a:",
+          "options": {
+              "a": "La adaptación al cambio climático.",
+              "b": "La reducción de biodiversidad.",
+              "c": "El aumento del tráfico rodado.",
+              "d": "La promoción de zonas industriales."
+          },
+          "correct": "a",
+          "explanation": "Los parques urbanos reducen el efecto isla de calor y mejoran la resiliencia de la ciudad: son una medida de adaptación al cambio climático."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que reduce su huella de carbono cumple con:",
+          "options": {
+              "a": "Programas de expansión industrial descontrolada.",
+              "b": "Campañas de consumo indiscriminado.",
+              "c": "Compromisos de sostenibilidad ambiental.",
+              "d": "Estrategias de obsolescencia programada."
+          },
+          "correct": "c",
+          "explanation": "Reducir la huella de carbono es un compromiso de sostenibilidad ambiental: se emiten menos gases de efecto invernadero."
+      },
+      {
+          "type": "single",
+          "prompt": "La reforestación de zonas degradadas ayuda principalmente a:",
+          "options": {
+              "a": "Reducir la biodiversidad.",
+              "b": "Fomentar el calentamiento global.",
+              "c": "Incrementar los incendios forestales.",
+              "d": "Combatir la desertificación."
+          },
+          "correct": "d",
+          "explanation": "Reforestar protege el suelo, retiene el agua y ayuda a combatir la desertificación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una medida efectiva para mitigar el cambio climático?",
+          "options": {
+              "a": "Incrementar el uso de fertilizantes químicos.",
+              "b": "Ampliar la producción industrial de carbón.",
+              "c": "Expandir la deforestación en zonas rurales.",
+              "d": "Reducir el consumo de combustibles fósiles."
+          },
+          "correct": "d",
+          "explanation": "Reducir los combustibles fósiles disminuye las emisiones de gases de efecto invernadero, que es la base de la mitigación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué prácticas impulsan el consumo sostenible?",
+          "options": {
+              "a": "Consumo de productos altamente procesados.",
+              "b": "Incremento del desperdicio alimentario.",
+              "c": "Preferencia por envases de un solo uso.",
+              "d": "Compra de productos locales y de temporada."
+          },
+          "correct": "d",
+          "explanation": "Los productos locales y de temporada reducen el transporte, el uso de recursos y las emisiones asociadas."
+      },
+      {
+          "type": "single",
+          "prompt": "El ODS 7 busca:",
+          "options": {
+              "a": "Garantizar el acceso a una energía asequible, segura, sostenible y moderna para todos.",
+              "b": "Reducir la calidad del agua potable.",
+              "c": "Limitar el acceso a la educación básica.",
+              "d": "Fomentar el consumo masivo de combustibles fósiles."
+          },
+          "correct": "a",
+          "explanation": "El ODS 7 es «Energía asequible y no contaminante»: acceso a energía asequible, segura, sostenible y moderna para todos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es un ejemplo de acción para la adaptación al cambio climático?",
+          "options": {
+              "a": "Aumento del consumo de plásticos.",
+              "b": "Construcción de infraestructuras resistentes a desastres naturales.",
+              "c": "Reducción de áreas verdes urbanas.",
+              "d": "Incremento del uso de transporte privado."
+          },
+          "correct": "b",
+          "explanation": "Adaptarse es prepararse para los efectos del cambio climático, por ejemplo con infraestructuras resistentes a desastres naturales."
+      }
+  ],
+  11: [
+      {
+          "type": "single",
+          "prompt": "¿Cuál de los siguientes factores es un reto ambiental actual?",
+          "options": {
+              "a": "La mejora de la biodiversidad.",
+              "b": "El crecimiento de bosques tropicales.",
+              "c": "La reducción de desechos urbanos.",
+              "d": "El cambio climático."
+          },
+          "correct": "d",
+          "explanation": "El cambio climático es uno de los grandes retos ambientales actuales. Las demás opciones son cambios positivos."
+      },
+      {
+          "type": "single",
+          "prompt": "El uso de compostaje doméstico permite:",
+          "options": {
+              "a": "Reducir los residuos orgánicos.",
+              "b": "Incrementar los gases contaminantes.",
+              "c": "Aumentar la generación de residuos no biodegradables.",
+              "d": "Fomentar la desertificación urbana."
+          },
+          "correct": "a",
+          "explanation": "El compostaje transforma los restos orgánicos en abono, lo que reduce los residuos orgánicos que acaban en el vertedero."
+      },
+      {
+          "type": "single",
+          "prompt": "Una organización que invierte en energías renovables está apostando por:",
+          "options": {
+              "a": "La intensificación del uso de combustibles fósiles.",
+              "b": "La producción de residuos no reciclables.",
+              "c": "La generación de energía nuclear.",
+              "d": "La mitigación del cambio climático."
+          },
+          "correct": "d",
+          "explanation": "Las energías renovables reducen las emisiones de gases de efecto invernadero, es decir, mitigan el cambio climático."
+      },
+      {
+          "type": "single",
+          "prompt": "La desertificación afecta principalmente a:",
+          "options": {
+              "a": "Las áreas costeras urbanas.",
+              "b": "Los bosques tropicales húmedos.",
+              "c": "Las zonas polares.",
+              "d": "Las zonas áridas y semiáridas."
+          },
+          "correct": "d",
+          "explanation": "La desertificación es la degradación del suelo en zonas áridas, semiáridas y subhúmedas secas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es un ejemplo de acción para la adaptación al cambio climático?",
+          "options": {
+              "a": "Aumento del consumo de plásticos.",
+              "b": "Construcción de infraestructuras resistentes a desastres naturales.",
+              "c": "Reducción de áreas verdes urbanas.",
+              "d": "Incremento del uso de transporte privado."
+          },
+          "correct": "b",
+          "explanation": "Adaptarse es prepararse para los efectos del cambio climático, por ejemplo con infraestructuras resistentes a desastres naturales."
+      },
+      {
+          "type": "single",
+          "prompt": "El ODS 13 está relacionado principalmente con:",
+          "options": {
+              "a": "La educación de calidad.",
+              "b": "La igualdad de género.",
+              "c": "La acción por el clima.",
+              "d": "El trabajo decente y crecimiento económico."
+          },
+          "correct": "c",
+          "explanation": "El ODS 13 es \"Acción por el clima\"."
+      },
+      {
+          "type": "single",
+          "prompt": "La reforestación de zonas degradadas ayuda principalmente a:",
+          "options": {
+              "a": "Reducir la biodiversidad.",
+              "b": "Fomentar el calentamiento global.",
+              "c": "Incrementar los incendios forestales.",
+              "d": "Combatir la desertificación."
+          },
+          "correct": "d",
+          "explanation": "Reforestar protege el suelo, retiene el agua y ayuda a combatir la desertificación."
+      },
+      {
+          "type": "single",
+          "prompt": "Un agricultor que usa técnicas de rotación de cultivos está fomentando:",
+          "options": {
+              "a": "La pérdida de fertilidad.",
+              "b": "La erosión acelerada.",
+              "c": "La conservación del suelo.",
+              "d": "La desertificación."
+          },
+          "correct": "c",
+          "explanation": "La rotación de cultivos mantiene la fertilidad y protege el suelo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué se entiende por riesgo ambiental?",
+          "options": {
+              "a": "La probabilidad de que un daño ambiental afecte a un sistema natural o social.",
+              "b": "La ventaja de explotar un recurso natural.",
+              "c": "El aumento de zonas verdes en entornos urbanos.",
+              "d": "La generación de políticas sostenibles."
+          },
+          "correct": "a",
+          "explanation": "El riesgo ambiental es la probabilidad de que un daño ambiental afecte a un sistema natural o social."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué sector tiene mayor impacto en la emisión de gases de efecto invernadero?",
+          "options": {
+              "a": "Sector energético.",
+              "b": "Sector educativo.",
+              "c": "Sector cultural.",
+              "d": "Sector bancario."
+          },
+          "correct": "a",
+          "explanation": "El sector energético, por la quema de combustibles fósiles, es el que más gases de efecto invernadero emite."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que reduce su huella de carbono cumple con:",
+          "options": {
+              "a": "Programas de expansión industrial descontrolada.",
+              "b": "Campañas de consumo indiscriminado.",
+              "c": "Compromisos de sostenibilidad ambiental.",
+              "d": "Estrategias de obsolescencia programada."
+          },
+          "correct": "c",
+          "explanation": "Reducir la huella de carbono es un compromiso de sostenibilidad ambiental: se emiten menos gases de efecto invernadero."
+      },
+      {
+          "type": "single",
+          "prompt": "La recuperación de especies en peligro forma parte de:",
+          "options": {
+              "a": "La expansión urbana intensiva.",
+              "b": "La conservación de la biodiversidad.",
+              "c": "La degradación de ecosistemas.",
+              "d": "La pérdida de hábitats."
+          },
+          "correct": "b",
+          "explanation": "Recuperar especies amenazadas es una acción de conservación de la biodiversidad."
+      },
+      {
+          "type": "single",
+          "prompt": "La implementación de paneles solares en viviendas fomenta:",
+          "options": {
+              "a": "El aumento del consumo de combustibles fósiles.",
+              "b": "La contaminación de suelos urbanos.",
+              "c": "La dependencia del petróleo.",
+              "d": "La autosuficiencia energética."
+          },
+          "correct": "d",
+          "explanation": "Los paneles solares permiten generar energía propia, lo que fomenta la autosuficiencia energética."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que apuesta por el ecodiseño de productos está buscando:",
+          "options": {
+              "a": "Incrementar la generación de residuos.",
+              "b": "Reducir el impacto ambiental desde la fase de diseño.",
+              "c": "Fomentar el consumo desechable.",
+              "d": "Disminuir la vida útil de sus productos."
+          },
+          "correct": "b",
+          "explanation": "El ecodiseño integra criterios ambientales desde el diseño del producto para reducir su impacto durante todo su ciclo de vida."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué acción contribuye a la desertificación?",
+          "options": {
+              "a": "La rotación de cultivos.",
+              "b": "La deforestación intensiva.",
+              "c": "La plantación de árboles autóctonos.",
+              "d": "El uso responsable del agua."
+          },
+          "correct": "b",
+          "explanation": "La deforestación intensiva deja el suelo desprotegido, favorece la erosión y la pérdida de fertilidad, y contribuye a la desertificación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué representa el concepto de huella ecológica?",
+          "options": {
+              "a": "La medida del impacto humano sobre los ecosistemas.",
+              "b": "La cantidad de plantas autóctonas en una región.",
+              "c": "El volumen de aire limpio disponible.",
+              "d": "El número de especies migratorias en un ecosistema."
+          },
+          "correct": "a",
+          "explanation": "La huella ecológica mide la presión que ejerce la actividad humana sobre los ecosistemas (recursos consumidos y residuos generados)."
+      },
+      {
+          "type": "single",
+          "prompt": "En un municipio, la creación de parques urbanos responde a:",
+          "options": {
+              "a": "La adaptación al cambio climático.",
+              "b": "La reducción de biodiversidad.",
+              "c": "El aumento del tráfico rodado.",
+              "d": "La promoción de zonas industriales."
+          },
+          "correct": "a",
+          "explanation": "Los parques urbanos reducen el efecto isla de calor y mejoran la resiliencia de la ciudad: son una medida de adaptación al cambio climático."
+      },
+      {
+          "type": "single",
+          "prompt": "Una ciudad que implementa sistemas de transporte público eléctrico busca:",
+          "options": {
+              "a": "Reducir la emisión de gases contaminantes.",
+              "b": "Aumentar el tráfico privado.",
+              "c": "Incrementar la dependencia energética fósil.",
+              "d": "Reducir los espacios peatonales."
+          },
+          "correct": "a",
+          "explanation": "El transporte público eléctrico disminuye las emisiones de gases contaminantes y mejora la calidad del aire."
+      },
+      {
+          "type": "single",
+          "prompt": "Una de las consecuencias de la degradación del suelo es:",
+          "options": {
+              "a": "Aumento de la biodiversidad.",
+              "b": "Reducción de la capacidad agrícola.",
+              "c": "Recuperación de especies autóctonas.",
+              "d": "Mejora de la fertilidad natural."
+          },
+          "correct": "b",
+          "explanation": "Un suelo degradado pierde fertilidad y estructura, por lo que se reduce su capacidad agrícola."
+      },
+      {
+          "type": "single",
+          "prompt": "Un aspecto clave para alcanzar los ODS es:",
+          "options": {
+              "a": "La reducción de iniciativas educativas.",
+              "b": "El aislamiento de comunidades rurales.",
+              "c": "La cooperación internacional y multisectorial.",
+              "d": "El aumento del consumo desmedido."
+          },
+          "correct": "c",
+          "explanation": "La Agenda 2030 requiere alianzas y cooperación entre países y sectores (ODS 17)."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué componente no es característico de un modelo sostenible de ciudad?",
+          "options": {
+              "a": "Aumento de áreas verdes urbanas.",
+              "b": "Promoción de movilidad sostenible.",
+              "c": "Expansión ilimitada de zonas urbanas sin planificación.",
+              "d": "Eficiencia en la gestión de residuos."
+          },
+          "correct": "c",
+          "explanation": "Una ciudad sostenible planifica su crecimiento; la expansión ilimitada y sin planificación es justo lo contrario."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una medida efectiva para mitigar el cambio climático?",
+          "options": {
+              "a": "Incrementar el uso de fertilizantes químicos.",
+              "b": "Ampliar la producción industrial de carbón.",
+              "c": "Expandir la deforestación en zonas rurales.",
+              "d": "Reducir el consumo de combustibles fósiles."
+          },
+          "correct": "d",
+          "explanation": "Reducir los combustibles fósiles disminuye las emisiones de gases de efecto invernadero, que es la base de la mitigación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una de las principales causas de la pérdida de biodiversidad?",
+          "options": {
+              "a": "La conservación de parques nacionales.",
+              "b": "La implementación de energías renovables.",
+              "c": "La destrucción de hábitats naturales.",
+              "d": "La reforestación masiva."
+          },
+          "correct": "c",
+          "explanation": "La destrucción de hábitats es una de las principales causas de pérdida de especies."
+      },
+      {
+          "type": "single",
+          "prompt": "Un riesgo asociado a la falta de gestión de residuos sólidos es:",
+          "options": {
+              "a": "La restauración de ecosistemas.",
+              "b": "La mejora de la calidad del aire.",
+              "c": "La contaminación del suelo y del agua.",
+              "d": "La disminución de enfermedades infecciosas."
+          },
+          "correct": "c",
+          "explanation": "Los residuos mal gestionados filtran contaminantes al suelo y al agua."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué significa economía circular?",
+          "options": {
+              "a": "Un modelo basado en la extracción y el consumo masivo.",
+              "b": "Un sistema de comercio internacional de recursos naturales.",
+              "c": "Un modelo económico basado en la reducción, reutilización y reciclaje.",
+              "d": "Una forma de maximizar el uso de combustibles fósiles."
+          },
+          "correct": "c",
+          "explanation": "La economía circular busca mantener los materiales en uso el mayor tiempo posible: reducir, reutilizar y reciclar."
+      },
+      {
+          "type": "single",
+          "prompt": "Uno de los principales objetivos de la sostenibilidad social es:",
+          "options": {
+              "a": "Incrementar las diferencias económicas.",
+              "b": "Reducir los servicios básicos accesibles.",
+              "c": "Promover el consumo ilimitado.",
+              "d": "Lograr la equidad y la justicia social."
+          },
+          "correct": "d",
+          "explanation": "La sostenibilidad social persigue la equidad, la justicia social y el acceso a servicios básicos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de los siguientes es un principio de la economía circular?",
+          "options": {
+              "a": "Fabricación de productos de corta duración.",
+              "b": "Aumento del uso de materias primas vírgenes.",
+              "c": "Diseño de productos para facilitar su reparación y reciclaje.",
+              "d": "Promoción de la obsolescencia programada."
+          },
+          "correct": "c",
+          "explanation": "Diseñar productos reparables y reciclables alarga su vida útil y reduce residuos."
+      },
+      {
+          "type": "single",
+          "prompt": "Una comunidad que opta por energías limpias está apostando por:",
+          "options": {
+              "a": "Un futuro energético sostenible.",
+              "b": "La explotación intensiva de recursos fósiles.",
+              "c": "El aumento de la dependencia petrolera.",
+              "d": "La degradación de los suelos agrícolas."
+          },
+          "correct": "a",
+          "explanation": "Las energías limpias reducen emisiones y dependencia fósil, apostando por un futuro energético sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué actividad incrementa la huella hídrica de una región?",
+          "options": {
+              "a": "El desarrollo de energías renovables.",
+              "b": "La agricultura intensiva.",
+              "c": "La reforestación de bosques.",
+              "d": "La instalación de paneles solares."
+          },
+          "correct": "b",
+          "explanation": "La agricultura intensiva es la mayor consumidora de agua, por lo que incrementa la huella hídrica."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué tipo de energía es NO renovable?",
+          "options": {
+              "a": "Eólica.",
+              "b": "Solar.",
+              "c": "Carbón.",
+              "d": "Hidroeléctrica."
+          },
+          "correct": "c",
+          "explanation": "El carbón es un combustible fósil: se agota y no se regenera a escala humana."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué consecuencia tiene el cambio climático sobre los océanos?",
+          "options": {
+              "a": "Incremento de la biodiversidad marina.",
+              "b": "Disminución del nivel del mar.",
+              "c": "Estabilización de las corrientes oceánicas.",
+              "d": "Aumento de la acidificación del agua."
+          },
+          "correct": "d",
+          "explanation": "Los océanos absorben CO₂, lo que aumenta la acidificación del agua y daña a organismos como corales y moluscos."
+      },
+      {
+          "type": "single",
+          "prompt": "El consumo responsable implica:",
+          "options": {
+              "a": "Buscar siempre el producto más barato sin importar su impacto.",
+              "b": "Fomentar el consumismo desmedido.",
+              "c": "Ignorar el origen de los productos adquiridos.",
+              "d": "Adquirir productos respetuosos con el medio ambiente y socialmente justos."
+          },
+          "correct": "d",
+          "explanation": "Consumir de forma responsable es elegir productos respetuosos con el medio ambiente y socialmente justos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué dimensión del desarrollo sostenible abarca la erradicación de la pobreza?",
+          "options": {
+              "a": "Dimensión social.",
+              "b": "Dimensión ambiental.",
+              "c": "Dimensión tecnológica.",
+              "d": "Dimensión industrial."
+          },
+          "correct": "a",
+          "explanation": "La erradicación de la pobreza pertenece a la dimensión social del desarrollo sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "Una empresa que minimiza residuos, utiliza materiales reciclados y optimiza recursos está aplicando:",
+          "options": {
+              "a": "Modelo de producción lineal.",
+              "b": "Modelo extractivo intensivo.",
+              "c": "Principios de economía circular.",
+              "d": "Modelo de consumo acelerado."
+          },
+          "correct": "c",
+          "explanation": "Minimizar residuos, reciclar y optimizar recursos son principios de la economía circular."
+      },
+      {
+          "type": "single",
+          "prompt": "La reutilización de productos en vez de desecharlos contribuye a:",
+          "options": {
+              "a": "Aumentar la generación de basura.",
+              "b": "Incrementar la contaminación atmosférica.",
+              "c": "Reducir el volumen de residuos sólidos.",
+              "d": "Ampliar los vertederos."
+          },
+          "correct": "c",
+          "explanation": "Reutilizar alarga la vida de los productos y reduce el volumen de residuos sólidos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué prácticas impulsan el consumo sostenible?",
+          "options": {
+              "a": "Consumo de productos altamente procesados.",
+              "b": "Incremento del desperdicio alimentario.",
+              "c": "Preferencia por envases de un solo uso.",
+              "d": "Compra de productos locales y de temporada."
+          },
+          "correct": "d",
+          "explanation": "Los productos locales y de temporada reducen el transporte, el uso de recursos y las emisiones asociadas."
+      },
+      {
+          "type": "single",
+          "prompt": "Una familia que decide instalar un sistema de recogida de agua de lluvia está contribuyendo a:",
+          "options": {
+              "a": "El aumento del desperdicio hídrico.",
+              "b": "La contaminación de acuíferos.",
+              "c": "La gestión sostenible del agua.",
+              "d": "La reducción de áreas naturales."
+          },
+          "correct": "c",
+          "explanation": "Aprovechar el agua de lluvia reduce el consumo de agua potable: es gestión sostenible del agua."
+      },
+      {
+          "type": "single",
+          "prompt": "El ODS 7 busca:",
+          "options": {
+              "a": "Garantizar el acceso a una energía asequible, segura, sostenible y moderna para todos.",
+              "b": "Reducir la calidad del agua potable.",
+              "c": "Limitar el acceso a la educación básica.",
+              "d": "Fomentar el consumo masivo de combustibles fósiles."
+          },
+          "correct": "a",
+          "explanation": "El ODS 7 es «Energía asequible y no contaminante»: acceso a energía asequible, segura, sostenible y moderna para todos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿En qué consiste el desarrollo sostenible?",
+          "options": {
+              "a": "En maximizar los beneficios económicos a corto plazo.",
+              "b": "En satisfacer las necesidades actuales sin comprometer las de futuras generaciones.",
+              "c": "En fomentar el consumo masivo de recursos naturales.",
+              "d": "En priorizar el desarrollo industrial sobre el medio ambiente."
+          },
+          "correct": "b",
+          "explanation": "Es la definición del Informe Brundtland: satisfacer las necesidades presentes sin comprometer las de las generaciones futuras."
+      },
+      {
+          "type": "single",
+          "prompt": "Una comunidad que promueve el transporte en bicicleta frente al coche privado está fomentando:",
+          "options": {
+              "a": "Incremento de la contaminación atmosférica.",
+              "b": "Movilidad sostenible.",
+              "c": "Dependencia de combustibles fósiles.",
+              "d": "Reducción de áreas verdes."
+          },
+          "correct": "b",
+          "explanation": "La bicicleta no emite gases contaminantes y es un pilar de la movilidad sostenible."
+      }
+  ]
+};
+
+const examNames = { 11: 'EXAMEN TOTAL' };
+function examLabel(num) { return examNames[num] || ('Examen ' + num); }
+
+let currentExam = 1;
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let selectedMulti = new Set();
+
+function renderTabs() {
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = '';
+  Object.keys(exams).map(Number).forEach(num => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (num === currentExam ? ' active' : '');
+    btn.textContent = examLabel(num);
+    btn.onclick = () => switchExam(num);
+    tabsEl.appendChild(btn);
+  });
+}
+
+function switchExam(num) {
+  currentExam = num;
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('examSubtitle').textContent = examLabel(num);
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('quiz-root').classList.remove('hidden');
+  renderTabs();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const root = document.getElementById('quiz-root');
+  const questions = exams[currentExam];
+
+  if (!questions || questions.length === 0) {
+    root.innerHTML = `<div class="empty-state">Aún no hay preguntas cargadas para ${examLabel(currentExam)}.</div>`;
+    document.getElementById('progressFill').style.width = '0%';
+    return;
+  }
+
+  const q = questions[currentIndex];
+  answered = false;
+
+  if (q.type === 'select') {
+    renderSelectQuestion(q, questions);
+  } else {
+    renderChoiceQuestion(q, questions);
+  }
+  updateProgress();
+}
+
+function renderChoiceQuestion(q, questions) {
+  const root = document.getElementById('quiz-root');
+  const letters = ['a', 'b', 'c', 'd'];
+  const isMulti = q.type === 'multi';
+  selectedMulti = new Set();
+
+  let optionsHtml = '';
+  letters.forEach(letter => {
+    if (!q.options[letter]) return;
+    optionsHtml += `
+      <div class="option" id="opt-${letter}" onclick="selectOption('${letter}')">
+        <input type="${isMulti ? 'checkbox' : 'radio'}" name="q${currentIndex}" id="radio-${letter}">
+        <label for="radio-${letter}">${letter}) ${q.options[letter]}</label>
+      </div>
+    `;
+  });
+
+  root.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${currentIndex + 1} de ${questions.length}</div>
+      ${isMulti ? '<div class="question-tag">Selecciona una o más de una</div>' : ''}
+      <div class="question-prompt">${q.prompt}</div>
+      ${optionsHtml}
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled onclick="${isMulti ? 'confirmMulti()' : 'nextQuestion()'}">
+        ${isMulti ? 'Comprobar respuesta' : (currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta')}
+      </button>
+    </div>
+  `;
+}
+
+function renderSelectQuestion(q, questions) {
+  const root = document.getElementById('quiz-root');
+
+  let rowsHtml = '';
+  q.rows.forEach((row, ri) => {
+    let optsHtml = '<option value="">Elegir...</option>';
+    q.matchOptions.forEach(opt => {
+      optsHtml += `<option value="${opt}">${opt}</option>`;
+    });
+    rowsHtml += `
+      <div class="match-row" id="match-${ri}">
+        <div class="match-label">${row.label}</div>
+        <select id="select-${ri}" onchange="checkSelectReady()">${optsHtml}</select>
+      </div>
+    `;
+  });
+
+  root.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${currentIndex + 1} de ${questions.length}</div>
+      <div class="question-tag">Empareja cada elemento</div>
+      <div class="question-prompt">${q.prompt}</div>
+      ${rowsHtml}
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled onclick="confirmSelect()">Comprobar respuesta</button>
+    </div>
+  `;
+}
+
+function checkSelectReady() {
+  const q = exams[currentExam][currentIndex];
+  const allFilled = q.rows.every((row, ri) => document.getElementById(`select-${ri}`).value !== '');
+  document.getElementById('nextBtn').disabled = !allFilled;
+}
+
+function confirmSelect() {
+  if (answered) return;
+  answered = true;
+  const q = exams[currentExam][currentIndex];
+  let allCorrect = true;
+
+  q.rows.forEach((row, ri) => {
+    const sel = document.getElementById(`select-${ri}`);
+    sel.disabled = true;
+    const rowEl = document.getElementById(`match-${ri}`);
+    if (sel.value === row.correct) {
+      rowEl.classList.add('correct');
+    } else {
+      rowEl.classList.add('incorrect');
+      allCorrect = false;
+    }
+  });
+
+  if (allCorrect) score++;
+
+  showExplanation(allCorrect, q.explanation);
+
+  const questions = exams[currentExam];
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.textContent = currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta';
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = false;
+}
+
+function selectOption(letter) {
+  if (answered) return;
+  const q = exams[currentExam][currentIndex];
+
+  if (q.type === 'multi') {
+    const checkbox = document.getElementById(`radio-${letter}`);
+    checkbox.checked = !checkbox.checked;
+    if (checkbox.checked) selectedMulti.add(letter);
+    else selectedMulti.delete(letter);
+    document.getElementById('nextBtn').disabled = selectedMulti.size === 0;
+    return;
+  }
+
+  answered = true;
+  const letters = ['a', 'b', 'c', 'd'];
+
+  letters.forEach(l => {
+    const optEl = document.getElementById(`opt-${l}`);
+    if (!optEl) return;
+    optEl.style.pointerEvents = 'none';
+    if (l === q.correct) optEl.classList.add('correct');
+    else if (l === letter) optEl.classList.add('incorrect');
+  });
+
+  document.getElementById(`radio-${letter}`).checked = true;
+
+  const isCorrect = letter === q.correct;
+  if (isCorrect) score++;
+
+  showExplanation(isCorrect, q.explanation);
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function confirmMulti() {
+  if (answered) return;
+  answered = true;
+  const q = exams[currentExam][currentIndex];
+  const letters = ['a', 'b', 'c', 'd'];
+  const correctSet = new Set(q.correct);
+
+  const chosen = Array.from(selectedMulti);
+  const isCorrect = chosen.length === correctSet.size && chosen.every(l => correctSet.has(l));
+  if (isCorrect) score++;
+
+  letters.forEach(l => {
+    const optEl = document.getElementById(`opt-${l}`);
+    if (!optEl) return;
+    optEl.style.pointerEvents = 'none';
+    if (correctSet.has(l)) optEl.classList.add('correct');
+    else if (selectedMulti.has(l)) optEl.classList.add('incorrect');
+  });
+
+  showExplanation(isCorrect, q.explanation);
+
+  const nextBtn = document.getElementById('nextBtn');
+  const questions = exams[currentExam];
+  nextBtn.textContent = currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta';
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = false;
+}
+
+function showExplanation(isCorrect, explanationText) {
+  const expEl = document.getElementById('explanation');
+  expEl.innerHTML = `
+    <div class="verdict ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '¡Correcto!' : 'Incorrecto.'}</div>
+    <div>${explanationText}</div>
+  `;
+  expEl.classList.add('show');
+}
+
+function nextQuestion() {
+  currentIndex++;
+  const questions = exams[currentExam];
+  if (currentIndex < questions.length) {
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function updateProgress() {
+  const questions = exams[currentExam];
+  const pct = (currentIndex / questions.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function showResults() {
+  document.getElementById('quiz-root').classList.add('hidden');
+  document.getElementById('progressFill').style.width = '100%';
+  const resultsEl = document.getElementById('results');
+  resultsEl.classList.add('show');
+  const total = exams[currentExam].length;
+  document.getElementById('scoreText').textContent = `${score}/${total}`;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('scoreDetail').textContent = `${pct}% de aciertos`;
+}
+
+function restartQuiz() {
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('quiz-root').classList.remove('hidden');
+  renderQuestion();
+}
+
+renderTabs();
+renderQuestion();
+</script>
+</body>
+</html>

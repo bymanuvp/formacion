@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sostenibilidad</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --card-bg: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --correct: #16a34a;
+    --incorrect: #dc2626;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px 16px 60px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin: 0;
+    width: auto;
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); background: none; opacity: 1; }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .question-number {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .question-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: #eef2ff;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+  .question-prompt {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .option:hover { background: #f0f4ff; }
+  .option input { margin-top: 3px; }
+  .option label { cursor: pointer; line-height: 1.4; }
+  .option.correct { border-color: var(--correct); background: #f0fdf4; }
+  .option.incorrect { border-color: var(--incorrect); background: #fef2f2; }
+
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .match-row.correct { border-color: var(--correct); background: #f0fdf4; }
+  .match-row.incorrect { border-color: var(--incorrect); background: #fef2f2; }
+  .match-label { flex: 1; min-width: 200px; line-height: 1.4; }
+  .match-row select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    min-width: 160px;
+    background: #fff;
+    font-size: 0.95rem;
+  }
+
+  .explanation {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 0.9rem;
+    color: #374151;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .verdict { font-weight: 700; margin-bottom: 4px; }
+  .verdict.correct { color: var(--correct); }
+  .verdict.incorrect { color: var(--incorrect); }
+  button.next-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+  }
+  button.next-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.next-btn:hover:not(:disabled) { opacity: 0.9; }
+  .results {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .results.show { display: block; }
+  .score { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 8px 0; }
+  .score-label { color: var(--muted); margin-bottom: 20px; }
+  .restart-btn { background: #374151; }
+  #quiz-root.hidden { display: none; }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Sostenibilidad - TEMA 1</h1>
+  <div class="subtitle" id="examSubtitle">Examen 1</div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div id="quiz-root"></div>
+
+  <div class="results" id="results">
+    <div class="score-label">Tu puntuación</div>
+    <div class="score" id="scoreText">0/10</div>
+    <div id="scoreDetail" style="color:var(--muted); margin-bottom:20px;"></div>
+    <button class="next-btn restart-btn" onclick="restartQuiz()">Repetir examen</button>
+  </div>
+</div>
+
+<script>
+// Cada examen es un array de 10 preguntas.
+// type: "single" (una respuesta correcta, a/b/c/d) o "select" (emparejar filas con un desplegable).
+const exams = {
+  1: [
+    {
+      "type": "single",
+      "prompt": "¿Cómo pueden las empresas contribuir al desarrollo local?",
+      "options": {
+        "a": "Invirtiendo en proyectos sociales y fomentando el crecimiento comunitario",
+        "b": "Reduciendo su participación en programas de responsabilidad social",
+        "c": "Evadiendo su impacto social y centrándose solo en beneficios económicos"
+      },
+      "correct": "a",
+      "explanation": "Invertir en proyectos sociales y fomentar el crecimiento de la comunidad es la forma de contribuir al desarrollo local. Las otras opciones apuntan a lo contrario."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es una ventaja de una gobernanza empresarial bien estructurada?",
+      "options": {
+        "a": "Mayor confianza de inversores y stakeholders",
+        "b": "Aumento de riesgos legales y financieros",
+        "c": "Reducción de la sostenibilidad a largo plazo"
+      },
+      "correct": "a",
+      "explanation": "Una buena gobernanza aporta transparencia y control, lo que genera confianza en inversores y grupos de interés."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué evalúan los factores sociales en una empresa?",
+      "options": {
+        "a": "Su relación con empleados, clientes, proveedores y la comunidad",
+        "b": "Únicamente su impacto en el mercado financiero",
+        "c": "Exclusivamente la eficiencia en su producción"
+      },
+      "correct": "a",
+      "explanation": "El factor social (la S de ESG) analiza cómo se relaciona la empresa con las personas: empleados, clientes, proveedores y comunidad."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué analizan los factores de gobernanza en una empresa?",
+      "options": {
+        "a": "La estructura de gestión y la transparencia en la toma de decisiones",
+        "b": "Únicamente la estrategia de marketing y publicidad",
+        "c": "Solo el impacto ambiental sin considerar la gestión empresarial"
+      },
+      "correct": "a",
+      "explanation": "La gobernanza (la G de ESG) se centra en cómo se dirige la empresa: estructura de gestión, transparencia y toma de decisiones."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué aspecto es clave en la relación entre sostenibilidad y empleados?",
+      "options": {
+        "a": "Condiciones laborales justas y bienestar en el trabajo",
+        "b": "Exclusión de políticas de diversidad e inclusión",
+        "c": "Ambientes laborales sin valores éticos ni sostenibles"
+      },
+      "correct": "a",
+      "explanation": "Una empresa sostenible garantiza condiciones laborales justas, bienestar, diversidad e inclusión."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué beneficio obtiene una empresa con una estrategia social sólida?",
+      "options": {
+        "a": "Mayor compromiso y productividad de los empleados",
+        "b": "Pérdida de confianza por parte de los consumidores",
+        "c": "Aumento de conflictos laborales y problemas legales"
+      },
+      "correct": "a",
+      "explanation": "Una estrategia social sólida refuerza el compromiso de la plantilla y, con ello, su productividad."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué significa el concepto de sostenibilidad?",
+      "options": {
+        "a": "La capacidad de un sistema para mantenerse en equilibrio sin agotar los recursos esenciales",
+        "b": "El uso de los recursos sin ningún tipo de limitación",
+        "c": "La prohibición del uso de recursos naturales en la producción"
+      },
+      "correct": "a",
+      "explanation": "Sostenibilidad es mantener el equilibrio de un sistema sin agotar los recursos esenciales; no implica ni uso ilimitado ni prohibición total."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo pueden la Inteligencia Artificial y el Big Data mejorar la sostenibilidad en las empresas?",
+      "options": {
+        "a": "Optimizando el uso de recursos y reduciendo emisiones",
+        "b": "Aumentando la cantidad de residuos generados",
+        "c": "Eliminando procesos de reciclaje"
+      },
+      "correct": "a",
+      "explanation": "Analizar grandes volúmenes de datos permite optimizar recursos, reducir emisiones y mejorar la eficiencia."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo pueden las empresas reducir costes operativos con la sostenibilidad?",
+      "options": {
+        "a": "Mediante el uso eficiente de recursos, energías renovables y economía circular",
+        "b": "Aumentando la producción sin considerar el impacto ambiental",
+        "c": "Reduciendo los estándares de calidad de los productos"
+      },
+      "correct": "a",
+      "explanation": "El uso eficiente de recursos, las energías renovables y la economía circular reducen el gasto operativo a medio y largo plazo."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo pueden las empresas ganar ventaja competitiva en sostenibilidad?",
+      "options": {
+        "a": "Ofreciendo productos con ecoetiquetas y demostrando responsabilidad corporativa",
+        "b": "Evitando certificaciones ambientales y sociales",
+        "c": "Reduciendo la calidad de los productos para bajar costos"
+      },
+      "correct": "a",
+      "explanation": "Las ecoetiquetas y una responsabilidad corporativa demostrable diferencian a la empresa y generan confianza."
+    }
+  ],
+  2: [
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son las tres dimensiones principales de la sostenibilidad?",
+      "options": {
+        "a": "Ambiental, social y económica",
+        "b": "Económica, tecnológica y comercial",
+        "c": "Industrial, financiera y energética",
+        "d": "Productiva, administrativa y fiscal"
+      },
+      "correct": "a",
+      "explanation": "Las tres dimensiones de la sostenibilidad son la ambiental, la social y la económica."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué finalidad tiene la eficiencia energética en una empresa?",
+      "options": {
+        "a": "Obtener el mismo servicio utilizando una menor cantidad de energía",
+        "b": "Aumentar el consumo energético para incrementar la producción",
+        "c": "Eliminar completamente el uso de electricidad",
+        "d": "Sustituir todos los equipos por otros de mayor consumo"
+      },
+      "correct": "a",
+      "explanation": "Eficiencia energética es lograr el mismo resultado gastando menos energía, no eliminar la electricidad ni consumir más."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es un beneficio social de la sostenibilidad en las empresas?",
+      "options": {
+        "a": "Promover la equidad, diversidad y bienestar de los empleados",
+        "b": "Reducir el número de trabajadores para minimizar costos",
+        "c": "Eliminar programas de responsabilidad social corporativa"
+      },
+      "correct": "a",
+      "explanation": "El beneficio social está en la equidad, la diversidad y el bienestar de las personas que trabajan en la empresa."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué representa la economía circular?",
+      "options": {
+        "a": "Un modelo que busca mantener los productos y materiales en uso durante el mayor tiempo posible",
+        "b": "Un sistema basado en producir, utilizar y eliminar rápidamente los productos",
+        "c": "Un modelo centrado exclusivamente en aumentar las ventas",
+        "d": "Un sistema que sustituye todas las materias primas por productos importados"
+      },
+      "correct": "a",
+      "explanation": "La economía circular mantiene productos y materiales en uso el mayor tiempo posible. El modelo de producir, usar y tirar es la economía lineal."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo pueden beneficiarse los proveedores con prácticas sostenibles?",
+      "options": {
+        "a": "Obteniendo ventajas competitivas y fortaleciendo relaciones comerciales",
+        "b": "Perdiendo oportunidades de negocio en mercados sostenibles",
+        "c": "Evitando la optimización de recursos en la producción"
+      },
+      "correct": "a",
+      "explanation": "Las prácticas sostenibles dan ventaja competitiva a los proveedores y refuerzan sus relaciones comerciales."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo ayuda la automatización en la sostenibilidad empresarial?",
+      "options": {
+        "a": "Minimizando desperdicios en los procesos industriales",
+        "b": "Aumentando la extracción de recursos sin control",
+        "c": "Eliminando la necesidad de eficiencia energética"
+      },
+      "correct": "a",
+      "explanation": "La automatización ajusta los procesos con precisión y reduce desperdicios."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo contribuye la tecnología blockchain a la sostenibilidad?",
+      "options": {
+        "a": "Asegurando transacciones transparentes y rastreables para verificar el origen sostenible de los productos",
+        "b": "Acelerando la producción sin controles de impacto ambiental",
+        "c": "Eliminando la necesidad de regulaciones ambientales"
+      },
+      "correct": "a",
+      "explanation": "Blockchain registra transacciones transparentes y rastreables, lo que permite verificar el origen sostenible de los productos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el objetivo del Acuerdo de París en relación con la temperatura global?",
+      "options": {
+        "a": "Evitar cualquier cambio en la temperatura",
+        "b": "Limitar el aumento de la temperatura global por debajo de 2°C, con esfuerzos para no superar 1.5°C",
+        "c": "Permitir un aumento de hasta 5°C en zonas industriales"
+      },
+      "correct": "b",
+      "explanation": "El Acuerdo de París busca mantener el aumento de la temperatura global por debajo de 2 °C, intentando no superar 1,5 °C."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué acción refuerza la ética empresarial y la transparencia?",
+      "options": {
+        "a": "Implementar políticas anticorrupción y códigos de conducta",
+        "b": "Ocultar información financiera relevante a los inversores",
+        "c": "Fomentar prácticas poco éticas para aumentar beneficios"
+      },
+      "correct": "a",
+      "explanation": "Las políticas anticorrupción y los códigos de conducta refuerzan la ética y la transparencia."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es una estrategia de economía circular en las empresas?",
+      "options": {
+        "a": "Rediseñar productos para facilitar su reciclaje o reutilización",
+        "b": "Aumentar la producción sin considerar el reciclaje",
+        "c": "Fabricar productos desechables sin planes de reutilización"
+      },
+      "correct": "a",
+      "explanation": "Rediseñar los productos para que se puedan reciclar o reutilizar es una estrategia típica de economía circular."
+    }
+  ],
+  3: [
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el objetivo del Reglamento sobre Divulgación de Finanzas Sostenibles (SFDR)?",
+      "options": {
+        "a": "Garantizar la transparencia en inversiones sostenibles",
+        "b": "Eliminar impuestos a las empresas ecológicas",
+        "c": "Obligar a todas las empresas a ser 100% sostenibles"
+      },
+      "correct": "a",
+      "explanation": "El SFDR obliga a los actores financieros a informar con transparencia sobre cómo integran los riesgos y criterios de sostenibilidad en sus inversiones. No elimina impuestos ni impone ser 100 % sostenible."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué estrategia de la Unión Europea busca alcanzar la neutralidad climática en 2050?",
+      "options": {
+        "a": "Pacto Verde Europeo",
+        "b": "Protocolo de Montreal",
+        "c": "Acuerdo de Kioto"
+      },
+      "correct": "a",
+      "explanation": "El Pacto Verde Europeo es la hoja de ruta de la UE para ser climáticamente neutra en 2050."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es la principal característica del Sustainability Accounting Standards Board (SASB)?",
+      "options": {
+        "a": "Desarrolla estándares sectoriales específicos para la medición de criterios ASG",
+        "b": "Se enfoca exclusivamente en la regulación gubernamental",
+        "c": "No tiene relación con inversionistas ni otras iniciativas de sostenibilidad"
+      },
+      "correct": "a",
+      "explanation": "El SASB define estándares específicos por sector para medir y comunicar los criterios ASG, y está orientado a la información útil para inversores."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo se garantiza la equidad en la toma de decisiones empresariales?",
+      "options": {
+        "a": "Protegiendo a los inversores minoritarios y fomentando la transparencia",
+        "b": "Otorgando beneficios exclusivos solo a los principales accionistas",
+        "c": "Excluyendo a pequeños inversores de las decisiones clave"
+      },
+      "correct": "a",
+      "explanation": "La equidad exige proteger a los inversores minoritarios y actuar con transparencia, sin privilegiar solo a los grandes accionistas."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué acuerdo fue el primero en ser legalmente vinculante para la reducción de gases de efecto invernadero?",
+      "options": {
+        "a": "Protocolo de Kioto",
+        "b": "Acuerdo de París",
+        "c": "Convenio de Estocolmo"
+      },
+      "correct": "a",
+      "explanation": "El Protocolo de Kioto (1997) fue el primero con objetivos vinculantes de reducción de gases de efecto invernadero. El Convenio de Estocolmo trata de contaminantes orgánicos persistentes."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué papel desempeñan las empresas en la comunidad?",
+      "options": {
+        "a": "Generar un impacto positivo en el medio ambiente y la economía local",
+        "b": "Reducir su participación en programas de responsabilidad social corporativa",
+        "c": "Ignorar su influencia en el desarrollo comunitario"
+      },
+      "correct": "a",
+      "explanation": "Las empresas tienen un papel activo: generar impacto positivo en el entorno y en la economía local."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es una ventaja para las empresas que aplican estrategias ambientales?",
+      "options": {
+        "a": "Reducción de costes operativos mediante eficiencia energética",
+        "b": "Aumento de sanciones por incumplimiento normativo",
+        "c": "Pérdida de atractivo para inversores responsables"
+      },
+      "correct": "a",
+      "explanation": "Las estrategias ambientales, como la eficiencia energética, reducen costes operativos y hacen a la empresa más atractiva para inversores responsables."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo pueden las empresas mejorar su impacto social en el entorno laboral?",
+      "options": {
+        "a": "Implementando programas de inclusión y diversidad",
+        "b": "Limitando la contratación a un solo perfil de trabajador",
+        "c": "Reduciendo beneficios laborales para minimizar costos"
+      },
+      "correct": "a",
+      "explanation": "Los programas de inclusión y diversidad mejoran el impacto social dentro de la empresa."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Por qué es importante que la cultura corporativa esté alineada con valores sostenibles?",
+      "options": {
+        "a": "Porque fortalece la ética empresarial y la identidad de la organización",
+        "b": "Porque reduce la transparencia y evita el compromiso social",
+        "c": "Porque facilita prácticas poco éticas en el entorno laboral"
+      },
+      "correct": "a",
+      "explanation": "Una cultura alineada con valores sostenibles refuerza la ética y la identidad de la organización."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Por qué es importante la privacidad de los datos en la sostenibilidad empresarial?",
+      "options": {
+        "a": "Para garantizar la seguridad en el tratamiento de información sensible",
+        "b": "Para vender los datos de los clientes a terceros sin restricciones",
+        "c": "Para evitar la transparencia en la comunicación con los consumidores"
+      },
+      "correct": "a",
+      "explanation": "La privacidad de los datos forma parte de la responsabilidad social y de la gobernanza: protege la información sensible de clientes y empleados."
+    }
+  ],
+  4: [
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son los tres pilares de la sostenibilidad según el Informe Brundtland?",
+      "options": {
+        "a": "Economía, política y cultura",
+        "b": "Economía, medio ambiente y sociedad",
+        "c": "Recursos naturales, globalización y tecnología"
+      },
+      "correct": "b",
+      "explanation": "El Informe Brundtland (1987) plantea el desarrollo sostenible sobre tres pilares: economía, medio ambiente y sociedad."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el propósito principal del Global Reporting Initiative (GRI)?",
+      "options": {
+        "a": "Proporcionar principios y estándares para la divulgación de información en materia ambiental, social y de gobernanza",
+        "b": "Desarrollar regulaciones financieras específicas para cada industria",
+        "c": "Evitar la presentación de informes sobre sostenibilidad"
+      },
+      "correct": "a",
+      "explanation": "El GRI ofrece principios y estándares para que las organizaciones informen sobre su impacto ambiental, social y de gobernanza."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo mejora la sostenibilidad la relación de una empresa con clientes e inversores?",
+      "options": {
+        "a": "Generando confianza, fidelización y atractivo para inversiones sostenibles",
+        "b": "Disminuyendo la comunicación con los consumidores",
+        "c": "Aumentando únicamente el precio de los productos"
+      },
+      "correct": "a",
+      "explanation": "La sostenibilidad genera confianza y fidelización en los clientes, y hace a la empresa más atractiva para inversiones sostenibles."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál de las siguientes actuaciones contribuye directamente a reducir el consumo de recursos en una oficina?",
+      "options": {
+        "a": "Digitalizar documentos y reducir las impresiones innecesarias",
+        "b": "Imprimir todos los documentos para archivarlos en papel",
+        "c": "Mantener encendidos los equipos aunque no se utilicen",
+        "d": "Utilizar productos desechables siempre que sea posible"
+      },
+      "correct": "a",
+      "explanation": "Digitalizar y reducir impresiones ahorra papel, tinta y energía. Las otras opciones aumentan el consumo."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué opción de financiamiento está relacionada con la sostenibilidad?",
+      "options": {
+        "a": "Bonos verdes y fondos de inversión responsables",
+        "b": "Créditos bancarios tradicionales sin requisitos ambientales",
+        "c": "Subvenciones sin ninguna condición ecológica"
+      },
+      "correct": "a",
+      "explanation": "Los bonos verdes y los fondos de inversión responsables destinan el capital a proyectos con criterios ambientales o sociales."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuántos Objetivos de Desarrollo Sostenible (ODS) establece la Agenda 2030?",
+      "options": {
+        "a": "10",
+        "b": "17",
+        "c": "25"
+      },
+      "correct": "b",
+      "explanation": "La Agenda 2030 establece 17 Objetivos de Desarrollo Sostenible."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo beneficia a las empresas cumplir con las regulaciones ambientales?",
+      "options": {
+        "a": "Evita multas y sanciones",
+        "b": "Permite contaminar sin restricciones",
+        "c": "No tiene impacto en su funcionamiento"
+      },
+      "correct": "a",
+      "explanation": "Cumplir la normativa ambiental evita multas y sanciones, además de proteger la reputación de la empresa."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Por qué los inversores priorizan empresas con criterios Ambientales, Sociales y de Gobernanza?",
+      "options": {
+        "a": "Porque presentan menores riesgos financieros y mejor rendimiento a largo plazo",
+        "b": "Porque ignoran las regulaciones ambientales y sociales",
+        "c": "Porque no tienen impacto en la estabilidad del mercado"
+      },
+      "correct": "a",
+      "explanation": "Las empresas con buenos criterios ASG suelen tener menos riesgos y mejor rendimiento a largo plazo."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué son los residuos?",
+      "options": {
+        "a": "Materiales u objetos de los que su poseedor se desprende o tiene la intención de desprenderse",
+        "b": "Únicamente los productos que contienen sustancias peligrosas",
+        "c": "Todos los materiales almacenados en una empresa",
+        "d": "Exclusivamente los productos que pueden reciclarse"
+      },
+      "correct": "a",
+      "explanation": "Es la definición legal de residuo: cualquier material u objeto del que su poseedor se desprende o tiene intención de hacerlo."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el objetivo principal de la Agenda 2030 para el Desarrollo Sostenible?",
+      "options": {
+        "a": "Erradicar la pobreza, proteger el planeta y asegurar la prosperidad para todos",
+        "b": "Regular exclusivamente las actividades empresariales",
+        "c": "Reducir solo las emisiones de carbono sin otros compromisos"
+      },
+      "correct": "a",
+      "explanation": "La Agenda 2030 busca erradicar la pobreza, proteger el planeta y asegurar la prosperidad para todas las personas."
+    }
+  ],
+  5: [
+    {
+      "type": "single",
+      "prompt": "¿Qué relación existe entre sostenibilidad y responsabilidad social empresarial?",
+      "options": {
+        "a": "La responsabilidad social empresarial incorpora aspectos sociales, ambientales y económicos en la gestión de la organización",
+        "b": "La responsabilidad social empresarial se limita exclusivamente al pago de impuestos",
+        "c": "La responsabilidad social empresarial consiste únicamente en aumentar los beneficios",
+        "d": "La responsabilidad social empresarial solo afecta a las empresas industriales"
+      },
+      "correct": "a",
+      "explanation": "La RSE lleva la sostenibilidad a la gestión diaria de la empresa, integrando aspectos sociales, ambientales y económicos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál de estas opciones pertenece a las energías renovables?",
+      "options": {
+        "a": "Energía solar",
+        "b": "Carbón",
+        "c": "Petróleo",
+        "d": "Gas natural"
+      },
+      "correct": "a",
+      "explanation": "La energía solar es renovable. El carbón, el petróleo y el gas natural son combustibles fósiles."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Por qué la sostenibilidad se ha convertido en una necesidad estratégica para las empresas?",
+      "options": {
+        "a": "Porque mitiga impactos negativos, mejora la competitividad e impulsa la innovación",
+        "b": "Porque es una moda temporal sin beneficios reales",
+        "c": "Porque solo afecta a empresas del sector energético"
+      },
+      "correct": "a",
+      "explanation": "Reduce impactos negativos, mejora la competitividad e impulsa la innovación, y afecta a todos los sectores."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo impacta la sostenibilidad en la estabilidad financiera?",
+      "options": {
+        "a": "Reduce el riesgo financiero y mejora la rentabilidad en mercados volátiles",
+        "b": "Aumenta la volatilidad y el riesgo de sanciones",
+        "c": "Disminuye la confianza de los inversores y clientes"
+      },
+      "correct": "a",
+      "explanation": "Una gestión sostenible reduce riesgos y aporta rentabilidad más estable cuando los mercados son volátiles."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son algunos de los principios clave del Global Reporting Initiative (GRI)?",
+      "options": {
+        "a": "Inclusión de stakeholders, contexto de sostenibilidad, materialidad y exhaustividad",
+        "b": "Maximización de beneficios sin considerar impactos ambientales",
+        "c": "Reducción de la transparencia en informes corporativos"
+      },
+      "correct": "a",
+      "explanation": "Los principios de contenido del GRI son inclusión de los grupos de interés, contexto de sostenibilidad, materialidad y exhaustividad."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo pueden las empresas reducir su impacto ambiental?",
+      "options": {
+        "a": "Evaluando y reduciendo sus emisiones de gases de efecto invernadero",
+        "b": "Incrementando su consumo de energía sin restricciones",
+        "c": "Desarrollando productos sin considerar su impacto ecológico"
+      },
+      "correct": "a",
+      "explanation": "El primer paso es medir y después reducir las emisiones de gases de efecto invernadero."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué significa que una empresa incorpore criterios ambientales en sus compras?",
+      "options": {
+        "a": "Considerar aspectos como el consumo de recursos, la durabilidad o el impacto ambiental de los productos adquiridos",
+        "b": "Comprar siempre el producto más barato sin considerar otros factores",
+        "c": "Adquirir exclusivamente productos procedentes de otros países",
+        "d": "Comprar únicamente productos que utilicen envases de plástico"
+      },
+      "correct": "a",
+      "explanation": "Es la compra verde: valorar el consumo de recursos, la durabilidad y el impacto ambiental, no solo el precio."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué son los Objetivos de Desarrollo Sostenible (ODS)?",
+      "options": {
+        "a": "17 objetivos establecidos por Naciones Unidas dentro de la Agenda 2030 para abordar desafíos económicos, sociales y ambientales",
+        "b": "17 normas fiscales obligatorias para todas las empresas europeas",
+        "c": "17 objetivos destinados exclusivamente a reducir las emisiones industriales",
+        "d": "17 programas nacionales destinados únicamente a las administraciones públicas"
+      },
+      "correct": "a",
+      "explanation": "Son 17 objetivos de la ONU dentro de la Agenda 2030, que abarcan retos económicos, sociales y ambientales."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la huella de carbono?",
+      "options": {
+        "a": "Una medida de las emisiones de gases de efecto invernadero asociadas a una actividad, producto u organización",
+        "b": "La cantidad total de residuos sólidos generados por una empresa",
+        "c": "El consumo anual de agua de una organización",
+        "d": "La superficie ocupada por las instalaciones de una empresa"
+      },
+      "correct": "a",
+      "explanation": "La huella de carbono mide las emisiones de gases de efecto invernadero asociadas a una actividad, producto u organización."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo influye la sostenibilidad en el talento laboral?",
+      "options": {
+        "a": "Mejora la motivación y el compromiso de los trabajadores",
+        "b": "Disminuye la retención de talento en la empresa",
+        "c": "No tiene impacto en la satisfacción laboral"
+      },
+      "correct": "a",
+      "explanation": "Una empresa sostenible motiva más a su plantilla, aumenta su compromiso y ayuda a retener talento."
+    }
+  ],
+  6: [
+      {
+          "type": "single",
+          "prompt": "¿Cuántas metas se establecen dentro de los 17 ODS?",
+          "options": {
+              "a": "100",
+              "b": "125",
+              "c": "169"
+          },
+          "correct": "c",
+          "explanation": "Los 17 ODS de la Agenda 2030 se desglosan en 169 metas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué efecto tiene la sostenibilidad en la percepción de los consumidores?",
+          "options": {
+              "a": "Mayor confianza en la marca y fortalecimiento de la lealtad del cliente",
+              "b": "Menor interés por los productos y disminución de la competitividad",
+              "c": "Reducción del valor de la empresa en el mercado"
+          },
+          "correct": "a",
+          "explanation": "Una empresa sostenible genera más confianza en la marca y refuerza la lealtad de sus clientes."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué beneficio puede obtener una empresa al aplicar medidas de sostenibilidad?",
+          "options": {
+              "a": "Reducir determinados consumos y costes, mejorar la gestión de recursos y disminuir impactos ambientales",
+              "b": "Eliminar todos sus costes de funcionamiento",
+              "c": "Garantizar automáticamente un aumento de las ventas",
+              "d": "Evitar cualquier obligación legal relacionada con el medio ambiente"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad permite reducir consumos y costes y gestionar mejor los recursos; no elimina costes ni obligaciones legales ni garantiza ventas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué se entiende por desarrollo sostenible?",
+          "options": {
+              "a": "Un modelo que satisface las necesidades actuales sin comprometer la capacidad de las futuras generaciones",
+              "b": "Un modelo basado exclusivamente en el crecimiento económico",
+              "c": "Un modelo que prioriza la producción industrial sobre cualquier otro aspecto",
+              "d": "Un modelo que busca reducir únicamente el consumo de materias primas"
+          },
+          "correct": "a",
+          "explanation": "Es la definición del Informe Brundtland: satisfacer las necesidades presentes sin comprometer a las generaciones futuras."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el orden correcto de las primeras etapas de la jerarquía de gestión de residuos?",
+          "options": {
+              "a": "Prevención, reutilización y reciclado",
+              "b": "Reciclado, eliminación y prevención",
+              "c": "Eliminación, reutilización y prevención",
+              "d": "Incineración, eliminación y reutilización"
+          },
+          "correct": "a",
+          "explanation": "La jerarquía de residuos prioriza: prevención, preparación para la reutilización y reciclado, antes de la valorización y la eliminación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es un aspecto clave de los factores ambientales en la sostenibilidad empresarial?",
+          "options": {
+              "a": "Reducción de la huella de carbono y gestión eficiente de recursos",
+              "b": "Aumento del uso de combustibles fósiles",
+              "c": "Eliminación de políticas de reciclaje"
+          },
+          "correct": "a",
+          "explanation": "El factor ambiental (la «E» de ESG) se centra en reducir la huella de carbono y gestionar los recursos con eficiencia."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de las siguientes actuaciones favorece el consumo responsable en una empresa?",
+          "options": {
+              "a": "Priorizar productos duraderos, reparables y con menor impacto ambiental",
+              "b": "Sustituir productos antes de que termine su vida útil aunque funcionen correctamente",
+              "c": "Elegir siempre productos de un solo uso",
+              "d": "Aumentar las compras aunque no exista una necesidad real"
+          },
+          "correct": "a",
+          "explanation": "El consumo responsable prioriza productos duraderos, reparables y de menor impacto ambiental."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas mejorar su vínculo con las administraciones públicas?",
+          "options": {
+              "a": "Cumpliendo con normativas y regulaciones de sostenibilidad",
+              "b": "Ignorando las leyes ambientales y sociales",
+              "c": "Evitando auditorías y controles gubernamentales"
+          },
+          "correct": "a",
+          "explanation": "Cumplir las normativas de sostenibilidad refuerza la relación y la confianza con las administraciones."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué aspecto es fundamental en la sostenibilidad social?",
+          "options": {
+              "a": "Seguridad en el trabajo, equidad salarial y diversidad",
+              "b": "Reducción de los derechos laborales para maximizar beneficios",
+              "c": "Discriminación en la contratación de empleados"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad social se basa en seguridad laboral, equidad salarial y diversidad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué las empresas deben cumplir con normativas ambientales y sociales?",
+          "options": {
+              "a": "Para evitar sanciones y acceder a incentivos fiscales",
+              "b": "Para reducir la transparencia en la gestión empresarial",
+              "c": "Para evitar el acceso a beneficios gubernamentales"
+          },
+          "correct": "a",
+          "explanation": "Cumplir la normativa evita sanciones y permite acceder a incentivos fiscales y otros beneficios."
+      }
+  ],
+  7: [
+      {
+          "type": "single",
+          "prompt": "¿Cómo puede una empresa minimizar riesgos financieros y operativos?",
+          "options": {
+              "a": "Identificando y mitigando los riesgos de manera proactiva",
+              "b": "Ignorando posibles amenazas en el mercado",
+              "c": "Eliminando controles financieros para agilizar procesos"
+          },
+          "correct": "a",
+          "explanation": "La gestión proactiva de riesgos permite anticiparse a las amenazas y reducir su impacto financiero y operativo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de las siguientes medidas puede ayudar a reducir la huella de carbono de una oficina?",
+          "options": {
+              "a": "Reducir desplazamientos innecesarios y favorecer reuniones telemáticas cuando sean adecuadas",
+              "b": "Mantener la climatización encendida durante todo el día aunque no haya personas",
+              "c": "Incrementar el uso de vehículos privados para desplazamientos cortos",
+              "d": "Sustituir los documentos digitales por documentos impresos"
+          },
+          "correct": "a",
+          "explanation": "Reducir desplazamientos disminuye las emisiones de gases de efecto invernadero asociadas a la actividad de la oficina."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué beneficio puede obtener una empresa al aplicar medidas de sostenibilidad?",
+          "options": {
+              "a": "Reducir determinados consumos y costes, mejorar la gestión de recursos y disminuir impactos ambientales",
+              "b": "Eliminar todos sus costes de funcionamiento",
+              "c": "Garantizar automáticamente un aumento de las ventas",
+              "d": "Evitar cualquier obligación legal relacionada con el medio ambiente"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad permite reducir consumos y costes y gestionar mejor los recursos; no elimina costes ni obligaciones legales ni garantiza ventas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué relación existe entre sostenibilidad y responsabilidad social empresarial?",
+          "options": {
+              "a": "La responsabilidad social empresarial incorpora aspectos sociales, ambientales y económicos en la gestión de la organización",
+              "b": "La responsabilidad social empresarial se limita exclusivamente al pago de impuestos",
+              "c": "La responsabilidad social empresarial consiste únicamente en aumentar los beneficios",
+              "d": "La responsabilidad social empresarial solo afecta a las empresas industriales"
+          },
+          "correct": "a",
+          "explanation": "La RSE integra aspectos sociales, ambientales y económicos en la gestión, lo que la vincula directamente con la sostenibilidad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es la huella de carbono?",
+          "options": {
+              "a": "Una medida de las emisiones de gases de efecto invernadero asociadas a una actividad, producto u organización",
+              "b": "La cantidad total de residuos sólidos generados por una empresa",
+              "c": "El consumo anual de agua de una organización",
+              "d": "La superficie ocupada por las instalaciones de una empresa"
+          },
+          "correct": "a",
+          "explanation": "La huella de carbono mide las emisiones de gases de efecto invernadero asociadas a una actividad, producto u organización."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una estrategia de economía circular en las empresas?",
+          "options": {
+              "a": "Rediseñar productos para facilitar su reciclaje o reutilización",
+              "b": "Aumentar la producción sin considerar el reciclaje",
+              "c": "Fabricar productos desechables sin planes de reutilización"
+          },
+          "correct": "a",
+          "explanation": "La economía circular busca mantener los materiales en uso: se rediseñan los productos para reciclarlos o reutilizarlos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo beneficia a las empresas cumplir con las regulaciones ambientales?",
+          "options": {
+              "a": "Evita multas y sanciones",
+              "b": "Permite contaminar sin restricciones",
+              "c": "No tiene impacto en su funcionamiento"
+          },
+          "correct": "a",
+          "explanation": "Cumplir la normativa ambiental evita multas y sanciones."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el orden correcto de las primeras etapas de la jerarquía de gestión de residuos?",
+          "options": {
+              "a": "Prevención, reutilización y reciclado",
+              "b": "Reciclado, eliminación y prevención",
+              "c": "Eliminación, reutilización y prevención",
+              "d": "Incineración, eliminación y reutilización"
+          },
+          "correct": "a",
+          "explanation": "La jerarquía de residuos prioriza: prevención, preparación para la reutilización y reciclado, antes de la valorización y la eliminación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué aspecto es fundamental en la sostenibilidad social?",
+          "options": {
+              "a": "Seguridad en el trabajo, equidad salarial y diversidad",
+              "b": "Reducción de los derechos laborales para maximizar beneficios",
+              "c": "Discriminación en la contratación de empleados"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad social se basa en seguridad laboral, equidad salarial y diversidad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué papel desempeñan las empresas en la comunidad?",
+          "options": {
+              "a": "Generar un impacto positivo en el medio ambiente y la economía local",
+              "b": "Reducir su participación en programas de responsabilidad social corporativa",
+              "c": "Ignorar su influencia en el desarrollo comunitario"
+          },
+          "correct": "a",
+          "explanation": "Las empresas deben generar un impacto positivo en el medio ambiente y en la economía local."
+      }
+  ],
+  8: [
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden beneficiarse los proveedores con prácticas sostenibles?",
+          "options": {
+              "a": "Obteniendo ventajas competitivas y fortaleciendo relaciones comerciales",
+              "b": "Perdiendo oportunidades de negocio en mercados sostenibles",
+              "c": "Evitando la optimización de recursos en la producción"
+          },
+          "correct": "a",
+          "explanation": "Los proveedores sostenibles ganan ventaja competitiva y refuerzan sus relaciones comerciales."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuántos Objetivos de Desarrollo Sostenible (ODS) establece la Agenda 2030?",
+          "options": {
+              "a": "10",
+              "b": "17",
+              "c": "25"
+          },
+          "correct": "b",
+          "explanation": "La Agenda 2030 establece 17 ODS."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué analizan los factores de gobernanza en una empresa?",
+          "options": {
+              "a": "La estructura de gestión y la transparencia en la toma de decisiones",
+              "b": "Únicamente la estrategia de marketing y publicidad",
+              "c": "Solo el impacto ambiental sin considerar la gestión empresarial"
+          },
+          "correct": "a",
+          "explanation": "El factor de gobernanza (la «G» de ESG) evalúa la estructura de gestión y la transparencia en la toma de decisiones."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo mejora la sostenibilidad la relación de una empresa con clientes e inversores?",
+          "options": {
+              "a": "Generando confianza, fidelización y atractivo para inversiones sostenibles",
+              "b": "Disminuyendo la comunicación con los consumidores",
+              "c": "Aumentando únicamente el precio de los productos"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad genera confianza y fidelización en los clientes y atrae a inversores."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo impacta la sostenibilidad en la estabilidad financiera?",
+          "options": {
+              "a": "Reduce el riesgo financiero y mejora la rentabilidad en mercados volátiles",
+              "b": "Aumenta la volatilidad y el riesgo de sanciones",
+              "c": "Disminuye la confianza de los inversores y clientes"
+          },
+          "correct": "a",
+          "explanation": "Una gestión sostenible reduce riesgos y mejora la rentabilidad, incluso en mercados volátiles."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de las siguientes medidas puede ayudar a reducir la huella de carbono de una oficina?",
+          "options": {
+              "a": "Reducir desplazamientos innecesarios y favorecer reuniones telemáticas cuando sean adecuadas",
+              "b": "Mantener la climatización encendida durante todo el día aunque no haya personas",
+              "c": "Incrementar el uso de vehículos privados para desplazamientos cortos",
+              "d": "Sustituir los documentos digitales por documentos impresos"
+          },
+          "correct": "a",
+          "explanation": "Reducir desplazamientos disminuye las emisiones de gases de efecto invernadero asociadas a la actividad de la oficina."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es un beneficio social de la sostenibilidad en las empresas?",
+          "options": {
+              "a": "Promover la equidad, diversidad y bienestar de los empleados",
+              "b": "Reducir el número de trabajadores para minimizar costos",
+              "c": "Eliminar programas de responsabilidad social corporativa"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad social promueve la equidad, la diversidad y el bienestar de los empleados."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas mejorar su impacto social en el entorno laboral?",
+          "options": {
+              "a": "Implementando programas de inclusión y diversidad",
+              "b": "Limitando la contratación a un solo perfil de trabajador",
+              "c": "Reduciendo beneficios laborales para minimizar costos"
+          },
+          "correct": "a",
+          "explanation": "Los programas de inclusión y diversidad mejoran el impacto social en el entorno laboral."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo influye la sostenibilidad en el talento laboral?",
+          "options": {
+              "a": "Mejora la motivación y el compromiso de los trabajadores",
+              "b": "Disminuye la retención de talento en la empresa",
+              "c": "No tiene impacto en la satisfacción laboral"
+          },
+          "correct": "a",
+          "explanation": "Los compromisos de sostenibilidad aumentan la motivación, el compromiso y la retención de los trabajadores."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el objetivo del Acuerdo de París en relación con la temperatura global?",
+          "options": {
+              "a": "Evitar cualquier cambio en la temperatura",
+              "b": "Limitar el aumento de la temperatura global por debajo de 2°C, con esfuerzos para no superar 1.5°C",
+              "c": "Permitir un aumento de hasta 5°C en zonas industriales"
+          },
+          "correct": "b",
+          "explanation": "El Acuerdo de París busca mantener el aumento de la temperatura global muy por debajo de 2 °C y proseguir los esfuerzos para limitarlo a 1,5 °C."
+      }
+  ],
+  9: [
+      {
+          "type": "single",
+          "prompt": "¿Por qué los inversores priorizan empresas con criterios Ambientales, Sociales y de Gobernanza?",
+          "options": {
+              "a": "Porque presentan menores riesgos financieros y mejor rendimiento a largo plazo",
+              "b": "Porque ignoran las regulaciones ambientales y sociales",
+              "c": "Porque no tienen impacto en la estabilidad del mercado"
+          },
+          "correct": "a",
+          "explanation": "Las empresas con buenos criterios ESG presentan menores riesgos financieros y mejor rendimiento a largo plazo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una ventaja de una gobernanza empresarial bien estructurada?",
+          "options": {
+              "a": "Mayor confianza de inversores y stakeholders",
+              "b": "Aumento de riesgos legales y financieros",
+              "c": "Reducción de la sostenibilidad a largo plazo"
+          },
+          "correct": "a",
+          "explanation": "Una buena gobernanza aporta transparencia y genera mayor confianza en inversores y grupos de interés."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué son los Objetivos de Desarrollo Sostenible (ODS)?",
+          "options": {
+              "a": "17 objetivos establecidos por Naciones Unidas dentro de la Agenda 2030 para abordar desafíos económicos, sociales y ambientales",
+              "b": "17 normas fiscales obligatorias para todas las empresas europeas",
+              "c": "17 objetivos destinados exclusivamente a reducir las emisiones industriales",
+              "d": "17 programas nacionales destinados únicamente a las administraciones públicas"
+          },
+          "correct": "a",
+          "explanation": "Los ODS son 17 objetivos de Naciones Unidas dentro de la Agenda 2030 que abordan desafíos económicos, sociales y ambientales."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué significa que una empresa incorpore criterios ambientales en sus compras?",
+          "options": {
+              "a": "Considerar aspectos como el consumo de recursos, la durabilidad o el impacto ambiental de los productos adquiridos",
+              "b": "Comprar siempre el producto más barato sin considerar otros factores",
+              "c": "Adquirir exclusivamente productos procedentes de otros países",
+              "d": "Comprar únicamente productos que utilicen envases de plástico"
+          },
+          "correct": "a",
+          "explanation": "La compra sostenible tiene en cuenta el consumo de recursos, la durabilidad y el impacto ambiental de lo que se adquiere."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo se garantiza la equidad en la toma de decisiones empresariales?",
+          "options": {
+              "a": "Protegiendo a los inversores minoritarios y fomentando la transparencia",
+              "b": "Otorgando beneficios exclusivos solo a los principales accionistas",
+              "c": "Excluyendo a pequeños inversores de las decisiones clave"
+          },
+          "correct": "a",
+          "explanation": "La equidad se garantiza protegiendo a los inversores minoritarios y fomentando la transparencia."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas reducir costes operativos con la sostenibilidad?",
+          "options": {
+              "a": "Mediante el uso eficiente de recursos, energías renovables y economía circular",
+              "b": "Aumentando la producción sin considerar el impacto ambiental",
+              "c": "Reduciendo los estándares de calidad de los productos"
+          },
+          "correct": "a",
+          "explanation": "El uso eficiente de recursos, las energías renovables y la economía circular reducen los costes operativos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué es importante la privacidad de los datos en la sostenibilidad empresarial?",
+          "options": {
+              "a": "Para garantizar la seguridad en el tratamiento de información sensible",
+              "b": "Para vender los datos de los clientes a terceros sin restricciones",
+              "c": "Para evitar la transparencia en la comunicación con los consumidores"
+          },
+          "correct": "a",
+          "explanation": "Proteger la privacidad garantiza un tratamiento seguro de la información sensible, parte de la gobernanza responsable."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué representa la economía circular?",
+          "options": {
+              "a": "Un modelo que busca mantener los productos y materiales en uso durante el mayor tiempo posible",
+              "b": "Un sistema basado en producir, utilizar y eliminar rápidamente los productos",
+              "c": "Un modelo centrado exclusivamente en aumentar las ventas",
+              "d": "Un sistema que sustituye todas las materias primas por productos importados"
+          },
+          "correct": "a",
+          "explanation": "La economía circular mantiene productos y materiales en uso el mayor tiempo posible, frente al modelo lineal de producir, usar y tirar."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué las empresas deben cumplir con normativas ambientales y sociales?",
+          "options": {
+              "a": "Para evitar sanciones y acceder a incentivos fiscales",
+              "b": "Para reducir la transparencia en la gestión empresarial",
+              "c": "Para evitar el acceso a beneficios gubernamentales"
+          },
+          "correct": "a",
+          "explanation": "Cumplir la normativa evita sanciones y permite acceder a incentivos fiscales y otros beneficios."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué la sostenibilidad se ha convertido en una necesidad estratégica para las empresas?",
+          "options": {
+              "a": "Porque mitiga impactos negativos, mejora la competitividad e impulsa la innovación",
+              "b": "Porque es una moda temporal sin beneficios reales",
+              "c": "Porque solo afecta a empresas del sector energético"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad mitiga impactos negativos, mejora la competitividad e impulsa la innovación, por lo que es estratégica para cualquier empresa."
+      }
+  ],
+  10: [
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el propósito principal del Global Reporting Initiative (GRI)?",
+          "options": {
+              "a": "Proporcionar principios y estándares para la divulgación de información en materia ambiental, social y de gobernanza",
+              "b": "Desarrollar regulaciones financieras específicas para cada industria",
+              "c": "Evitar la presentación de informes sobre sostenibilidad"
+          },
+          "correct": "a",
+          "explanation": "El GRI ofrece principios y estándares para que las organizaciones divulguen información ambiental, social y de gobernanza."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el objetivo principal de la Agenda 2030 para el Desarrollo Sostenible?",
+          "options": {
+              "a": "Erradicar la pobreza, proteger el planeta y asegurar la prosperidad para todos",
+              "b": "Regular exclusivamente las actividades empresariales",
+              "c": "Reducir solo las emisiones de carbono sin otros compromisos"
+          },
+          "correct": "a",
+          "explanation": "La Agenda 2030 busca erradicar la pobreza, proteger el planeta y asegurar la prosperidad para todos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuántas metas se establecen dentro de los 17 ODS?",
+          "options": {
+              "a": "100",
+              "b": "125",
+              "c": "169"
+          },
+          "correct": "c",
+          "explanation": "Los 17 ODS de la Agenda 2030 se desglosan en 169 metas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué acuerdo fue el primero en ser legalmente vinculante para la reducción de gases de efecto invernadero?",
+          "options": {
+              "a": "Protocolo de Kioto",
+              "b": "Acuerdo de París",
+              "c": "Convenio de Estocolmo"
+          },
+          "correct": "a",
+          "explanation": "El Protocolo de Kioto (1997) fue el primer acuerdo internacional legalmente vinculante para reducir gases de efecto invernadero."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué finalidad tiene la eficiencia energética en una empresa?",
+          "options": {
+              "a": "Obtener el mismo servicio utilizando una menor cantidad de energía",
+              "b": "Aumentar el consumo energético para incrementar la producción",
+              "c": "Eliminar completamente el uso de electricidad",
+              "d": "Sustituir todos los equipos por otros de mayor consumo"
+          },
+          "correct": "a",
+          "explanation": "La eficiencia energética consiste en obtener el mismo servicio con menos energía."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué aspecto es clave en la relación entre sostenibilidad y empleados?",
+          "options": {
+              "a": "Condiciones laborales justas y bienestar en el trabajo",
+              "b": "Exclusión de políticas de diversidad e inclusión",
+              "c": "Ambientes laborales sin valores éticos ni sostenibles"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad en el empleo se basa en condiciones laborales justas y bienestar en el trabajo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son los tres pilares de la sostenibilidad según el Informe Brundtland?",
+          "options": {
+              "a": "Economía, política y cultura",
+              "b": "Economía, medio ambiente y sociedad",
+              "c": "Recursos naturales, globalización y tecnología"
+          },
+          "correct": "b",
+          "explanation": "Los tres pilares son economía, medio ambiente y sociedad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son las tres dimensiones principales de la sostenibilidad?",
+          "options": {
+              "a": "Ambiental, social y económica",
+              "b": "Económica, tecnológica y comercial",
+              "c": "Industrial, financiera y energética",
+              "d": "Productiva, administrativa y fiscal"
+          },
+          "correct": "a",
+          "explanation": "Las tres dimensiones de la sostenibilidad son la ambiental, la social y la económica."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de las siguientes actuaciones favorece el consumo responsable en una empresa?",
+          "options": {
+              "a": "Priorizar productos duraderos, reparables y con menor impacto ambiental",
+              "b": "Sustituir productos antes de que termine su vida útil aunque funcionen correctamente",
+              "c": "Elegir siempre productos de un solo uso",
+              "d": "Aumentar las compras aunque no exista una necesidad real"
+          },
+          "correct": "a",
+          "explanation": "El consumo responsable prioriza productos duraderos, reparables y de menor impacto ambiental."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son algunos de los principios clave del Global Reporting Initiative (GRI)?",
+          "options": {
+              "a": "Inclusión de stakeholders, contexto de sostenibilidad, materialidad y exhaustividad",
+              "b": "Maximización de beneficios sin considerar impactos ambientales",
+              "c": "Reducción de la transparencia en informes corporativos"
+          },
+          "correct": "a",
+          "explanation": "Entre los principios de contenido del GRI están la inclusión de los grupos de interés, el contexto de sostenibilidad, la materialidad y la exhaustividad."
+      }
+  ],
+  11: [
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas contribuir al desarrollo local?",
+          "options": {
+              "a": "Invirtiendo en proyectos sociales y fomentando el crecimiento comunitario",
+              "b": "Reduciendo su participación en programas de responsabilidad social",
+              "c": "Evadiendo su impacto social y centrándose solo en beneficios económicos"
+          },
+          "correct": "a",
+          "explanation": "Invertir en proyectos sociales y fomentar el crecimiento de la comunidad es la forma de contribuir al desarrollo local. Las otras opciones apuntan a lo contrario."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una ventaja de una gobernanza empresarial bien estructurada?",
+          "options": {
+              "a": "Mayor confianza de inversores y stakeholders",
+              "b": "Aumento de riesgos legales y financieros",
+              "c": "Reducción de la sostenibilidad a largo plazo"
+          },
+          "correct": "a",
+          "explanation": "Una buena gobernanza aporta transparencia y control, lo que genera confianza en inversores y grupos de interés."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué evalúan los factores sociales en una empresa?",
+          "options": {
+              "a": "Su relación con empleados, clientes, proveedores y la comunidad",
+              "b": "Únicamente su impacto en el mercado financiero",
+              "c": "Exclusivamente la eficiencia en su producción"
+          },
+          "correct": "a",
+          "explanation": "El factor social (la S de ESG) analiza cómo se relaciona la empresa con las personas: empleados, clientes, proveedores y comunidad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué analizan los factores de gobernanza en una empresa?",
+          "options": {
+              "a": "La estructura de gestión y la transparencia en la toma de decisiones",
+              "b": "Únicamente la estrategia de marketing y publicidad",
+              "c": "Solo el impacto ambiental sin considerar la gestión empresarial"
+          },
+          "correct": "a",
+          "explanation": "La gobernanza (la G de ESG) se centra en cómo se dirige la empresa: estructura de gestión, transparencia y toma de decisiones."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué aspecto es clave en la relación entre sostenibilidad y empleados?",
+          "options": {
+              "a": "Condiciones laborales justas y bienestar en el trabajo",
+              "b": "Exclusión de políticas de diversidad e inclusión",
+              "c": "Ambientes laborales sin valores éticos ni sostenibles"
+          },
+          "correct": "a",
+          "explanation": "Una empresa sostenible garantiza condiciones laborales justas, bienestar, diversidad e inclusión."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué beneficio obtiene una empresa con una estrategia social sólida?",
+          "options": {
+              "a": "Mayor compromiso y productividad de los empleados",
+              "b": "Pérdida de confianza por parte de los consumidores",
+              "c": "Aumento de conflictos laborales y problemas legales"
+          },
+          "correct": "a",
+          "explanation": "Una estrategia social sólida refuerza el compromiso de la plantilla y, con ello, su productividad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué significa el concepto de sostenibilidad?",
+          "options": {
+              "a": "La capacidad de un sistema para mantenerse en equilibrio sin agotar los recursos esenciales",
+              "b": "El uso de los recursos sin ningún tipo de limitación",
+              "c": "La prohibición del uso de recursos naturales en la producción"
+          },
+          "correct": "a",
+          "explanation": "Sostenibilidad es mantener el equilibrio de un sistema sin agotar los recursos esenciales; no implica ni uso ilimitado ni prohibición total."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden la Inteligencia Artificial y el Big Data mejorar la sostenibilidad en las empresas?",
+          "options": {
+              "a": "Optimizando el uso de recursos y reduciendo emisiones",
+              "b": "Aumentando la cantidad de residuos generados",
+              "c": "Eliminando procesos de reciclaje"
+          },
+          "correct": "a",
+          "explanation": "Analizar grandes volúmenes de datos permite optimizar recursos, reducir emisiones y mejorar la eficiencia."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas reducir costes operativos con la sostenibilidad?",
+          "options": {
+              "a": "Mediante el uso eficiente de recursos, energías renovables y economía circular",
+              "b": "Aumentando la producción sin considerar el impacto ambiental",
+              "c": "Reduciendo los estándares de calidad de los productos"
+          },
+          "correct": "a",
+          "explanation": "El uso eficiente de recursos, las energías renovables y la economía circular reducen el gasto operativo a medio y largo plazo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas ganar ventaja competitiva en sostenibilidad?",
+          "options": {
+              "a": "Ofreciendo productos con ecoetiquetas y demostrando responsabilidad corporativa",
+              "b": "Evitando certificaciones ambientales y sociales",
+              "c": "Reduciendo la calidad de los productos para bajar costos"
+          },
+          "correct": "a",
+          "explanation": "Las ecoetiquetas y una responsabilidad corporativa demostrable diferencian a la empresa y generan confianza."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son las tres dimensiones principales de la sostenibilidad?",
+          "options": {
+              "a": "Ambiental, social y económica",
+              "b": "Económica, tecnológica y comercial",
+              "c": "Industrial, financiera y energética",
+              "d": "Productiva, administrativa y fiscal"
+          },
+          "correct": "a",
+          "explanation": "Las tres dimensiones de la sostenibilidad son la ambiental, la social y la económica."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué finalidad tiene la eficiencia energética en una empresa?",
+          "options": {
+              "a": "Obtener el mismo servicio utilizando una menor cantidad de energía",
+              "b": "Aumentar el consumo energético para incrementar la producción",
+              "c": "Eliminar completamente el uso de electricidad",
+              "d": "Sustituir todos los equipos por otros de mayor consumo"
+          },
+          "correct": "a",
+          "explanation": "Eficiencia energética es lograr el mismo resultado gastando menos energía, no eliminar la electricidad ni consumir más."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es un beneficio social de la sostenibilidad en las empresas?",
+          "options": {
+              "a": "Promover la equidad, diversidad y bienestar de los empleados",
+              "b": "Reducir el número de trabajadores para minimizar costos",
+              "c": "Eliminar programas de responsabilidad social corporativa"
+          },
+          "correct": "a",
+          "explanation": "El beneficio social está en la equidad, la diversidad y el bienestar de las personas que trabajan en la empresa."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué representa la economía circular?",
+          "options": {
+              "a": "Un modelo que busca mantener los productos y materiales en uso durante el mayor tiempo posible",
+              "b": "Un sistema basado en producir, utilizar y eliminar rápidamente los productos",
+              "c": "Un modelo centrado exclusivamente en aumentar las ventas",
+              "d": "Un sistema que sustituye todas las materias primas por productos importados"
+          },
+          "correct": "a",
+          "explanation": "La economía circular mantiene productos y materiales en uso el mayor tiempo posible. El modelo de producir, usar y tirar es la economía lineal."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden beneficiarse los proveedores con prácticas sostenibles?",
+          "options": {
+              "a": "Obteniendo ventajas competitivas y fortaleciendo relaciones comerciales",
+              "b": "Perdiendo oportunidades de negocio en mercados sostenibles",
+              "c": "Evitando la optimización de recursos en la producción"
+          },
+          "correct": "a",
+          "explanation": "Las prácticas sostenibles dan ventaja competitiva a los proveedores y refuerzan sus relaciones comerciales."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo ayuda la automatización en la sostenibilidad empresarial?",
+          "options": {
+              "a": "Minimizando desperdicios en los procesos industriales",
+              "b": "Aumentando la extracción de recursos sin control",
+              "c": "Eliminando la necesidad de eficiencia energética"
+          },
+          "correct": "a",
+          "explanation": "La automatización ajusta los procesos con precisión y reduce desperdicios."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo contribuye la tecnología blockchain a la sostenibilidad?",
+          "options": {
+              "a": "Asegurando transacciones transparentes y rastreables para verificar el origen sostenible de los productos",
+              "b": "Acelerando la producción sin controles de impacto ambiental",
+              "c": "Eliminando la necesidad de regulaciones ambientales"
+          },
+          "correct": "a",
+          "explanation": "Blockchain registra transacciones transparentes y rastreables, lo que permite verificar el origen sostenible de los productos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el objetivo del Acuerdo de París en relación con la temperatura global?",
+          "options": {
+              "a": "Evitar cualquier cambio en la temperatura",
+              "b": "Limitar el aumento de la temperatura global por debajo de 2°C, con esfuerzos para no superar 1.5°C",
+              "c": "Permitir un aumento de hasta 5°C en zonas industriales"
+          },
+          "correct": "b",
+          "explanation": "El Acuerdo de París busca mantener el aumento de la temperatura global por debajo de 2 °C, intentando no superar 1,5 °C."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué acción refuerza la ética empresarial y la transparencia?",
+          "options": {
+              "a": "Implementar políticas anticorrupción y códigos de conducta",
+              "b": "Ocultar información financiera relevante a los inversores",
+              "c": "Fomentar prácticas poco éticas para aumentar beneficios"
+          },
+          "correct": "a",
+          "explanation": "Las políticas anticorrupción y los códigos de conducta refuerzan la ética y la transparencia."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una estrategia de economía circular en las empresas?",
+          "options": {
+              "a": "Rediseñar productos para facilitar su reciclaje o reutilización",
+              "b": "Aumentar la producción sin considerar el reciclaje",
+              "c": "Fabricar productos desechables sin planes de reutilización"
+          },
+          "correct": "a",
+          "explanation": "Rediseñar los productos para que se puedan reciclar o reutilizar es una estrategia típica de economía circular."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el objetivo del Reglamento sobre Divulgación de Finanzas Sostenibles (SFDR)?",
+          "options": {
+              "a": "Garantizar la transparencia en inversiones sostenibles",
+              "b": "Eliminar impuestos a las empresas ecológicas",
+              "c": "Obligar a todas las empresas a ser 100% sostenibles"
+          },
+          "correct": "a",
+          "explanation": "El SFDR obliga a los actores financieros a informar con transparencia sobre cómo integran los riesgos y criterios de sostenibilidad en sus inversiones. No elimina impuestos ni impone ser 100 % sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué estrategia de la Unión Europea busca alcanzar la neutralidad climática en 2050?",
+          "options": {
+              "a": "Pacto Verde Europeo",
+              "b": "Protocolo de Montreal",
+              "c": "Acuerdo de Kioto"
+          },
+          "correct": "a",
+          "explanation": "El Pacto Verde Europeo es la hoja de ruta de la UE para ser climáticamente neutra en 2050."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es la principal característica del Sustainability Accounting Standards Board (SASB)?",
+          "options": {
+              "a": "Desarrolla estándares sectoriales específicos para la medición de criterios ASG",
+              "b": "Se enfoca exclusivamente en la regulación gubernamental",
+              "c": "No tiene relación con inversionistas ni otras iniciativas de sostenibilidad"
+          },
+          "correct": "a",
+          "explanation": "El SASB define estándares específicos por sector para medir y comunicar los criterios ASG, y está orientado a la información útil para inversores."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo se garantiza la equidad en la toma de decisiones empresariales?",
+          "options": {
+              "a": "Protegiendo a los inversores minoritarios y fomentando la transparencia",
+              "b": "Otorgando beneficios exclusivos solo a los principales accionistas",
+              "c": "Excluyendo a pequeños inversores de las decisiones clave"
+          },
+          "correct": "a",
+          "explanation": "La equidad exige proteger a los inversores minoritarios y actuar con transparencia, sin privilegiar solo a los grandes accionistas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué acuerdo fue el primero en ser legalmente vinculante para la reducción de gases de efecto invernadero?",
+          "options": {
+              "a": "Protocolo de Kioto",
+              "b": "Acuerdo de París",
+              "c": "Convenio de Estocolmo"
+          },
+          "correct": "a",
+          "explanation": "El Protocolo de Kioto (1997) fue el primero con objetivos vinculantes de reducción de gases de efecto invernadero. El Convenio de Estocolmo trata de contaminantes orgánicos persistentes."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué papel desempeñan las empresas en la comunidad?",
+          "options": {
+              "a": "Generar un impacto positivo en el medio ambiente y la economía local",
+              "b": "Reducir su participación en programas de responsabilidad social corporativa",
+              "c": "Ignorar su influencia en el desarrollo comunitario"
+          },
+          "correct": "a",
+          "explanation": "Las empresas tienen un papel activo: generar impacto positivo en el entorno y en la economía local."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es una ventaja para las empresas que aplican estrategias ambientales?",
+          "options": {
+              "a": "Reducción de costes operativos mediante eficiencia energética",
+              "b": "Aumento de sanciones por incumplimiento normativo",
+              "c": "Pérdida de atractivo para inversores responsables"
+          },
+          "correct": "a",
+          "explanation": "Las estrategias ambientales, como la eficiencia energética, reducen costes operativos y hacen a la empresa más atractiva para inversores responsables."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas mejorar su impacto social en el entorno laboral?",
+          "options": {
+              "a": "Implementando programas de inclusión y diversidad",
+              "b": "Limitando la contratación a un solo perfil de trabajador",
+              "c": "Reduciendo beneficios laborales para minimizar costos"
+          },
+          "correct": "a",
+          "explanation": "Los programas de inclusión y diversidad mejoran el impacto social dentro de la empresa."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué es importante que la cultura corporativa esté alineada con valores sostenibles?",
+          "options": {
+              "a": "Porque fortalece la ética empresarial y la identidad de la organización",
+              "b": "Porque reduce la transparencia y evita el compromiso social",
+              "c": "Porque facilita prácticas poco éticas en el entorno laboral"
+          },
+          "correct": "a",
+          "explanation": "Una cultura alineada con valores sostenibles refuerza la ética y la identidad de la organización."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué es importante la privacidad de los datos en la sostenibilidad empresarial?",
+          "options": {
+              "a": "Para garantizar la seguridad en el tratamiento de información sensible",
+              "b": "Para vender los datos de los clientes a terceros sin restricciones",
+              "c": "Para evitar la transparencia en la comunicación con los consumidores"
+          },
+          "correct": "a",
+          "explanation": "La privacidad de los datos forma parte de la responsabilidad social y de la gobernanza: protege la información sensible de clientes y empleados."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son los tres pilares de la sostenibilidad según el Informe Brundtland?",
+          "options": {
+              "a": "Economía, política y cultura",
+              "b": "Economía, medio ambiente y sociedad",
+              "c": "Recursos naturales, globalización y tecnología"
+          },
+          "correct": "b",
+          "explanation": "El Informe Brundtland (1987) plantea el desarrollo sostenible sobre tres pilares: economía, medio ambiente y sociedad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el propósito principal del Global Reporting Initiative (GRI)?",
+          "options": {
+              "a": "Proporcionar principios y estándares para la divulgación de información en materia ambiental, social y de gobernanza",
+              "b": "Desarrollar regulaciones financieras específicas para cada industria",
+              "c": "Evitar la presentación de informes sobre sostenibilidad"
+          },
+          "correct": "a",
+          "explanation": "El GRI ofrece principios y estándares para que las organizaciones informen sobre su impacto ambiental, social y de gobernanza."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo mejora la sostenibilidad la relación de una empresa con clientes e inversores?",
+          "options": {
+              "a": "Generando confianza, fidelización y atractivo para inversiones sostenibles",
+              "b": "Disminuyendo la comunicación con los consumidores",
+              "c": "Aumentando únicamente el precio de los productos"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad genera confianza y fidelización en los clientes, y hace a la empresa más atractiva para inversiones sostenibles."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de las siguientes actuaciones contribuye directamente a reducir el consumo de recursos en una oficina?",
+          "options": {
+              "a": "Digitalizar documentos y reducir las impresiones innecesarias",
+              "b": "Imprimir todos los documentos para archivarlos en papel",
+              "c": "Mantener encendidos los equipos aunque no se utilicen",
+              "d": "Utilizar productos desechables siempre que sea posible"
+          },
+          "correct": "a",
+          "explanation": "Digitalizar y reducir impresiones ahorra papel, tinta y energía. Las otras opciones aumentan el consumo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué opción de financiamiento está relacionada con la sostenibilidad?",
+          "options": {
+              "a": "Bonos verdes y fondos de inversión responsables",
+              "b": "Créditos bancarios tradicionales sin requisitos ambientales",
+              "c": "Subvenciones sin ninguna condición ecológica"
+          },
+          "correct": "a",
+          "explanation": "Los bonos verdes y los fondos de inversión responsables destinan el capital a proyectos con criterios ambientales o sociales."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuántos Objetivos de Desarrollo Sostenible (ODS) establece la Agenda 2030?",
+          "options": {
+              "a": "10",
+              "b": "17",
+              "c": "25"
+          },
+          "correct": "b",
+          "explanation": "La Agenda 2030 establece 17 Objetivos de Desarrollo Sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo beneficia a las empresas cumplir con las regulaciones ambientales?",
+          "options": {
+              "a": "Evita multas y sanciones",
+              "b": "Permite contaminar sin restricciones",
+              "c": "No tiene impacto en su funcionamiento"
+          },
+          "correct": "a",
+          "explanation": "Cumplir la normativa ambiental evita multas y sanciones, además de proteger la reputación de la empresa."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué los inversores priorizan empresas con criterios Ambientales, Sociales y de Gobernanza?",
+          "options": {
+              "a": "Porque presentan menores riesgos financieros y mejor rendimiento a largo plazo",
+              "b": "Porque ignoran las regulaciones ambientales y sociales",
+              "c": "Porque no tienen impacto en la estabilidad del mercado"
+          },
+          "correct": "a",
+          "explanation": "Las empresas con buenos criterios ASG suelen tener menos riesgos y mejor rendimiento a largo plazo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué son los residuos?",
+          "options": {
+              "a": "Materiales u objetos de los que su poseedor se desprende o tiene la intención de desprenderse",
+              "b": "Únicamente los productos que contienen sustancias peligrosas",
+              "c": "Todos los materiales almacenados en una empresa",
+              "d": "Exclusivamente los productos que pueden reciclarse"
+          },
+          "correct": "a",
+          "explanation": "Es la definición legal de residuo: cualquier material u objeto del que su poseedor se desprende o tiene intención de hacerlo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el objetivo principal de la Agenda 2030 para el Desarrollo Sostenible?",
+          "options": {
+              "a": "Erradicar la pobreza, proteger el planeta y asegurar la prosperidad para todos",
+              "b": "Regular exclusivamente las actividades empresariales",
+              "c": "Reducir solo las emisiones de carbono sin otros compromisos"
+          },
+          "correct": "a",
+          "explanation": "La Agenda 2030 busca erradicar la pobreza, proteger el planeta y asegurar la prosperidad para todas las personas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué relación existe entre sostenibilidad y responsabilidad social empresarial?",
+          "options": {
+              "a": "La responsabilidad social empresarial incorpora aspectos sociales, ambientales y económicos en la gestión de la organización",
+              "b": "La responsabilidad social empresarial se limita exclusivamente al pago de impuestos",
+              "c": "La responsabilidad social empresarial consiste únicamente en aumentar los beneficios",
+              "d": "La responsabilidad social empresarial solo afecta a las empresas industriales"
+          },
+          "correct": "a",
+          "explanation": "La RSE lleva la sostenibilidad a la gestión diaria de la empresa, integrando aspectos sociales, ambientales y económicos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de estas opciones pertenece a las energías renovables?",
+          "options": {
+              "a": "Energía solar",
+              "b": "Carbón",
+              "c": "Petróleo",
+              "d": "Gas natural"
+          },
+          "correct": "a",
+          "explanation": "La energía solar es renovable. El carbón, el petróleo y el gas natural son combustibles fósiles."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué la sostenibilidad se ha convertido en una necesidad estratégica para las empresas?",
+          "options": {
+              "a": "Porque mitiga impactos negativos, mejora la competitividad e impulsa la innovación",
+              "b": "Porque es una moda temporal sin beneficios reales",
+              "c": "Porque solo afecta a empresas del sector energético"
+          },
+          "correct": "a",
+          "explanation": "Reduce impactos negativos, mejora la competitividad e impulsa la innovación, y afecta a todos los sectores."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo impacta la sostenibilidad en la estabilidad financiera?",
+          "options": {
+              "a": "Reduce el riesgo financiero y mejora la rentabilidad en mercados volátiles",
+              "b": "Aumenta la volatilidad y el riesgo de sanciones",
+              "c": "Disminuye la confianza de los inversores y clientes"
+          },
+          "correct": "a",
+          "explanation": "Una gestión sostenible reduce riesgos y aporta rentabilidad más estable cuando los mercados son volátiles."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son algunos de los principios clave del Global Reporting Initiative (GRI)?",
+          "options": {
+              "a": "Inclusión de stakeholders, contexto de sostenibilidad, materialidad y exhaustividad",
+              "b": "Maximización de beneficios sin considerar impactos ambientales",
+              "c": "Reducción de la transparencia en informes corporativos"
+          },
+          "correct": "a",
+          "explanation": "Los principios de contenido del GRI son inclusión de los grupos de interés, contexto de sostenibilidad, materialidad y exhaustividad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas reducir su impacto ambiental?",
+          "options": {
+              "a": "Evaluando y reduciendo sus emisiones de gases de efecto invernadero",
+              "b": "Incrementando su consumo de energía sin restricciones",
+              "c": "Desarrollando productos sin considerar su impacto ecológico"
+          },
+          "correct": "a",
+          "explanation": "El primer paso es medir y después reducir las emisiones de gases de efecto invernadero."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué significa que una empresa incorpore criterios ambientales en sus compras?",
+          "options": {
+              "a": "Considerar aspectos como el consumo de recursos, la durabilidad o el impacto ambiental de los productos adquiridos",
+              "b": "Comprar siempre el producto más barato sin considerar otros factores",
+              "c": "Adquirir exclusivamente productos procedentes de otros países",
+              "d": "Comprar únicamente productos que utilicen envases de plástico"
+          },
+          "correct": "a",
+          "explanation": "Es la compra verde: valorar el consumo de recursos, la durabilidad y el impacto ambiental, no solo el precio."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué son los Objetivos de Desarrollo Sostenible (ODS)?",
+          "options": {
+              "a": "17 objetivos establecidos por Naciones Unidas dentro de la Agenda 2030 para abordar desafíos económicos, sociales y ambientales",
+              "b": "17 normas fiscales obligatorias para todas las empresas europeas",
+              "c": "17 objetivos destinados exclusivamente a reducir las emisiones industriales",
+              "d": "17 programas nacionales destinados únicamente a las administraciones públicas"
+          },
+          "correct": "a",
+          "explanation": "Son 17 objetivos de la ONU dentro de la Agenda 2030, que abarcan retos económicos, sociales y ambientales."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es la huella de carbono?",
+          "options": {
+              "a": "Una medida de las emisiones de gases de efecto invernadero asociadas a una actividad, producto u organización",
+              "b": "La cantidad total de residuos sólidos generados por una empresa",
+              "c": "El consumo anual de agua de una organización",
+              "d": "La superficie ocupada por las instalaciones de una empresa"
+          },
+          "correct": "a",
+          "explanation": "La huella de carbono mide las emisiones de gases de efecto invernadero asociadas a una actividad, producto u organización."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo influye la sostenibilidad en el talento laboral?",
+          "options": {
+              "a": "Mejora la motivación y el compromiso de los trabajadores",
+              "b": "Disminuye la retención de talento en la empresa",
+              "c": "No tiene impacto en la satisfacción laboral"
+          },
+          "correct": "a",
+          "explanation": "Una empresa sostenible motiva más a su plantilla, aumenta su compromiso y ayuda a retener talento."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuántas metas se establecen dentro de los 17 ODS?",
+          "options": {
+              "a": "100",
+              "b": "125",
+              "c": "169"
+          },
+          "correct": "c",
+          "explanation": "Los 17 ODS de la Agenda 2030 se desglosan en 169 metas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué efecto tiene la sostenibilidad en la percepción de los consumidores?",
+          "options": {
+              "a": "Mayor confianza en la marca y fortalecimiento de la lealtad del cliente",
+              "b": "Menor interés por los productos y disminución de la competitividad",
+              "c": "Reducción del valor de la empresa en el mercado"
+          },
+          "correct": "a",
+          "explanation": "Una empresa sostenible genera más confianza en la marca y refuerza la lealtad de sus clientes."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué beneficio puede obtener una empresa al aplicar medidas de sostenibilidad?",
+          "options": {
+              "a": "Reducir determinados consumos y costes, mejorar la gestión de recursos y disminuir impactos ambientales",
+              "b": "Eliminar todos sus costes de funcionamiento",
+              "c": "Garantizar automáticamente un aumento de las ventas",
+              "d": "Evitar cualquier obligación legal relacionada con el medio ambiente"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad permite reducir consumos y costes y gestionar mejor los recursos; no elimina costes ni obligaciones legales ni garantiza ventas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué se entiende por desarrollo sostenible?",
+          "options": {
+              "a": "Un modelo que satisface las necesidades actuales sin comprometer la capacidad de las futuras generaciones",
+              "b": "Un modelo basado exclusivamente en el crecimiento económico",
+              "c": "Un modelo que prioriza la producción industrial sobre cualquier otro aspecto",
+              "d": "Un modelo que busca reducir únicamente el consumo de materias primas"
+          },
+          "correct": "a",
+          "explanation": "Es la definición del Informe Brundtland: satisfacer las necesidades presentes sin comprometer a las generaciones futuras."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el orden correcto de las primeras etapas de la jerarquía de gestión de residuos?",
+          "options": {
+              "a": "Prevención, reutilización y reciclado",
+              "b": "Reciclado, eliminación y prevención",
+              "c": "Eliminación, reutilización y prevención",
+              "d": "Incineración, eliminación y reutilización"
+          },
+          "correct": "a",
+          "explanation": "La jerarquía de residuos prioriza: prevención, preparación para la reutilización y reciclado, antes de la valorización y la eliminación."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es un aspecto clave de los factores ambientales en la sostenibilidad empresarial?",
+          "options": {
+              "a": "Reducción de la huella de carbono y gestión eficiente de recursos",
+              "b": "Aumento del uso de combustibles fósiles",
+              "c": "Eliminación de políticas de reciclaje"
+          },
+          "correct": "a",
+          "explanation": "El factor ambiental (la «E» de ESG) se centra en reducir la huella de carbono y gestionar los recursos con eficiencia."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de las siguientes actuaciones favorece el consumo responsable en una empresa?",
+          "options": {
+              "a": "Priorizar productos duraderos, reparables y con menor impacto ambiental",
+              "b": "Sustituir productos antes de que termine su vida útil aunque funcionen correctamente",
+              "c": "Elegir siempre productos de un solo uso",
+              "d": "Aumentar las compras aunque no exista una necesidad real"
+          },
+          "correct": "a",
+          "explanation": "El consumo responsable prioriza productos duraderos, reparables y de menor impacto ambiental."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo pueden las empresas mejorar su vínculo con las administraciones públicas?",
+          "options": {
+              "a": "Cumpliendo con normativas y regulaciones de sostenibilidad",
+              "b": "Ignorando las leyes ambientales y sociales",
+              "c": "Evitando auditorías y controles gubernamentales"
+          },
+          "correct": "a",
+          "explanation": "Cumplir las normativas de sostenibilidad refuerza la relación y la confianza con las administraciones."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué aspecto es fundamental en la sostenibilidad social?",
+          "options": {
+              "a": "Seguridad en el trabajo, equidad salarial y diversidad",
+              "b": "Reducción de los derechos laborales para maximizar beneficios",
+              "c": "Discriminación en la contratación de empleados"
+          },
+          "correct": "a",
+          "explanation": "La sostenibilidad social se basa en seguridad laboral, equidad salarial y diversidad."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué las empresas deben cumplir con normativas ambientales y sociales?",
+          "options": {
+              "a": "Para evitar sanciones y acceder a incentivos fiscales",
+              "b": "Para reducir la transparencia en la gestión empresarial",
+              "c": "Para evitar el acceso a beneficios gubernamentales"
+          },
+          "correct": "a",
+          "explanation": "Cumplir la normativa evita sanciones y permite acceder a incentivos fiscales y otros beneficios."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo puede una empresa minimizar riesgos financieros y operativos?",
+          "options": {
+              "a": "Identificando y mitigando los riesgos de manera proactiva",
+              "b": "Ignorando posibles amenazas en el mercado",
+              "c": "Eliminando controles financieros para agilizar procesos"
+          },
+          "correct": "a",
+          "explanation": "La gestión proactiva de riesgos permite anticiparse a las amenazas y reducir su impacto financiero y operativo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál de las siguientes medidas puede ayudar a reducir la huella de carbono de una oficina?",
+          "options": {
+              "a": "Reducir desplazamientos innecesarios y favorecer reuniones telemáticas cuando sean adecuadas",
+              "b": "Mantener la climatización encendida durante todo el día aunque no haya personas",
+              "c": "Incrementar el uso de vehículos privados para desplazamientos cortos",
+              "d": "Sustituir los documentos digitales por documentos impresos"
+          },
+          "correct": "a",
+          "explanation": "Reducir desplazamientos disminuye las emisiones de gases de efecto invernadero asociadas a la actividad de la oficina."
+      }
+  ]
+};
+
+const examNames = { 11: 'EXAMEN TOTAL' };
+function examLabel(num) { return examNames[num] || ('Examen ' + num); }
+
+let currentExam = 1;
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let selectedMulti = new Set();
+
+function renderTabs() {
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = '';
+  Object.keys(exams).map(Number).forEach(num => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (num === currentExam ? ' active' : '');
+    btn.textContent = examLabel(num);
+    btn.onclick = () => switchExam(num);
+    tabsEl.appendChild(btn);
+  });
+}
+
+function switchExam(num) {
+  currentExam = num;
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('examSubtitle').textContent = examLabel(num);
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('quiz-root').classList.remove('hidden');
+  renderTabs();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const root = document.getElementById('quiz-root');
+  const questions = exams[currentExam];
+
+  if (!questions || questions.length === 0) {
+    root.innerHTML = `<div class="empty-state">Aún no hay preguntas cargadas para ${examLabel(currentExam)}.</div>`;
+    document.getElementById('progressFill').style.width = '0%';
+    return;
+  }
+
+  const q = questions[currentIndex];
+  answered = false;
+
+  if (q.type === 'select') {
+    renderSelectQuestion(q, questions);
+  } else {
+    renderChoiceQuestion(q, questions);
+  }
+  updateProgress();
+}
+
+function renderChoiceQuestion(q, questions) {
+  const root = document.getElementById('quiz-root');
+  const letters = ['a', 'b', 'c', 'd'];
+  const isMulti = q.type === 'multi';
+  selectedMulti = new Set();
+
+  let optionsHtml = '';
+  letters.forEach(letter => {
+    if (!q.options[letter]) return;
+    optionsHtml += `
+      <div class="option" id="opt-${letter}" onclick="selectOption('${letter}')">
+        <input type="${isMulti ? 'checkbox' : 'radio'}" name="q${currentIndex}" id="radio-${letter}">
+        <label for="radio-${letter}">${letter}) ${q.options[letter]}</label>
+      </div>
+    `;
+  });
+
+  root.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${currentIndex + 1} de ${questions.length}</div>
+      ${isMulti ? '<div class="question-tag">Selecciona una o más de una</div>' : ''}
+      <div class="question-prompt">${q.prompt}</div>
+      ${optionsHtml}
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled onclick="${isMulti ? 'confirmMulti()' : 'nextQuestion()'}">
+        ${isMulti ? 'Comprobar respuesta' : (currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta')}
+      </button>
+    </div>
+  `;
+}
+
+function renderSelectQuestion(q, questions) {
+  const root = document.getElementById('quiz-root');
+
+  let rowsHtml = '';
+  q.rows.forEach((row, ri) => {
+    let optsHtml = '<option value="">Elegir...</option>';
+    q.matchOptions.forEach(opt => {
+      optsHtml += `<option value="${opt}">${opt}</option>`;
+    });
+    rowsHtml += `
+      <div class="match-row" id="match-${ri}">
+        <div class="match-label">${row.label}</div>
+        <select id="select-${ri}" onchange="checkSelectReady()">${optsHtml}</select>
+      </div>
+    `;
+  });
+
+  root.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${currentIndex + 1} de ${questions.length}</div>
+      <div class="question-tag">Empareja cada elemento</div>
+      <div class="question-prompt">${q.prompt}</div>
+      ${rowsHtml}
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled onclick="confirmSelect()">Comprobar respuesta</button>
+    </div>
+  `;
+}
+
+function checkSelectReady() {
+  const q = exams[currentExam][currentIndex];
+  const allFilled = q.rows.every((row, ri) => document.getElementById(`select-${ri}`).value !== '');
+  document.getElementById('nextBtn').disabled = !allFilled;
+}
+
+function confirmSelect() {
+  if (answered) return;
+  answered = true;
+  const q = exams[currentExam][currentIndex];
+  let allCorrect = true;
+
+  q.rows.forEach((row, ri) => {
+    const sel = document.getElementById(`select-${ri}`);
+    sel.disabled = true;
+    const rowEl = document.getElementById(`match-${ri}`);
+    if (sel.value === row.correct) {
+      rowEl.classList.add('correct');
+    } else {
+      rowEl.classList.add('incorrect');
+      allCorrect = false;
+    }
+  });
+
+  if (allCorrect) score++;
+
+  showExplanation(allCorrect, q.explanation);
+
+  const questions = exams[currentExam];
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.textContent = currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta';
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = false;
+}
+
+function selectOption(letter) {
+  if (answered) return;
+  const q = exams[currentExam][currentIndex];
+
+  if (q.type === 'multi') {
+    const checkbox = document.getElementById(`radio-${letter}`);
+    checkbox.checked = !checkbox.checked;
+    if (checkbox.checked) selectedMulti.add(letter);
+    else selectedMulti.delete(letter);
+    document.getElementById('nextBtn').disabled = selectedMulti.size === 0;
+    return;
+  }
+
+  answered = true;
+  const letters = ['a', 'b', 'c', 'd'];
+
+  letters.forEach(l => {
+    const optEl = document.getElementById(`opt-${l}`);
+    if (!optEl) return;
+    optEl.style.pointerEvents = 'none';
+    if (l === q.correct) optEl.classList.add('correct');
+    else if (l === letter) optEl.classList.add('incorrect');
+  });
+
+  document.getElementById(`radio-${letter}`).checked = true;
+
+  const isCorrect = letter === q.correct;
+  if (isCorrect) score++;
+
+  showExplanation(isCorrect, q.explanation);
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function confirmMulti() {
+  if (answered) return;
+  answered = true;
+  const q = exams[currentExam][currentIndex];
+  const letters = ['a', 'b', 'c', 'd'];
+  const correctSet = new Set(q.correct);
+
+  const chosen = Array.from(selectedMulti);
+  const isCorrect = chosen.length === correctSet.size && chosen.every(l => correctSet.has(l));
+  if (isCorrect) score++;
+
+  letters.forEach(l => {
+    const optEl = document.getElementById(`opt-${l}`);
+    if (!optEl) return;
+    optEl.style.pointerEvents = 'none';
+    if (correctSet.has(l)) optEl.classList.add('correct');
+    else if (selectedMulti.has(l)) optEl.classList.add('incorrect');
+  });
+
+  showExplanation(isCorrect, q.explanation);
+
+  const nextBtn = document.getElementById('nextBtn');
+  const questions = exams[currentExam];
+  nextBtn.textContent = currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta';
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = false;
+}
+
+function showExplanation(isCorrect, explanationText) {
+  const expEl = document.getElementById('explanation');
+  expEl.innerHTML = `
+    <div class="verdict ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '¡Correcto!' : 'Incorrecto.'}</div>
+    <div>${explanationText}</div>
+  `;
+  expEl.classList.add('show');
+}
+
+function nextQuestion() {
+  currentIndex++;
+  const questions = exams[currentExam];
+  if (currentIndex < questions.length) {
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function updateProgress() {
+  const questions = exams[currentExam];
+  const pct = (currentIndex / questions.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function showResults() {
+  document.getElementById('quiz-root').classList.add('hidden');
+  document.getElementById('progressFill').style.width = '100%';
+  const resultsEl = document.getElementById('results');
+  resultsEl.classList.add('show');
+  const total = exams[currentExam].length;
+  document.getElementById('scoreText').textContent = `${score}/${total}`;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('scoreDetail').textContent = `${pct}% de aciertos`;
+}
+
+function restartQuiz() {
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('quiz-root').classList.remove('hidden');
+  renderQuestion();
+}
+
+renderTabs();
+renderQuestion();
+</script>
+</body>
+</html>

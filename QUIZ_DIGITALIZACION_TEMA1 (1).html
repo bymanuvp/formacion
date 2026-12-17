@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digitalización</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --card-bg: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --correct: #16a34a;
+    --incorrect: #dc2626;
+    --border: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px 16px 60px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin: 0;
+    width: auto;
+  }
+  .tab-btn:hover:not(.active) { color: var(--text); background: none; opacity: 1; }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .question-number {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .question-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: #eef2ff;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+  .question-prompt {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .option:hover { background: #f0f4ff; }
+  .option input { margin-top: 3px; }
+  .option label { cursor: pointer; line-height: 1.4; }
+  .option.correct { border-color: var(--correct); background: #f0fdf4; }
+  .option.incorrect { border-color: var(--incorrect); background: #fef2f2; }
+
+  .match-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .match-row.correct { border-color: var(--correct); background: #f0fdf4; }
+  .match-row.incorrect { border-color: var(--incorrect); background: #fef2f2; }
+  .match-label { flex: 1; min-width: 200px; line-height: 1.4; }
+  .match-row select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    min-width: 160px;
+    background: #fff;
+    font-size: 0.95rem;
+  }
+
+  .explanation {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+    font-size: 0.9rem;
+    color: #374151;
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .verdict { font-weight: 700; margin-bottom: 4px; }
+  .verdict.correct { color: var(--correct); }
+  .verdict.incorrect { color: var(--incorrect); }
+  button.next-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+  }
+  button.next-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.next-btn:hover:not(:disabled) { opacity: 0.9; }
+  .results {
+    text-align: center;
+    padding: 32px 20px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .results.show { display: block; }
+  .score { font-size: 2.5rem; font-weight: 700; color: var(--accent); margin: 8px 0; }
+  .score-label { color: var(--muted); margin-bottom: 20px; }
+  .restart-btn { background: #374151; }
+  #quiz-root.hidden { display: none; }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    background: var(--card-bg);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Digitalización - TEMA 1</h1>
+  <div class="subtitle" id="examSubtitle">Examen 1</div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div id="quiz-root"></div>
+
+  <div class="results" id="results">
+    <div class="score-label">Tu puntuación</div>
+    <div class="score" id="scoreText">0/10</div>
+    <div id="scoreDetail" style="color:var(--muted); margin-bottom:20px;"></div>
+    <button class="next-btn restart-btn" onclick="restartQuiz()">Repetir examen</button>
+  </div>
+</div>
+
+<script>
+// Cada examen es un array de 10 preguntas.
+// type: "single" (una respuesta correcta, a/b/c/d) o "select" (emparejar filas con un desplegable).
+const exams = {
+  1: [
+    {
+      "type": "single",
+      "prompt": "¿Cómo se pueden utilizar los metadatos en diferentes contextos?",
+      "options": {
+        "a": "Gestión de bibliotecas digitales.",
+        "b": "Bibliotecas.",
+        "c": "Guarderías.",
+        "d": "Panaderías."
+      },
+      "correct": "a",
+      "explanation": "Los metadatos se usan, por ejemplo, para catalogar y gestionar los fondos de las bibliotecas digitales."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Cambiar los retos de las empresas",
+        "b": "Integración de tecnologías digitales avanzadas en los procesos",
+        "c": "Subvenciones para las empresas",
+        "d": "Los trabajadores de la industria actual"
+      },
+      "correct": "b",
+      "explanation": "La Industria 4.0 consiste en integrar tecnologías digitales avanzadas en los procesos productivos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el propósito de los ODS?",
+      "options": {
+        "a": "Digitalización",
+        "b": "Bienestar para las empresas",
+        "c": "Desarrollo sostenible en el mundo",
+        "d": "Beneficios para las empresas"
+      },
+      "correct": "c",
+      "explanation": "Los Objetivos de Desarrollo Sostenible buscan el desarrollo sostenible en todo el mundo."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la economía circular?",
+      "options": {
+        "a": "Modelo económico que busca reducir al mínimo la generación de residuos y maximizar la reutilización, reciclaje y reutilización de recursos.",
+        "b": "Modelo económico que busca reducir al mínimo la generación de tecnologías.",
+        "c": "Modelo económico que busca aumentar la generación de residuos.",
+        "d": "Modelo que sobreexplota los recursos naturales."
+      },
+      "correct": "a",
+      "explanation": "La economía circular minimiza los residuos y maximiza la reutilización y el reciclaje de los recursos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Por qué son importantes los metadatos en la gestión de la información?",
+      "options": {
+        "a": "Facilitan la búsqueda, recuperación y organización de los datos. Permiten a los usuarios entender el contenido y contexto de los datos.",
+        "b": "Facilitan el conocimiento, recuperación y organización de los datos.",
+        "c": "Permiten saber que datos son.",
+        "d": "Etiquetan los datos."
+      },
+      "correct": "a",
+      "explanation": "Los metadatos facilitan buscar, recuperar y organizar los datos, y ayudan a entender su contenido y contexto. Es la opción más completa."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué son los metadatos?",
+      "options": {
+        "a": "Datos que proporcionan información sobre cosas.",
+        "b": "Datos que proporcionan información sobre otros personas.",
+        "c": "Datos que proporcionan información sobre otras tecnologías.",
+        "d": "Datos que proporcionan información sobre otros datos."
+      },
+      "correct": "d",
+      "explanation": "Los metadatos son datos que describen otros datos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son algunas de las tecnologías clave de la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Inteligencia artificial",
+        "b": "Big Data",
+        "c": "Todas son correctas",
+        "d": "Realidad aumentada"
+      },
+      "correct": "c",
+      "explanation": "La inteligencia artificial, el Big Data y la realidad aumentada son tecnologías clave de la Industria 4.0."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué diferencia a la Revolución Industrial 4.0 de las anteriores?",
+      "options": {
+        "a": "Integración de tecnologías digitales avanzadas.",
+        "b": "Integración de nuevas habilidades.",
+        "c": "Todo.",
+        "d": "Ninguna."
+      },
+      "correct": "a",
+      "explanation": "Lo que la distingue es la integración de tecnologías digitales avanzadas en los procesos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué beneficios aporta la economía circular?",
+      "options": {
+        "a": "Todas son correctas",
+        "b": "Ambientales",
+        "c": "Sociales",
+        "d": "Económicos"
+      },
+      "correct": "a",
+      "explanation": "La economía circular aporta beneficios ambientales, sociales y económicos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué tipos de metadatos existen?",
+      "options": {
+        "a": "Descriptivos",
+        "b": "Estructurales",
+        "c": "Administrativos",
+        "d": "Todos son correctos"
+      },
+      "correct": "d",
+      "explanation": "Existen metadatos descriptivos, estructurales y administrativos."
+    }
+  ],
+  2: [
+    {
+      "type": "single",
+      "prompt": "¿Cuál es alguna de las tecnologías clave de la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Una tablet.",
+        "b": "Internet.",
+        "c": "Inteligencia artificial.",
+        "d": "Ninguna."
+      },
+      "correct": "c",
+      "explanation": "La inteligencia artificial es una de las tecnologías clave de la Industria 4.0, junto con el Big Data, el IoT o la realidad aumentada."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué alternativas existen a la economía lineal?",
+      "options": {
+        "a": "La economía circular.",
+        "b": "Productos sostenibles.",
+        "c": "Digitalización de empresas.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "La alternativa a la economía lineal (producir, usar y tirar) es la economía circular."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué papel juega la sociedad civil en la promoción de los ODS?",
+      "options": {
+        "a": "Abogando por políticas públicas que promuevan el desarrollo sostenible.",
+        "b": "Luchando por cobrar más.",
+        "c": "Encontrar mejores trabajos.",
+        "d": "Siendo sostenibles."
+      },
+      "correct": "a",
+      "explanation": "La sociedad civil impulsa los ODS defendiendo políticas públicas que promuevan el desarrollo sostenible."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué sectores pueden beneficiarse de la economía circular?",
+      "options": {
+        "a": "Todos",
+        "b": "Ganadería",
+        "c": "Agricultura",
+        "d": "Transporte"
+      },
+      "correct": "a",
+      "explanation": "La economía circular puede aplicarse y beneficiar a todos los sectores."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cómo afectará la Revolución Industrial 4.0 al mercado laboral?",
+      "options": {
+        "a": "No afectará.",
+        "b": "Automatizando tareas repetitivas.",
+        "c": "Mejores salarios.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "b",
+      "explanation": "Una de las consecuencias principales es la automatización de tareas repetitivas."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Por qué es importante la sostenibilidad?",
+      "options": {
+        "a": "Mayores lujos.",
+        "b": "La preservación de los recursos naturales.",
+        "c": "Gestión del dinero.",
+        "d": "Prosperidad en el trabajo."
+      },
+      "correct": "b",
+      "explanation": "La sostenibilidad es importante para preservar los recursos naturales y garantizarlos a las generaciones futuras."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el objetivo de la economía circular?",
+      "options": {
+        "a": "Crear un sistema sostenible",
+        "b": "Dependencia de las tecnologías",
+        "c": "Sistema independiente de las tecnologías",
+        "d": "Luchas contra el cambio climático"
+      },
+      "correct": "a",
+      "explanation": "Su objetivo es crear un sistema sostenible que reduzca residuos y reaproveche los recursos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son los desafíos de la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Brecha digital.",
+        "b": "Automatización de empleos.",
+        "c": "Todas son correctas.",
+        "d": "Privacidad de los datos."
+      },
+      "correct": "c",
+      "explanation": "La brecha digital, la automatización de empleos y la privacidad de los datos son desafíos de la Industria 4.0."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué papel juega la educación en la promoción de la economía sostenible?",
+      "options": {
+        "a": "Ninguno",
+        "b": "Sensibilizador",
+        "c": "Gestión de productos",
+        "d": "Distribución"
+      },
+      "correct": "b",
+      "explanation": "La educación sensibiliza y conciencia a las personas sobre la importancia de la economía sostenible."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué ejemplos de iniciativas de economía sostenible existen a nivel global?",
+      "options": {
+        "a": "Todas son correctas",
+        "b": "Energías renovables",
+        "c": "Economía circular",
+        "d": "Agricultura sostenible"
+      },
+      "correct": "a",
+      "explanation": "Las energías renovables, la economía circular y la agricultura sostenible son iniciativas de economía sostenible."
+    }
+  ],
+  3: [
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son las desventajas principales de la economía lineal?",
+      "options": {
+        "a": "El agotamiento de los recursos naturales, la generación de residuos contaminantes y la falta de sostenibilidad a largo plazo.",
+        "b": "La repercusión ante las empresas y su potencial crecimiento.",
+        "c": "Generación y reutilización de residuos de una manera sostenible.",
+        "d": "La integración de la tecnología."
+      },
+      "correct": "a",
+      "explanation": "La economía lineal agota los recursos, genera residuos contaminantes y no es sostenible a largo plazo."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué papel juegan los gobiernos en la implementación de los ODS?",
+      "options": {
+        "a": "Adoptar políticas y medidas que promuevan el cumplimiento de los ODS, así como de monitorear y reportar los avances hacia su logro.",
+        "b": "Crear empleo",
+        "c": "Ninguna de las respuestas",
+        "d": "Fomentar la digitalización"
+      },
+      "correct": "a",
+      "explanation": "Los gobiernos adoptan políticas que promueven los ODS y hacen seguimiento e informe de los avances."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Los metadatos nos ayudan con la sostenibilidad?",
+      "options": {
+        "a": "Si, facilitan la gestión de la información.",
+        "b": "Son conceptos distintos y no tienen nada que ver.",
+        "c": "No, no afectan.",
+        "d": "Todas son correctas."
+      },
+      "correct": "a",
+      "explanation": "Los metadatos facilitan la gestión de la información, lo que contribuye a la sostenibilidad (menos papel, más reutilización)."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué papel juegan las empresas en la economía circular?",
+      "options": {
+        "a": "Ninguno",
+        "b": "Fundamental en la transición",
+        "c": "Tecnológico",
+        "d": "Visual"
+      },
+      "correct": "b",
+      "explanation": "Las empresas tienen un papel fundamental en la transición hacia la economía circular."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la sostenibilidad?",
+      "options": {
+        "a": "Capacidad de satisfacer las necesidades actuales.",
+        "b": "Capacidad tecnológica.",
+        "c": "Crecimiento.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "Sostenibilidad es satisfacer las necesidades actuales sin comprometer las de las generaciones futuras. Es la opción que más se acerca."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son los beneficios y desafíos de la Revolución Industrial 4.0 para las empresas?",
+      "options": {
+        "a": "Mayor eficiencia en los procesos.",
+        "b": "Creando robots.",
+        "c": "Dándole mejores puestos a sus trabajadores.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "Entre sus beneficios para las empresas destaca la mayor eficiencia de los procesos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el impacto ambiental de la economía lineal?",
+      "options": {
+        "a": "Sobreexplotación de recursos naturales.",
+        "b": "Creación de nuevos recursos.",
+        "c": "Generación de tecnologías.",
+        "d": "Reutilización de recursos."
+      },
+      "correct": "a",
+      "explanation": "La economía lineal extrae recursos de forma continua y acaba sobreexplotándolos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son los beneficios de la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Mayor eficiencia en los procesos de producción.",
+        "b": "Mantiene los modelos de negocios.",
+        "c": "Actualiza a los trabajadores.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "La Industria 4.0 mejora la eficiencia de los procesos de producción."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la economía lineal?",
+      "options": {
+        "a": "La economía lineal es un modelo económico en el que los recursos naturales se extraen,se utilizan para producir bienes y servicios, y luego se eliminan como residuos al final de su vida útil.",
+        "b": "La economía lineal es un modelo económico que permite la reutilización de los recursos.",
+        "c": "La economía lineal es un modelo económico en el que los recursos naturales se extraen se utilizan para producir bienes y servicios, y luego se reutilizan y crean nuevos productos.",
+        "d": "Todas son ciertas."
+      },
+      "correct": "a",
+      "explanation": "Es el modelo de extraer, producir, consumir y desechar. Las opciones b y c describen la economía circular."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué son los Objetivos de Desarrollo Sostenible (ODS)?",
+      "options": {
+        "a": "Son un conjunto de 17 objetivos globales establecidos por la ONU en 2015 para abordar desafíos mundiales.",
+        "b": "Son un conjunto de 11 objetivos globales establecidos por la ONU en 2014 para abordar desafíos mundiales.",
+        "c": "Son un conjunto de 10 objetivos globales establecidos por la ONU en 2010 para abordar desafíos mundiales.",
+        "d": "Son un conjunto de 18 objetivos globales establecidos por la ONU en 2019 para abordar desafíos mundiales."
+      },
+      "correct": "a",
+      "explanation": "Son 17 objetivos globales aprobados por la ONU en 2015, dentro de la Agenda 2030."
+    }
+  ],
+  4: [
+    {
+      "type": "single",
+      "prompt": "¿Qué es la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Cambiar los retos de las empresas",
+        "b": "Integración de tecnologías digitales avanzadas en los procesos",
+        "c": "Subvenciones para las empresas",
+        "d": "Los trabajadores de la industria actual"
+      },
+      "correct": "b",
+      "explanation": "La Industria 4.0 consiste en integrar tecnologías digitales avanzadas en los procesos productivos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el impacto ambiental de la economía lineal?",
+      "options": {
+        "a": "Sobreexplotación de recursos naturales.",
+        "b": "Creación de nuevos recursos.",
+        "c": "Generación de tecnologías.",
+        "d": "Reutilización de recursos."
+      },
+      "correct": "a",
+      "explanation": "La economía lineal extrae recursos de forma continua y acaba sobreexplotándolos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la economía lineal?",
+      "options": {
+        "a": "La economía lineal es un modelo económico en el que los recursos naturales se extraen,se utilizan para producir bienes y servicios, y luego se eliminan como residuos al final de su vida útil.",
+        "b": "La economía lineal es un modelo económico que permite la reutilización de los recursos.",
+        "c": "La economía lineal es un modelo económico en el que los recursos naturales se extraen se utilizan para producir bienes y servicios, y luego se reutilizan y crean nuevos productos.",
+        "d": "Todas son ciertas."
+      },
+      "correct": "a",
+      "explanation": "Es el modelo de extraer, producir, consumir y desechar. Las opciones b y c describen la economía circular."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Los metadatos nos ayudan con la sostenibilidad?",
+      "options": {
+        "a": "Si, facilitan la gestión de la información.",
+        "b": "Son conceptos distintos y no tienen nada que ver.",
+        "c": "No, no afectan.",
+        "d": "Todas son correctas."
+      },
+      "correct": "a",
+      "explanation": "Los metadatos facilitan la gestión de la información, lo que contribuye a la sostenibilidad (menos papel, más reutilización)."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué papel juegan los gobiernos en la implementación de los ODS?",
+      "options": {
+        "a": "Adoptar políticas y medidas que promuevan el cumplimiento de los ODS, así como de monitorear y reportar los avances hacia su logro.",
+        "b": "Crear empleo",
+        "c": "Ninguna de las respuestas",
+        "d": "Fomentar la digitalización"
+      },
+      "correct": "a",
+      "explanation": "Los gobiernos adoptan políticas que promueven los ODS y hacen seguimiento e informe de los avances."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué papel juegan las empresas en la economía circular?",
+      "options": {
+        "a": "Ninguno",
+        "b": "Fundamental en la transición",
+        "c": "Tecnológico",
+        "d": "Visual"
+      },
+      "correct": "b",
+      "explanation": "Las empresas tienen un papel fundamental en la transición hacia la economía circular."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Por qué son importantes los metadatos en la gestión de la información?",
+      "options": {
+        "a": "Facilitan la búsqueda, recuperación y organización de los datos. Permiten a los usuarios entender el contenido y contexto de los datos.",
+        "b": "Facilitan el conocimiento, recuperación y organización de los datos.",
+        "c": "Permiten saber que datos son.",
+        "d": "Etiquetan los datos."
+      },
+      "correct": "a",
+      "explanation": "Los metadatos facilitan buscar, recuperar y organizar los datos, y ayudan a entender su contenido y contexto. Es la opción más completa."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuál es el objetivo de la economía circular?",
+      "options": {
+        "a": "Crear un sistema sostenible",
+        "b": "Dependencia de las tecnologías",
+        "c": "Sistema independiente de las tecnologías",
+        "d": "Luchas contra el cambio climático"
+      },
+      "correct": "a",
+      "explanation": "Su objetivo es crear un sistema sostenible que reduzca residuos y reaproveche los recursos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Por qué es importante la sostenibilidad?",
+      "options": {
+        "a": "Mayores lujos.",
+        "b": "La preservación de los recursos naturales.",
+        "c": "Gestión del dinero.",
+        "d": "Prosperidad en el trabajo."
+      },
+      "correct": "b",
+      "explanation": "La sostenibilidad es importante para preservar los recursos naturales y garantizarlos a las generaciones futuras."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son los beneficios de la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Mayor eficiencia en los procesos de producción.",
+        "b": "Mantiene los modelos de negocios.",
+        "c": "Actualiza a los trabajadores.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "La Industria 4.0 mejora la eficiencia de los procesos de producción."
+    }
+  ],
+  5: [
+    {
+      "type": "single",
+      "prompt": "¿Cómo afectará la Revolución Industrial 4.0 al mercado laboral?",
+      "options": {
+        "a": "No afectará.",
+        "b": "Automatizando tareas repetitivas.",
+        "c": "Mejores salarios.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "b",
+      "explanation": "Una de las consecuencias principales es la automatización de tareas repetitivas."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué diferencia a la Revolución Industrial 4.0 de las anteriores?",
+      "options": {
+        "a": "Integración de tecnologías digitales avanzadas.",
+        "b": "Integración de nuevas habilidades.",
+        "c": "Todo.",
+        "d": "Ninguna."
+      },
+      "correct": "a",
+      "explanation": "Lo que la distingue es la integración de tecnologías digitales avanzadas en los procesos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué es la economía circular?",
+      "options": {
+        "a": "Modelo económico que busca reducir al mínimo la generación de residuos y maximizar la reutilización, reciclaje y reutilización de recursos.",
+        "b": "Modelo económico que busca reducir al mínimo la generación de tecnologías.",
+        "c": "Modelo económico que busca aumentar la generación de residuos.",
+        "d": "Modelo que sobreexplota los recursos naturales."
+      },
+      "correct": "a",
+      "explanation": "La economía circular minimiza los residuos y maximiza la reutilización y el reciclaje de los recursos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son los desafíos de la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Brecha digital.",
+        "b": "Automatización de empleos.",
+        "c": "Todas son correctas.",
+        "d": "Privacidad de los datos."
+      },
+      "correct": "c",
+      "explanation": "La brecha digital, la automatización de empleos y la privacidad de los datos son desafíos de la Industria 4.0."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué tipos de metadatos existen?",
+      "options": {
+        "a": "Descriptivos",
+        "b": "Estructurales",
+        "c": "Administrativos",
+        "d": "Todos son correctos"
+      },
+      "correct": "d",
+      "explanation": "Existen metadatos descriptivos, estructurales y administrativos."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Cuáles son algunas de las tecnologías clave de la Revolución Industrial 4.0?",
+      "options": {
+        "a": "Inteligencia artificial",
+        "b": "Big Data",
+        "c": "Todas son correctas",
+        "d": "Realidad aumentada"
+      },
+      "correct": "c",
+      "explanation": "La inteligencia artificial, el Big Data y la realidad aumentada son tecnologías clave de la Industria 4.0."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué alternativas existen a la economía lineal?",
+      "options": {
+        "a": "La economía circular.",
+        "b": "Productos sostenibles.",
+        "c": "Digitalización de empresas.",
+        "d": "Ninguna es correcta."
+      },
+      "correct": "a",
+      "explanation": "La alternativa a la economía lineal (producir, usar y tirar) es la economía circular."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué son los Objetivos de Desarrollo Sostenible (ODS)?",
+      "options": {
+        "a": "Son un conjunto de 17 objetivos globales establecidos por la ONU en 2015 para abordar desafíos mundiales.",
+        "b": "Son un conjunto de 11 objetivos globales establecidos por la ONU en 2014 para abordar desafíos mundiales.",
+        "c": "Son un conjunto de 10 objetivos globales establecidos por la ONU en 2010 para abordar desafíos mundiales.",
+        "d": "Son un conjunto de 18 objetivos globales establecidos por la ONU en 2019 para abordar desafíos mundiales."
+      },
+      "correct": "a",
+      "explanation": "Son 17 objetivos globales aprobados por la ONU en 2015, dentro de la Agenda 2030."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué ejemplos de iniciativas de economía sostenible existen a nivel global?",
+      "options": {
+        "a": "Todas son correctas",
+        "b": "Energías renovables",
+        "c": "Economía circular",
+        "d": "Agricultura sostenible"
+      },
+      "correct": "a",
+      "explanation": "Las energías renovables, la economía circular y la agricultura sostenible son iniciativas de economía sostenible."
+    },
+    {
+      "type": "single",
+      "prompt": "¿Qué beneficios aporta la economía circular?",
+      "options": {
+        "a": "Todas son correctas",
+        "b": "Ambientales",
+        "c": "Sociales",
+        "d": "Económicos"
+      },
+      "correct": "a",
+      "explanation": "La economía circular aporta beneficios ambientales, sociales y económicos."
+    }
+  ],
+  6: [
+      {
+          "type": "single",
+          "prompt": "¿Cómo se pueden utilizar los metadatos en diferentes contextos?",
+          "options": {
+              "a": "Gestión de bibliotecas digitales.",
+              "b": "Bibliotecas.",
+              "c": "Guarderías.",
+              "d": "Panaderías."
+          },
+          "correct": "a",
+          "explanation": "Los metadatos se usan, por ejemplo, para catalogar y gestionar los fondos de las bibliotecas digitales."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es la Revolución Industrial 4.0?",
+          "options": {
+              "a": "Cambiar los retos de las empresas",
+              "b": "Integración de tecnologías digitales avanzadas en los procesos",
+              "c": "Subvenciones para las empresas",
+              "d": "Los trabajadores de la industria actual"
+          },
+          "correct": "b",
+          "explanation": "La Industria 4.0 consiste en integrar tecnologías digitales avanzadas en los procesos productivos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el propósito de los ODS?",
+          "options": {
+              "a": "Digitalización",
+              "b": "Bienestar para las empresas",
+              "c": "Desarrollo sostenible en el mundo",
+              "d": "Beneficios para las empresas"
+          },
+          "correct": "c",
+          "explanation": "Los Objetivos de Desarrollo Sostenible buscan el desarrollo sostenible en todo el mundo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es la economía circular?",
+          "options": {
+              "a": "Modelo económico que busca reducir al mínimo la generación de residuos y maximizar la reutilización, reciclaje y reutilización de recursos.",
+              "b": "Modelo económico que busca reducir al mínimo la generación de tecnologías.",
+              "c": "Modelo económico que busca aumentar la generación de residuos.",
+              "d": "Modelo que sobreexplota los recursos naturales."
+          },
+          "correct": "a",
+          "explanation": "La economía circular minimiza los residuos y maximiza la reutilización y el reciclaje de los recursos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué son importantes los metadatos en la gestión de la información?",
+          "options": {
+              "a": "Facilitan la búsqueda, recuperación y organización de los datos. Permiten a los usuarios entender el contenido y contexto de los datos.",
+              "b": "Facilitan el conocimiento, recuperación y organización de los datos.",
+              "c": "Permiten saber que datos son.",
+              "d": "Etiquetan los datos."
+          },
+          "correct": "a",
+          "explanation": "Los metadatos facilitan buscar, recuperar y organizar los datos, y ayudan a entender su contenido y contexto. Es la opción más completa."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué son los metadatos?",
+          "options": {
+              "a": "Datos que proporcionan información sobre cosas.",
+              "b": "Datos que proporcionan información sobre otros personas.",
+              "c": "Datos que proporcionan información sobre otras tecnologías.",
+              "d": "Datos que proporcionan información sobre otros datos."
+          },
+          "correct": "d",
+          "explanation": "Los metadatos son datos que describen otros datos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son algunas de las tecnologías clave de la Revolución Industrial 4.0?",
+          "options": {
+              "a": "Inteligencia artificial",
+              "b": "Big Data",
+              "c": "Todas son correctas",
+              "d": "Realidad aumentada"
+          },
+          "correct": "c",
+          "explanation": "La inteligencia artificial, el Big Data y la realidad aumentada son tecnologías clave de la Industria 4.0."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué diferencia a la Revolución Industrial 4.0 de las anteriores?",
+          "options": {
+              "a": "Integración de tecnologías digitales avanzadas.",
+              "b": "Integración de nuevas habilidades.",
+              "c": "Todo.",
+              "d": "Ninguna."
+          },
+          "correct": "a",
+          "explanation": "Lo que la distingue es la integración de tecnologías digitales avanzadas en los procesos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué beneficios aporta la economía circular?",
+          "options": {
+              "a": "Todas son correctas",
+              "b": "Ambientales",
+              "c": "Sociales",
+              "d": "Económicos"
+          },
+          "correct": "a",
+          "explanation": "La economía circular aporta beneficios ambientales, sociales y económicos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué tipos de metadatos existen?",
+          "options": {
+              "a": "Descriptivos",
+              "b": "Estructurales",
+              "c": "Administrativos",
+              "d": "Todos son correctos"
+          },
+          "correct": "d",
+          "explanation": "Existen metadatos descriptivos, estructurales y administrativos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es alguna de las tecnologías clave de la Revolución Industrial 4.0?",
+          "options": {
+              "a": "Una tablet.",
+              "b": "Internet.",
+              "c": "Inteligencia artificial.",
+              "d": "Ninguna."
+          },
+          "correct": "c",
+          "explanation": "La inteligencia artificial es una de las tecnologías clave de la Industria 4.0, junto con el Big Data, el IoT o la realidad aumentada."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué alternativas existen a la economía lineal?",
+          "options": {
+              "a": "La economía circular.",
+              "b": "Productos sostenibles.",
+              "c": "Digitalización de empresas.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "a",
+          "explanation": "La alternativa a la economía lineal (producir, usar y tirar) es la economía circular."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué papel juega la sociedad civil en la promoción de los ODS?",
+          "options": {
+              "a": "Abogando por políticas públicas que promuevan el desarrollo sostenible.",
+              "b": "Luchando por cobrar más.",
+              "c": "Encontrar mejores trabajos.",
+              "d": "Siendo sostenibles."
+          },
+          "correct": "a",
+          "explanation": "La sociedad civil impulsa los ODS defendiendo políticas públicas que promuevan el desarrollo sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué sectores pueden beneficiarse de la economía circular?",
+          "options": {
+              "a": "Todos",
+              "b": "Ganadería",
+              "c": "Agricultura",
+              "d": "Transporte"
+          },
+          "correct": "a",
+          "explanation": "La economía circular puede aplicarse y beneficiar a todos los sectores."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cómo afectará la Revolución Industrial 4.0 al mercado laboral?",
+          "options": {
+              "a": "No afectará.",
+              "b": "Automatizando tareas repetitivas.",
+              "c": "Mejores salarios.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "b",
+          "explanation": "Una de las consecuencias principales es la automatización de tareas repetitivas."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Por qué es importante la sostenibilidad?",
+          "options": {
+              "a": "Mayores lujos.",
+              "b": "La preservación de los recursos naturales.",
+              "c": "Gestión del dinero.",
+              "d": "Prosperidad en el trabajo."
+          },
+          "correct": "b",
+          "explanation": "La sostenibilidad es importante para preservar los recursos naturales y garantizarlos a las generaciones futuras."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el objetivo de la economía circular?",
+          "options": {
+              "a": "Crear un sistema sostenible",
+              "b": "Dependencia de las tecnologías",
+              "c": "Sistema independiente de las tecnologías",
+              "d": "Luchas contra el cambio climático"
+          },
+          "correct": "a",
+          "explanation": "Su objetivo es crear un sistema sostenible que reduzca residuos y reaproveche los recursos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son los desafíos de la Revolución Industrial 4.0?",
+          "options": {
+              "a": "Brecha digital.",
+              "b": "Automatización de empleos.",
+              "c": "Todas son correctas.",
+              "d": "Privacidad de los datos."
+          },
+          "correct": "c",
+          "explanation": "La brecha digital, la automatización de empleos y la privacidad de los datos son desafíos de la Industria 4.0."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué papel juega la educación en la promoción de la economía sostenible?",
+          "options": {
+              "a": "Ninguno",
+              "b": "Sensibilizador",
+              "c": "Gestión de productos",
+              "d": "Distribución"
+          },
+          "correct": "b",
+          "explanation": "La educación sensibiliza y conciencia a las personas sobre la importancia de la economía sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué ejemplos de iniciativas de economía sostenible existen a nivel global?",
+          "options": {
+              "a": "Todas son correctas",
+              "b": "Energías renovables",
+              "c": "Economía circular",
+              "d": "Agricultura sostenible"
+          },
+          "correct": "a",
+          "explanation": "Las energías renovables, la economía circular y la agricultura sostenible son iniciativas de economía sostenible."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son las desventajas principales de la economía lineal?",
+          "options": {
+              "a": "El agotamiento de los recursos naturales, la generación de residuos contaminantes y la falta de sostenibilidad a largo plazo.",
+              "b": "La repercusión ante las empresas y su potencial crecimiento.",
+              "c": "Generación y reutilización de residuos de una manera sostenible.",
+              "d": "La integración de la tecnología."
+          },
+          "correct": "a",
+          "explanation": "La economía lineal agota los recursos, genera residuos contaminantes y no es sostenible a largo plazo."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué papel juegan los gobiernos en la implementación de los ODS?",
+          "options": {
+              "a": "Adoptar políticas y medidas que promuevan el cumplimiento de los ODS, así como de monitorear y reportar los avances hacia su logro.",
+              "b": "Crear empleo",
+              "c": "Ninguna de las respuestas",
+              "d": "Fomentar la digitalización"
+          },
+          "correct": "a",
+          "explanation": "Los gobiernos adoptan políticas que promueven los ODS y hacen seguimiento e informe de los avances."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Los metadatos nos ayudan con la sostenibilidad?",
+          "options": {
+              "a": "Si, facilitan la gestión de la información.",
+              "b": "Son conceptos distintos y no tienen nada que ver.",
+              "c": "No, no afectan.",
+              "d": "Todas son correctas."
+          },
+          "correct": "a",
+          "explanation": "Los metadatos facilitan la gestión de la información, lo que contribuye a la sostenibilidad (menos papel, más reutilización)."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué papel juegan las empresas en la economía circular?",
+          "options": {
+              "a": "Ninguno",
+              "b": "Fundamental en la transición",
+              "c": "Tecnológico",
+              "d": "Visual"
+          },
+          "correct": "b",
+          "explanation": "Las empresas tienen un papel fundamental en la transición hacia la economía circular."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es la sostenibilidad?",
+          "options": {
+              "a": "Capacidad de satisfacer las necesidades actuales.",
+              "b": "Capacidad tecnológica.",
+              "c": "Crecimiento.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "a",
+          "explanation": "Sostenibilidad es satisfacer las necesidades actuales sin comprometer las de las generaciones futuras. Es la opción que más se acerca."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son los beneficios y desafíos de la Revolución Industrial 4.0 para las empresas?",
+          "options": {
+              "a": "Mayor eficiencia en los procesos.",
+              "b": "Creando robots.",
+              "c": "Dándole mejores puestos a sus trabajadores.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "a",
+          "explanation": "Entre sus beneficios para las empresas destaca la mayor eficiencia de los procesos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuál es el impacto ambiental de la economía lineal?",
+          "options": {
+              "a": "Sobreexplotación de recursos naturales.",
+              "b": "Creación de nuevos recursos.",
+              "c": "Generación de tecnologías.",
+              "d": "Reutilización de recursos."
+          },
+          "correct": "a",
+          "explanation": "La economía lineal extrae recursos de forma continua y acaba sobreexplotándolos."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Cuáles son los beneficios de la Revolución Industrial 4.0?",
+          "options": {
+              "a": "Mayor eficiencia en los procesos de producción.",
+              "b": "Mantiene los modelos de negocios.",
+              "c": "Actualiza a los trabajadores.",
+              "d": "Ninguna es correcta."
+          },
+          "correct": "a",
+          "explanation": "La Industria 4.0 mejora la eficiencia de los procesos de producción."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué es la economía lineal?",
+          "options": {
+              "a": "La economía lineal es un modelo económico en el que los recursos naturales se extraen,se utilizan para producir bienes y servicios, y luego se eliminan como residuos al final de su vida útil.",
+              "b": "La economía lineal es un modelo económico que permite la reutilización de los recursos.",
+              "c": "La economía lineal es un modelo económico en el que los recursos naturales se extraen se utilizan para producir bienes y servicios, y luego se reutilizan y crean nuevos productos.",
+              "d": "Todas son ciertas."
+          },
+          "correct": "a",
+          "explanation": "Es el modelo de extraer, producir, consumir y desechar. Las opciones b y c describen la economía circular."
+      },
+      {
+          "type": "single",
+          "prompt": "¿Qué son los Objetivos de Desarrollo Sostenible (ODS)?",
+          "options": {
+              "a": "Son un conjunto de 17 objetivos globales establecidos por la ONU en 2015 para abordar desafíos mundiales.",
+              "b": "Son un conjunto de 11 objetivos globales establecidos por la ONU en 2014 para abordar desafíos mundiales.",
+              "c": "Son un conjunto de 10 objetivos globales establecidos por la ONU en 2010 para abordar desafíos mundiales.",
+              "d": "Son un conjunto de 18 objetivos globales establecidos por la ONU en 2019 para abordar desafíos mundiales."
+          },
+          "correct": "a",
+          "explanation": "Son 17 objetivos globales aprobados por la ONU en 2015, dentro de la Agenda 2030."
+      }
+  ]
+};
+
+const examNames = { 6: 'EXAMEN TOTAL' };
+function examLabel(num) { return examNames[num] || ('Examen ' + num); }
+
+let currentExam = 1;
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let selectedMulti = new Set();
+
+function renderTabs() {
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = '';
+  Object.keys(exams).map(Number).forEach(num => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (num === currentExam ? ' active' : '');
+    btn.textContent = examLabel(num);
+    btn.onclick = () => switchExam(num);
+    tabsEl.appendChild(btn);
+  });
+}
+
+function switchExam(num) {
+  currentExam = num;
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('examSubtitle').textContent = examLabel(num);
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('quiz-root').classList.remove('hidden');
+  renderTabs();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const root = document.getElementById('quiz-root');
+  const questions = exams[currentExam];
+
+  if (!questions || questions.length === 0) {
+    root.innerHTML = `<div class="empty-state">Aún no hay preguntas cargadas para ${examLabel(currentExam)}.</div>`;
+    document.getElementById('progressFill').style.width = '0%';
+    return;
+  }
+
+  const q = questions[currentIndex];
+  answered = false;
+
+  if (q.type === 'select') {
+    renderSelectQuestion(q, questions);
+  } else {
+    renderChoiceQuestion(q, questions);
+  }
+  updateProgress();
+}
+
+function renderChoiceQuestion(q, questions) {
+  const root = document.getElementById('quiz-root');
+  const letters = ['a', 'b', 'c', 'd'];
+  const isMulti = q.type === 'multi';
+  selectedMulti = new Set();
+
+  let optionsHtml = '';
+  letters.forEach(letter => {
+    if (!q.options[letter]) return;
+    optionsHtml += `
+      <div class="option" id="opt-${letter}" onclick="selectOption('${letter}')">
+        <input type="${isMulti ? 'checkbox' : 'radio'}" name="q${currentIndex}" id="radio-${letter}">
+        <label for="radio-${letter}">${letter}) ${q.options[letter]}</label>
+      </div>
+    `;
+  });
+
+  root.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${currentIndex + 1} de ${questions.length}</div>
+      ${isMulti ? '<div class="question-tag">Selecciona una o más de una</div>' : ''}
+      <div class="question-prompt">${q.prompt}</div>
+      ${optionsHtml}
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled onclick="${isMulti ? 'confirmMulti()' : 'nextQuestion()'}">
+        ${isMulti ? 'Comprobar respuesta' : (currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta')}
+      </button>
+    </div>
+  `;
+}
+
+function renderSelectQuestion(q, questions) {
+  const root = document.getElementById('quiz-root');
+
+  let rowsHtml = '';
+  q.rows.forEach((row, ri) => {
+    let optsHtml = '<option value="">Elegir...</option>';
+    q.matchOptions.forEach(opt => {
+      optsHtml += `<option value="${opt}">${opt}</option>`;
+    });
+    rowsHtml += `
+      <div class="match-row" id="match-${ri}">
+        <div class="match-label">${row.label}</div>
+        <select id="select-${ri}" onchange="checkSelectReady()">${optsHtml}</select>
+      </div>
+    `;
+  });
+
+  root.innerHTML = `
+    <div class="question-card">
+      <div class="question-number">Pregunta ${currentIndex + 1} de ${questions.length}</div>
+      <div class="question-tag">Empareja cada elemento</div>
+      <div class="question-prompt">${q.prompt}</div>
+      ${rowsHtml}
+      <div class="explanation" id="explanation"></div>
+      <button class="next-btn" id="nextBtn" disabled onclick="confirmSelect()">Comprobar respuesta</button>
+    </div>
+  `;
+}
+
+function checkSelectReady() {
+  const q = exams[currentExam][currentIndex];
+  const allFilled = q.rows.every((row, ri) => document.getElementById(`select-${ri}`).value !== '');
+  document.getElementById('nextBtn').disabled = !allFilled;
+}
+
+function confirmSelect() {
+  if (answered) return;
+  answered = true;
+  const q = exams[currentExam][currentIndex];
+  let allCorrect = true;
+
+  q.rows.forEach((row, ri) => {
+    const sel = document.getElementById(`select-${ri}`);
+    sel.disabled = true;
+    const rowEl = document.getElementById(`match-${ri}`);
+    if (sel.value === row.correct) {
+      rowEl.classList.add('correct');
+    } else {
+      rowEl.classList.add('incorrect');
+      allCorrect = false;
+    }
+  });
+
+  if (allCorrect) score++;
+
+  showExplanation(allCorrect, q.explanation);
+
+  const questions = exams[currentExam];
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.textContent = currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta';
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = false;
+}
+
+function selectOption(letter) {
+  if (answered) return;
+  const q = exams[currentExam][currentIndex];
+
+  if (q.type === 'multi') {
+    const checkbox = document.getElementById(`radio-${letter}`);
+    checkbox.checked = !checkbox.checked;
+    if (checkbox.checked) selectedMulti.add(letter);
+    else selectedMulti.delete(letter);
+    document.getElementById('nextBtn').disabled = selectedMulti.size === 0;
+    return;
+  }
+
+  answered = true;
+  const letters = ['a', 'b', 'c', 'd'];
+
+  letters.forEach(l => {
+    const optEl = document.getElementById(`opt-${l}`);
+    if (!optEl) return;
+    optEl.style.pointerEvents = 'none';
+    if (l === q.correct) optEl.classList.add('correct');
+    else if (l === letter) optEl.classList.add('incorrect');
+  });
+
+  document.getElementById(`radio-${letter}`).checked = true;
+
+  const isCorrect = letter === q.correct;
+  if (isCorrect) score++;
+
+  showExplanation(isCorrect, q.explanation);
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function confirmMulti() {
+  if (answered) return;
+  answered = true;
+  const q = exams[currentExam][currentIndex];
+  const letters = ['a', 'b', 'c', 'd'];
+  const correctSet = new Set(q.correct);
+
+  const chosen = Array.from(selectedMulti);
+  const isCorrect = chosen.length === correctSet.size && chosen.every(l => correctSet.has(l));
+  if (isCorrect) score++;
+
+  letters.forEach(l => {
+    const optEl = document.getElementById(`opt-${l}`);
+    if (!optEl) return;
+    optEl.style.pointerEvents = 'none';
+    if (correctSet.has(l)) optEl.classList.add('correct');
+    else if (selectedMulti.has(l)) optEl.classList.add('incorrect');
+  });
+
+  showExplanation(isCorrect, q.explanation);
+
+  const nextBtn = document.getElementById('nextBtn');
+  const questions = exams[currentExam];
+  nextBtn.textContent = currentIndex === questions.length - 1 ? 'Ver resultados' : 'Siguiente pregunta';
+  nextBtn.onclick = nextQuestion;
+  nextBtn.disabled = false;
+}
+
+function showExplanation(isCorrect, explanationText) {
+  const expEl = document.getElementById('explanation');
+  expEl.innerHTML = `
+    <div class="verdict ${isCorrect ? 'correct' : 'incorrect'}">${isCorrect ? '¡Correcto!' : 'Incorrecto.'}</div>
+    <div>${explanationText}</div>
+  `;
+  expEl.classList.add('show');
+}
+
+function nextQuestion() {
+  currentIndex++;
+  const questions = exams[currentExam];
+  if (currentIndex < questions.length) {
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function updateProgress() {
+  const questions = exams[currentExam];
+  const pct = (currentIndex / questions.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function showResults() {
+  document.getElementById('quiz-root').classList.add('hidden');
+  document.getElementById('progressFill').style.width = '100%';
+  const resultsEl = document.getElementById('results');
+  resultsEl.classList.add('show');
+  const total = exams[currentExam].length;
+  document.getElementById('scoreText').textContent = `${score}/${total}`;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('scoreDetail').textContent = `${pct}% de aciertos`;
+}
+
+function restartQuiz() {
+  currentIndex = 0;
+  score = 0;
+  document.getElementById('results').classList.remove('show');
+  document.getElementById('quiz-root').classList.remove('hidden');
+  renderQuestion();
+}
+
+renderTabs();
+renderQuestion();
+</script>
+</body>
+</html>
