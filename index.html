@@ -523,6 +523,14 @@
     .feedback-err { background: var(--danger-soft); border-color: var(--danger-border); }
     .review-item { border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem 1.1rem; background: var(--surface-alt); font-size: 0.86rem; display: flex; flex-direction: column; gap: 0.35rem; }
 
+    /* ==================== MODULES & EXERCISES ==================== */
+    .module-topic { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-alt); }
+    .exercise-answer {
+      width: 100%; min-height: 180px; resize: vertical; padding: 0.85rem 1rem; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font: inherit;
+    }
+    .exercise-answer:focus { outline: 2px solid var(--digi); outline-offset: 2px; }
+
     footer { border-top: 1px solid var(--border); padding: 1.15rem 1rem; text-align: center; font-size: 0.76rem; color: var(--text-soft); background: var(--surface); }
   </style>
 </head>
@@ -541,7 +549,7 @@
 
       <nav class="nav-desktop" aria-label="Navegación principal">
         <button class="nav-btn active" data-nav="dashboard" onclick="switchView('dashboard')">Inicio</button>
-        <button class="nav-btn" data-nav="temas" onclick="openFullTopic(currentTopicId)">Temas Completos</button>
+        <button class="nav-btn" data-nav="modulos" onclick="switchView('modulos')">Módulos</button>
         <button class="nav-btn" data-nav="resumenes" onclick="switchView('resumenes')">Resúmenes</button>
         <button class="nav-btn" data-nav="esquemas" onclick="switchView('esquemas')">Esquemas SVG</button>
         <button class="nav-btn" data-nav="flashcards" onclick="switchView('flashcards')">Flashcards</button>
@@ -563,7 +571,7 @@
     <div id="mobile-menu" class="mobile-menu">
       <div class="mobile-grid">
         <button class="btn btn-outline btn-sm" onclick="switchView('dashboard'); toggleMobileMenu()">Inicio</button>
-        <button class="btn btn-sust btn-sm" onclick="openFullTopic(currentTopicId); toggleMobileMenu()">Temas Completos</button>
+        <button class="btn btn-sust btn-sm" onclick="switchView('modulos'); toggleMobileMenu()">Módulos</button>
         <button class="btn btn-sust-soft btn-sm" onclick="switchView('resumenes'); toggleMobileMenu()">Resúmenes</button>
         <button class="btn btn-digi-soft btn-sm" onclick="switchView('esquemas'); toggleMobileMenu()">Esquemas SVG</button>
         <button class="btn btn-outline btn-sm" onclick="switchView('flashcards'); toggleMobileMenu()">Flashcards</button>
@@ -581,11 +589,12 @@
       <div class="bento bento-pad hero">
         <div class="stack-sm">
           <span class="badge badge-sust" style="align-self:flex-start;">● Sin dependencias · Listo para GitHub Pages</span>
-          <h1>Plan de Estudio Completo: Sostenibilidad &amp; Digitalización</h1>
+          <h1>Aprende por módulos: Sostenibilidad &amp; Digitalización</h1>
           <p>
-            Lectura íntegra de los 4 temas en modo libro, resúmenes con tablas comparativas, esquemas vectoriales SVG, 16 flashcards 3D, chuleta antitrampas y <strong>4 quizzes de 15 preguntas cada uno (60 preguntas en total)</strong>.
+            Avanza por lecciones, practica con ejercicios y comprueba lo aprendido con cuestionarios. Tu progreso se guarda en este dispositivo.
           </p>
           <div class="row" style="padding-top:0.5rem;">
+            <button class="btn btn-sust" onclick="switchView('modulos')">Explorar módulos</button>
             <button class="btn btn-sust" onclick="openFullTopic('sost1')">Leer Temas Completos</button>
             <button class="btn btn-outline" onclick="switchView('resumenes')">Abrir Resúmenes</button>
             <button class="btn btn-primary" onclick="switchView('quizzes')">Ir a los Quizzes (60)</button>
@@ -611,6 +620,10 @@
             <div class="stat-box">
               <div id="dash-avg" class="stat-val">--</div>
               <div class="stat-lbl">Nota media</div>
+            </div>
+            <div class="stat-box">
+              <div id="dash-exercises" class="stat-val">0/4</div>
+              <div class="stat-lbl">Ejercicios</div>
             </div>
           </div>
           <button class="btn btn-outline btn-sm" style="margin-top:0.25rem;" onclick="resetAllProgress()">Reiniciar progreso guardado</button>
@@ -682,6 +695,65 @@
           <h3 style="margin-top:0.5rem;font-size:1.05rem;">Chuleta de Examen</h3>
           <p style="font-size:0.82rem;color:var(--text-soft);margin-top:0.25rem;">Conceptos que más se confunden en preguntas tipo test.</p>
         </button>
+      </div>
+    </section>
+
+    <!-- MÓDULOS -->
+    <section id="view-modulos" class="view stack">
+      <div class="sec-head">
+        <span class="badge badge-sust">Ruta de aprendizaje</span>
+        <h2>Explora los módulos</h2>
+        <p>En cada tema encontrarás una lección, un ejercicio práctico y un cuestionario para comprobar lo aprendido.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="bento bento-pad stack-sm border-top-sust">
+          <div>
+            <span class="badge badge-sust">Módulo 1 · Sostenibilidad</span>
+            <h3 style="margin-top:0.6rem;">Sostenibilidad aplicada al sistema productivo</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.35rem;">Desarrollo sostenible, ASG, economía circular, huellas ambientales y gestión ambiental.</p>
+          </div>
+          <div class="module-topic stack-sm">
+            <div><strong>Lección 1 · Desarrollo sostenible y ASG</strong><p style="font-size:0.82rem;color:var(--text-muted);">Agenda 2030, ODS y marco normativo.</p></div>
+            <div class="row">
+              <button class="btn btn-sust-soft btn-sm" onclick="openFullTopic('sost1')">Abrir lección</button>
+              <button class="btn btn-outline btn-sm" onclick="openExercise('sost1')">Hacer ejercicio</button>
+              <button class="btn btn-sust btn-sm" onclick="openQuiz('sost1')">Cuestionario</button>
+            </div>
+          </div>
+          <div class="module-topic stack-sm">
+            <div><strong>Lección 2 · Economía circular y huellas</strong><p style="font-size:0.82rem;color:var(--text-muted);">Las 7R, análisis de ciclo de vida e ISO 14001.</p></div>
+            <div class="row">
+              <button class="btn btn-sust-soft btn-sm" onclick="openFullTopic('sost2')">Abrir lección</button>
+              <button class="btn btn-outline btn-sm" onclick="openExercise('sost2')">Hacer ejercicio</button>
+              <button class="btn btn-sust btn-sm" onclick="openQuiz('sost2')">Cuestionario</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento bento-pad stack-sm border-top-digi">
+          <div>
+            <span class="badge badge-digi">Módulo 2 · Digitalización</span>
+            <h3 style="margin-top:0.6rem;">Digitalización aplicada a los sectores productivos</h3>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0.35rem;">Industria 4.0, datos, tecnologías habilitadoras, inteligencia artificial y ciberseguridad.</p>
+          </div>
+          <div class="module-topic stack-sm">
+            <div><strong>Lección 1 · Industria 4.0 y datos</strong><p style="font-size:0.82rem;color:var(--text-muted);">Sistemas ciberfísicos, IT/OT y gestión de datos.</p></div>
+            <div class="row">
+              <button class="btn btn-digi-soft btn-sm" onclick="openFullTopic('dig1')">Abrir lección</button>
+              <button class="btn btn-outline btn-sm" onclick="openExercise('dig1')">Hacer ejercicio</button>
+              <button class="btn btn-digi btn-sm" onclick="openQuiz('dig1')">Cuestionario</button>
+            </div>
+          </div>
+          <div class="module-topic stack-sm">
+            <div><strong>Lección 2 · Tecnologías digitales y seguridad</strong><p style="font-size:0.82rem;color:var(--text-muted);">Cloud, IoT, 5G, IA, Big Data y ciberseguridad.</p></div>
+            <div class="row">
+              <button class="btn btn-digi-soft btn-sm" onclick="openFullTopic('dig2')">Abrir lección</button>
+              <button class="btn btn-outline btn-sm" onclick="openExercise('dig2')">Hacer ejercicio</button>
+              <button class="btn btn-digi btn-sm" onclick="openQuiz('dig2')">Cuestionario</button>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -930,6 +1002,19 @@
       <div id="chuleta-list" class="stack-sm" style="max-width:860px;"></div>
     </section>
 
+    <!-- EJERCICIOS -->
+    <section id="view-ejercicios" class="view stack">
+      <div class="sec-head">
+        <span class="badge badge-amber">Aprendizaje práctico</span>
+        <h2>Ejercicios por tema</h2>
+        <p>Resuelve cada caso con tus propias palabras. Tus respuestas se guardan automáticamente en este dispositivo.</p>
+      </div>
+      <div id="exercise-picker" class="grid grid-4"></div>
+      <div id="exercise-box" class="bento bento-pad stack-sm" style="max-width:860px;width:100%;margin:0 auto;">
+        <p>Elige un ejercicio para empezar.</p>
+      </div>
+    </section>
+
     <!-- 7. QUIZZES -->
     <section id="view-quizzes" class="view stack">
       <div class="sec-head">
@@ -978,10 +1063,12 @@
     const STORE_KEY = 'fp_sd_quiz_progress_v3';
     const READ_KEY = 'fp_sd_read_topics_v3';
     const THEME_KEY = 'fp_sd_theme_v3';
+    const EXERCISE_KEY = 'fp_sd_exercises_v1';
 
     var currentTopicId = 'sost1';
     var currentFontSize = 16;
     var currentSumFilter = 'all';
+    var currentExerciseId = null;
     var qState = { id: null, idx: 0, score: 0, wrongs: [] };
 
     function getProgress() {
@@ -996,13 +1083,21 @@
     function setReadTopics(obj) {
       try { localStorage.setItem(READ_KEY, JSON.stringify(obj)); } catch (e) {}
     }
+    function getExerciseProgress() {
+      try { return JSON.parse(localStorage.getItem(EXERCISE_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function setExerciseProgress(obj) {
+      try { localStorage.setItem(EXERCISE_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
 
     function resetAllProgress() {
       try {
         localStorage.removeItem(STORE_KEY);
         localStorage.removeItem(READ_KEY);
+        localStorage.removeItem(EXERCISE_KEY);
       } catch (e) {}
       refreshProgressUI();
+      renderExercisePicker();
       updateReaderReadButton();
     }
 
@@ -1063,6 +1158,109 @@
     function openQuiz(quizId) {
       switchView('quizzes');
       startQuiz(quizId);
+    }
+
+    const EXERCISES = {
+      sost1: {
+        title: 'Diagnóstico de sostenibilidad y ASG',
+        module: 'Sostenibilidad · Lección 1',
+        prompt: 'Elige una empresa u organización que conozcas. Identifica un impacto ambiental, uno social y uno de gobernanza. Propón un indicador medible para cada impacto y relaciona una de tus propuestas con un ODS. Explica brevemente cómo la organización puede evaluar tanto su impacto en el entorno como los riesgos que la sostenibilidad supone para ella.'
+      },
+      sost2: {
+        title: 'Plan de economía circular',
+        module: 'Sostenibilidad · Lección 2',
+        prompt: 'Elige un producto de uso cotidiano y plantea cómo rediseñarlo para alargar su vida útil. Aplica al menos tres de las 7R, describe una etapa del ciclo de vida que quieras mejorar y propone un indicador para comprobar si tu plan reduce el impacto ambiental.'
+      },
+      dig1: {
+        title: 'Digitalización de un proceso productivo',
+        module: 'Digitalización · Lección 1',
+        prompt: 'Imagina un pequeño taller que registra la producción en papel y sufre paradas inesperadas. Describe cómo conectarías los sistemas IT y OT, qué datos recogerías de las máquinas y cómo convertirías esos datos en información útil para prevenir una parada. Incluye una precaución básica de seguridad.'
+      },
+      dig2: {
+        title: 'Diseño de una solución digital segura',
+        module: 'Digitalización · Lección 2',
+        prompt: 'Diseña una solución para monitorizar en tiempo real una instalación con sensores. Elige dónde procesar los datos (Cloud, Fog, Edge o Mist) y justifica tu decisión según latencia y capacidad. Indica qué servicio cloud usarías si hace falta y dos medidas de ciberseguridad, aplicando el principio Zero Trust.'
+      }
+    };
+
+    function openExercise(exerciseId) {
+      if (!EXERCISES[exerciseId]) return;
+      switchView('ejercicios');
+      renderExercise(exerciseId);
+    }
+
+    function renderExercisePicker() {
+      var picker = document.getElementById('exercise-picker');
+      if (!picker) return;
+      var progress = getExerciseProgress();
+      picker.innerHTML = Object.keys(EXERCISES).map(function (id) {
+        var exercise = EXERCISES[id];
+        var isDone = !!(progress[id] && progress[id].done);
+        return '<button class="quiz-selector" onclick="openExercise(\'' + id + '\')">' +
+          '<span class="badge ' + (id.indexOf('sost') === 0 ? 'badge-sust' : 'badge-digi') + '">' + exercise.module + '</span>' +
+          '<div style="font-weight:800;font-size:0.88rem;margin-top:0.45rem;">' + exercise.title + '</div>' +
+          '<div style="font-size:0.74rem;color:var(--text-soft);margin-top:0.2rem;">' + (isDone ? '✓ Completado' : 'Pendiente') + '</div>' +
+        '</button>';
+      }).join('');
+    }
+
+    function renderExercise(exerciseId) {
+      var exercise = EXERCISES[exerciseId];
+      var box = document.getElementById('exercise-box');
+      if (!exercise || !box) return;
+      currentExerciseId = exerciseId;
+      var progress = getExerciseProgress();
+      var saved = progress[exerciseId] || { answer: '', done: false };
+      box.innerHTML = '<div class="between"><div><span class="badge ' +
+        (exerciseId.indexOf('sost') === 0 ? 'badge-sust' : 'badge-digi') + '">' + exercise.module +
+        '</span><h3 style="margin-top:0.55rem;">' + exercise.title + '</h3></div>' +
+        '<span class="badge ' + (saved.done ? 'badge-sust' : 'badge-amber') + '">' +
+        (saved.done ? 'Completado' : 'Pendiente') + '</span></div>' +
+        '<p style="color:var(--text-muted);">' + exercise.prompt + '</p>' +
+        '<label for="exercise-answer" style="font-weight:700;">Tu respuesta</label>' +
+        '<textarea id="exercise-answer" class="exercise-answer" placeholder="Escribe aquí tus ideas..."></textarea>' +
+        '<div class="between"><span id="exercise-save-status" style="font-size:0.78rem;color:var(--text-soft);">Se guarda automáticamente</span>' +
+        '<button id="exercise-done-btn" class="btn ' + (exerciseId.indexOf('sost') === 0 ? 'btn-sust' : 'btn-digi') +
+        '" onclick="toggleExerciseDone(\'' + exerciseId + '\')">' +
+        (saved.done ? 'Marcar como pendiente' : 'Marcar como completado') + '</button></div>';
+      var answer = document.getElementById('exercise-answer');
+      answer.value = saved.answer || '';
+      answer.addEventListener('input', function () {
+        saveExerciseAnswer(exerciseId, answer.value);
+      });
+      updateExerciseCompletionButton();
+    }
+
+    function saveExerciseAnswer(exerciseId, answer) {
+      var progress = getExerciseProgress();
+      var entry = progress[exerciseId] || { answer: '', done: false };
+      entry.answer = answer;
+      progress[exerciseId] = entry;
+      setExerciseProgress(progress);
+      var status = document.getElementById('exercise-save-status');
+      if (status) status.textContent = 'Respuesta guardada en este dispositivo';
+      updateExerciseCompletionButton();
+    }
+
+    function updateExerciseCompletionButton() {
+      var answer = document.getElementById('exercise-answer');
+      var button = document.getElementById('exercise-done-btn');
+      if (!answer || !button) return;
+      var progress = getExerciseProgress();
+      var isDone = !!(progress[currentExerciseId] && progress[currentExerciseId].done);
+      button.disabled = !isDone && !answer.value.trim();
+    }
+
+    function toggleExerciseDone(exerciseId) {
+      var progress = getExerciseProgress();
+      var entry = progress[exerciseId] || { answer: '', done: false };
+      if (!entry.answer.trim() && !entry.done) return;
+      entry.done = !entry.done;
+      progress[exerciseId] = entry;
+      setExerciseProgress(progress);
+      renderExercise(exerciseId);
+      renderExercisePicker();
+      refreshProgressUI();
     }
 
     /* ==================== FULL TOPICS DATA ==================== */
@@ -1595,10 +1793,12 @@
     function refreshProgressUI() {
       var prog = getProgress();
       var reads = getReadTopics();
+      var exercises = getExerciseProgress();
       var ids = ['sost1', 'sost2', 'dig1', 'dig2'];
-      var done = 0, readCount = 0, totalPct = 0;
+      var done = 0, readCount = 0, exerciseCount = 0, totalPct = 0;
       ids.forEach(function (id) {
         if (reads[id]) readCount++;
+        if (exercises[id] && exercises[id].done) exerciseCount++;
         var el = document.getElementById('qscore-' + id);
         if (typeof prog[id] === 'number') {
           done++;
@@ -1608,17 +1808,19 @@
           if (el) el.textContent = 'Sin hacer';
         }
       });
-      var globalPct = Math.round(((done + readCount) / (ids.length * 2)) * 100);
+      var globalPct = Math.round(((done + readCount + exerciseCount) / (ids.length * 3)) * 100);
       var bar = document.getElementById('dash-bar');
       var pctEl = document.getElementById('dash-pct');
       var readEl = document.getElementById('dash-read');
       var doneEl = document.getElementById('dash-done');
       var avgEl = document.getElementById('dash-avg');
+      var exerciseEl = document.getElementById('dash-exercises');
       if (bar) bar.style.width = globalPct + '%';
       if (pctEl) pctEl.textContent = globalPct + '%';
       if (readEl) readEl.textContent = readCount + '/4';
       if (doneEl) doneEl.textContent = done + '/4';
       if (avgEl) avgEl.textContent = done ? Math.round(totalPct / done) + '%' : '--';
+      if (exerciseEl) exerciseEl.textContent = exerciseCount + '/4';
     }
 
     /* ==================== INIT ==================== */
@@ -1629,6 +1831,7 @@
       renderFullTopic('sost1');
       renderFlashcards('all');
       renderChuleta();
+      renderExercisePicker();
       refreshProgressUI();
     });
   </script>
