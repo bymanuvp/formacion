@@ -1,0 +1,89 @@
+<section class="view active stack document-library">
+  <div class="sec-head">
+    <span class="badge badge-digi">Biblioteca de apuntes</span>
+    <h1>Documentos PDF por tema</h1>
+    <p>Consulta los apuntes originales, fichas y resúmenes dentro de la plataforma. Puedes abrirlos en el visor o descargarlos.</p>
+  </div>
+
+  <div id="pdf-viewer" class="pdf-viewer" hidden>
+    <div class="pdf-viewer-head">
+      <div>
+        <span class="topic-label">DOCUMENTO ABIERTO</span>
+        <h2 id="pdf-viewer-title">Documento PDF</h2>
+      </div>
+      <div class="row">
+        <a id="pdf-download" class="btn btn-outline btn-sm" href="#" download>Descargar PDF</a>
+        <button class="btn btn-outline btn-sm" type="button" onclick="closePdfViewer()">Cerrar visor</button>
+      </div>
+    </div>
+    <iframe id="pdf-frame" title="Visor de documento PDF"></iframe>
+  </div>
+
+  <div class="document-toolbar">
+    <button class="btn btn-primary btn-sm document-filter active" type="button" onclick="setDocumentTopic('all')">Todos</button>
+    <button class="btn btn-outline btn-sm document-filter" type="button" onclick="setDocumentTopic('sost1')">Sostenibilidad T1</button>
+    <button class="btn btn-outline btn-sm document-filter" type="button" onclick="setDocumentTopic('sost2')">Sostenibilidad T2</button>
+    <button class="btn btn-outline btn-sm document-filter" type="button" onclick="setDocumentTopic('dig1')">Digitalización T1</button>
+    <button class="btn btn-outline btn-sm document-filter" type="button" onclick="setDocumentTopic('dig2')">Digitalización T2</button>
+  </div>
+
+  <div class="document-grid">
+    <article class="document-topic" data-doc-topic="sost1">
+      <span class="badge badge-sust">Sostenibilidad · Tema 1</span>
+      <h2>Desarrollo sostenible y ASG</h2>
+      <p>Apuntes, fichas y resúmenes de sostenibilidad empresarial.</p>
+      <div class="document-links">
+        <button type="button" onclick="openPdfViewer('La_sostenibilidad_en_el_sistema_productivo (1).pdf','Sostenibilidad en el sistema productivo','sost1')">Sostenibilidad en el sistema productivo</button>
+        <button type="button" onclick="openPdfViewer('Fichas de Estudio - Sostenibilidad.pdf','Fichas de estudio: sostenibilidad','sost1')">Fichas de estudio</button>
+        <button type="button" onclick="openPdfViewer('Resumen_Sostenibilidad_y_Flashcards.pdf','Resumen de sostenibilidad y flashcards','sost1')">Resumen y flashcards</button>
+      </div>
+      <div class="document-tests">
+        <a href="{{ '/quizzes/sost1/' | relative_url }}">Cuestionario del tema →</a>
+        <a href="{{ '/quizzes/sost1-extra/' | relative_url }}">Test adicional →</a>
+      </div>
+    </article>
+
+    <article class="document-topic" data-doc-topic="sost2">
+      <span class="badge badge-sust">Sostenibilidad · Tema 2</span>
+      <h2>Retos ambientales y economía circular</h2>
+      <p>Retos sociales, ambientales, huellas y criterios de sostenibilidad.</p>
+      <div class="document-links">
+        <button type="button" onclick="openPdfViewer('Retos_ambientales_y_sociales._Criterios_de_sostenibilidad. (1).pdf','Retos ambientales y sociales','sost2')">Retos ambientales y sociales</button>
+        <button type="button" onclick="openPdfViewer('Fichas de Estudio Ilustradas - Digitalización y Sostenibilidad.pdf','Fichas ilustradas generales','sost2')">Fichas ilustradas generales</button>
+      </div>
+      <div class="document-tests">
+        <a href="{{ '/quizzes/sost2/' | relative_url }}">Cuestionario del tema →</a>
+        <a href="{{ '/quizzes/sost2-extra/' | relative_url }}">Test adicional →</a>
+      </div>
+    </article>
+
+    <article class="document-topic" data-doc-topic="dig1">
+      <span class="badge badge-digi">Digitalización · Tema 1</span>
+      <h2>Evolución económica y digitalización</h2>
+      <p>Industria 4.0, economía lineal y circular, datos y procesos.</p>
+      <div class="document-links">
+        <button type="button" onclick="openPdfViewer('Evolucion_Economia_Digitalizacion_Resumen.pdf','Resumen de evolución económica y digitalización','dig1')">Resumen de evolución económica</button>
+        <button type="button" onclick="openPdfViewer('Evolución_de_la_Economía_hacia_la_Digitalización. (1).pdf','Evolución de la economía hacia la digitalización','dig1')">Apuntes de evolución económica</button>
+        <button type="button" onclick="openPdfViewer('Fichas de Estudio Ilustradas - Digitalización y Sostenibilidad.pdf','Fichas ilustradas generales','dig1')">Fichas ilustradas generales</button>
+      </div>
+      <div class="document-tests">
+        <a href="{{ '/quizzes/dig1/' | relative_url }}">Cuestionario del tema →</a>
+        <a href="{{ '/quizzes/dig1-extra/' | relative_url }}">Test adicional →</a>
+      </div>
+    </article>
+
+    <article class="document-topic" data-doc-topic="dig2">
+      <span class="badge badge-digi">Digitalización · Tema 2</span>
+      <h2>Sistemas en la nube y servicios</h2>
+      <p>Cloud, edge computing, IoT, IA, 5G, blockchain y ciberseguridad.</p>
+      <div class="document-links">
+        <button type="button" onclick="openPdfViewer('Sistemas_basados_en_la_nube_y_servicios_digitalizados (1).pdf','Sistemas basados en la nube','dig2')">Sistemas basados en la nube</button>
+        <button type="button" onclick="openPdfViewer('CamScanner 25-09-2026 14.44.pdf','Documento escaneado adicional','dig2')">Documento escaneado adicional</button>
+      </div>
+      <div class="document-tests">
+        <a href="{{ '/quizzes/dig2/' | relative_url }}">Cuestionario del tema →</a>
+        <a href="{{ '/quizzes/dig2-extra/' | relative_url }}">Test adicional →</a>
+      </div>
+    </article>
+  </div>
+</section>

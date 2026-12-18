@@ -57,9 +57,48 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
         esquemas: '/esquemas/',
         flashcards: '/flashcards/',
         chuleta: '/chuleta/',
+        documentos: '/documentos/',
         quizzes: '/quizzes/'
       };
       if (routes[viewId]) window.location.href = window.SITE_BASEURL + routes[viewId];
+    }
+
+    function openPdfViewer(fileName, title, topicId) {
+      var viewer = document.getElementById('pdf-viewer');
+      var frame = document.getElementById('pdf-frame');
+      var heading = document.getElementById('pdf-viewer-title');
+      var download = document.getElementById('pdf-download');
+      if (!viewer || !frame || !heading || !download) return;
+      var pdfUrl = window.SITE_BASEURL + '/' + encodeURI(fileName);
+      frame.src = pdfUrl;
+      heading.textContent = title;
+      download.href = pdfUrl;
+      download.setAttribute('download', fileName);
+      viewer.hidden = false;
+      viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (topicId) setDocumentTopic(topicId);
+    }
+
+    function closePdfViewer() {
+      var viewer = document.getElementById('pdf-viewer');
+      var frame = document.getElementById('pdf-frame');
+      if (frame) frame.removeAttribute('src');
+      if (viewer) viewer.hidden = true;
+    }
+
+    function setDocumentTopic(topicId) {
+      document.querySelectorAll('.document-filter').forEach(function (button) {
+        var isActive = topicId === 'all' && button.textContent.trim() === 'Todos';
+        if (topicId !== 'all') {
+          isActive = button.getAttribute('onclick') === "setDocumentTopic('" + topicId + "')";
+        }
+        button.classList.toggle('active', isActive);
+        button.classList.toggle('btn-primary', isActive);
+        button.classList.toggle('btn-outline', !isActive);
+      });
+      document.querySelectorAll('[data-doc-topic]').forEach(function (card) {
+        card.hidden = topicId !== 'all' && card.getAttribute('data-doc-topic') !== topicId;
+      });
     }
 
     function toggleMobileMenu() {
@@ -736,6 +775,10 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       }
       if (document.getElementById('flashcards-grid')) renderFlashcards('all');
       if (document.getElementById('chuleta-list')) renderChuleta();
+      if (document.querySelector('.document-library')) {
+        var requestedTopic = new URLSearchParams(window.location.search).get('topic');
+        setDocumentTopic(['sost1', 'sost2', 'dig1', 'dig2'].includes(requestedTopic) ? requestedTopic : 'all');
+      }
       var quizId = document.body.getAttribute('data-quiz-id');
       if (quizId && QUIZZES[quizId]) startQuiz(quizId);
       else if (quizId && ADDITIONAL_QUIZZES[quizId]) loadAdditionalQuiz(quizId);
