@@ -670,6 +670,7 @@
       border-radius: var(--radius);
       background: var(--surface);
       box-shadow: var(--shadow-md);
+      scroll-margin-top: 80px;
     }
     .pdf-viewer[hidden] { display: none; }
     .pdf-viewer-head {
@@ -688,6 +689,16 @@
       min-height: 520px;
       border: 0;
       background: #eef1f4;
+    }
+    @media (max-width: 639px) {
+      .pdf-viewer-head { align-items: flex-start; }
+      .pdf-viewer-head .row { width: 100%; }
+      .pdf-viewer-head .row .btn { flex: 1 1 auto; min-width: 0; padding-left: 0.55rem; padding-right: 0.55rem; }
+      .pdf-viewer iframe {
+        height: 78vh;
+        min-height: 420px;
+        -webkit-overflow-scrolling: touch;
+      }
     }
 
     /* ==================== MODULES ==================== */
