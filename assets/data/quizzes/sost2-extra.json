@@ -1,0 +1,292 @@
+{
+  "questions": [
+    {
+      "q": "¿Cuál es el objetivo principal del desarrollo sostenible según el Informe Brundtland de 1987?",
+      "o": [
+        "Satisfacer las necesidades del presente sin comprometer las de las futuras generaciones.",
+        "Promover el crecimiento económico ilimitado sin considerar los recursos naturales.",
+        "Aumentar la competitividad de las empresas a través de prácticas de mercado."
+      ],
+      "a": 0,
+      "e": "El Informe Brundtland definió el desarrollo sostenible como aquel que satisface las necesidades del presente sin comprometer la capacidad de las futuras generaciones para satisfacer las suyas."
+    },
+    {
+      "q": "El término 'greenwashing' hace referencia a:",
+      "o": [
+        "Un proceso industrial para reciclar materiales de manera eficiente y sostenible.",
+        "Una estrategia de marketing engañosa en la que una empresa exagera o falsifica su compromiso ambiental para mejorar su imagen.",
+        "Un movimiento ecológico que promueve prácticas empresariales sostenibles y responsables."
+      ],
+      "a": 1,
+      "e": "El greenwashing es una práctica publicitaria o de marketing que consiste en exagerar las credenciales ecológicas de una empresa o producto, desviando la atención de sus impactos ambientales negativos."
+    },
+    {
+      "q": "La actividad humana ha generado un impacto sin precedentes en el medio ambiente, haciendo necesaria la aplicación de principios de sostenibilidad en el entorno laboral. ¿Verdadero o Falso?",
+      "o": [
+        "Verdadero",
+        "Falso"
+      ],
+      "a": 0,
+      "e": "La actividad humana ha tenido un impacto significativo en el medio ambiente, lo que subraya la importancia de adoptar prácticas sostenibles en todos los sectores."
+    },
+    {
+      "q": "¿Cuál es la causa principal del cambio climático actual según el documento?",
+      "o": [
+        "Procesos naturales de la Tierra.",
+        "La acción humana y el efecto invernadero.",
+        "La actividad volcánica."
+      ],
+      "a": 1,
+      "e": "El cambio climático actual se caracteriza por tener una causa antropogénica (acción humana) y se acelera por el efecto invernadero provocado por la emisión de gases de efecto invernadero."
+    },
+    {
+      "q": "¿Cuál de las siguientes acciones forma parte del principio de Reducir dentro de las 7R de la sostenibilidad?",
+      "o": [
+        "Diseñar productos que utilicen materiales reciclables y duren más tiempo.",
+        "Separar residuos correctamente para facilitar su transformación en nuevos productos.",
+        "Minimizar el consumo de recursos y la generación de residuos desde el origen."
+      ],
+      "a": 2,
+      "e": "Reducir implica disminuir el consumo de recursos y la generación de residuos en todas las etapas, desde la producción hasta el consumo diario."
+    },
+    {
+      "q": "¿Cuál de las siguientes afirmaciones describe de manera más precisa una causa directa de la escasez de recursos naturales en el sistema productivo?",
+      "o": [
+        "La incapacidad natural de los recursos renovables para regenerarse.",
+        "El acceso inmediato y a bajo coste de cualquier recurso natural en todos los sectores.",
+        "La extracción y consumo de recursos a un ritmo superior al de su regeneración natural."
+      ],
+      "a": 2,
+      "e": "La escasez de recursos naturales ocurre cuando su explotación o consumo supera su capacidad de regeneración o cuando su acceso se vuelve difícil y costoso."
+    },
+    {
+      "q": "¿Cuál de las siguientes situaciones corresponde específicamente a una causa principal de la contaminación del suelo?",
+      "o": [
+        "Emisiones de gases industriales liberadas a la atmósfera.",
+        "Vertido de aguas residuales urbanas sin depurar en ríos y mares.",
+        "Abandono de materiales contaminantes en obras y construcciones."
+      ],
+      "a": 2,
+      "e": "El abandono de materiales contaminantes en obras y construcciones es una causa directa de la contaminación del suelo, al igual que los vertidos industriales y el uso de pesticidas."
+    },
+    {
+      "q": "¿Cuál de las siguientes afirmaciones refleja de manera más precisa el objetivo principal de la eficiencia energética aplicada al sistema productivo?",
+      "o": [
+        "Disminuir la producción de bienes y servicios para reducir el consumo de energía.",
+        "Utilizar fuentes de energía renovable en todos los procesos productivos.",
+        "Usar menos energía para realizar las mismas actividades, sin disminuir la productividad ni la calidad."
+      ],
+      "a": 2,
+      "e": "La eficiencia energética busca optimizar el uso de la energía, logrando el mismo resultado con un menor consumo, sin afectar la productividad o la calidad."
+    },
+    {
+      "q": "¿Cuál de las siguientes opciones NO se considera una causa directa de la pérdida de biodiversidad?",
+      "o": [
+        "La creación de áreas protegidas para la conservación de la naturaleza.",
+        "La introducción de especies invasoras que alteran los ecosistemas.",
+        "La deforestación y destrucción de hábitats naturales."
+      ],
+      "a": 0,
+      "e": "La creación de áreas protegidas es una medida para combatir la pérdida de biodiversidad, no una causa de ella. Las otras opciones sí son causas directas."
+    },
+    {
+      "q": "¿Cuál de las siguientes afirmaciones describe mejor el enfoque de la sostenibilidad aplicada al sistema productivo en relación con los retos sociales?",
+      "o": [
+        "Se limita exclusivamente a proteger el medio ambiente, sin considerar aspectos humanos.",
+        "Aborda tanto la conservación del medio ambiente como la mejora de las condiciones de vida de las personas.",
+        "Promueve la competencia económica a cualquier coste, incluso aumentando las desigualdades sociales."
+      ],
+      "a": 1,
+      "e": "La sostenibilidad, aplicada al sistema productivo, integra la protección ambiental con la mejora del bienestar social, buscando un equilibrio entre ambos aspectos."
+    },
+    {
+      "q": "¿Cuál de los siguientes factores se considera una causa estructural de la pobreza y la exclusión social?",
+      "o": [
+        "Las personas en situación de pobreza solo quieren recibir ayudas sociales.",
+        "El exceso de ayudas sociales genera dependencia.",
+        "La falta de acceso a una educación y formación adecuadas."
+      ],
+      "a": 2,
+      "e": "La falta de acceso a educación y formación de calidad es una causa estructural de la pobreza y la exclusión social, limitando las oportunidades laborales y de desarrollo."
+    },
+    {
+      "q": "¿Cuál de las siguientes afirmaciones describe una causa estructural de la desigualdad de género en el ámbito laboral?",
+      "o": [
+        "Las mujeres tienen menos interés por ocupar cargos de responsabilidad.",
+        "Las normas sociales y los estereotipos limitan las oportunidades profesionales de las mujeres.",
+        "La igualdad de género ya está garantizada por ley, por lo que no existen desigualdades reales."
+      ],
+      "a": 1,
+      "e": "Las normas sociales y los estereotipos de género son causas estructurales que perpetúan la desigualdad, afectando el acceso de las mujeres a oportunidades laborales y puestos de responsabilidad."
+    },
+    {
+      "q": "¿Cuál de las siguientes situaciones puede considerarse una causa directa del acceso desigual a la educación y a la salud?",
+      "o": [
+        "La falta de centros escolares y sanitarios en zonas rurales o aisladas.",
+        "La baja motivación del alumnado para asistir a clase.",
+        "El uso excesivo de tecnología en el entorno educativo."
+      ],
+      "a": 0,
+      "e": "La falta de infraestructura y profesionales en zonas rurales o aisladas es una causa directa del acceso desigual a la educación y la salud, creando barreras geográficas."
+    },
+    {
+      "q": "¿Cuál de las siguientes acciones representa una estrategia integral y sostenible para mejorar el bienestar laboral en una empresa del sector productivo?",
+      "o": [
+        "Establecer horarios fijos estrictos sin contemplar la flexibilidad, para aumentar la productividad.",
+        "Implantar medidas de conciliación, ergonomía y apoyo emocional vinculadas a un plan de salud laboral.",
+        "Priorizar únicamente la seguridad física sin considerar factores psicosociales o emocionales."
+      ],
+      "a": 1,
+      "e": "Un plan integral de bienestar laboral incluye conciliación, ergonomía, apoyo emocional y salud, abordando tanto la seguridad física como la salud mental y emocional de los trabajadores."
+    },
+    {
+      "q": "¿Cuál de las siguientes opciones se considera una causa directa del fenómeno de la despoblación en zonas rurales?",
+      "o": [
+        "La alta concentración de espacios naturales protegidos.",
+        "El aumento del turismo rural durante los meses de verano.",
+        "La falta de oportunidades laborales y de servicios básicos."
+      ],
+      "a": 2,
+      "e": "La falta de empleo, servicios básicos (salud, educación, transporte) y oportunidades de desarrollo son las principales causas de la despoblación en zonas rurales, provocando la migración hacia áreas urbanas."
+    },
+    {
+      "q": "¿Cuál de los siguientes sectores no se menciona específicamente como afectado por la pérdida de biodiversidad en el contenido?",
+      "o": [
+        "Turismo.",
+        "Agricultura.",
+        "Construcción.",
+        "Pesca y acuicultura."
+      ],
+      "a": 2,
+      "e": "El texto menciona el impacto de la pérdida de biodiversidad en la agricultura, la pesca y el turismo, pero no especifica directamente el sector de la construcción."
+    },
+    {
+      "q": "¿Cuál de las siguientes acciones representa una estrategia eficaz para reducir el impacto ambiental de los sectores productivos?",
+      "o": [
+        "Aumentar la producción sin modificar los procesos para mantener la competitividad.",
+        "Utilizar energías fósiles de forma más intensiva para asegurar el suministro energético.",
+        "Implementar tecnologías limpias, mejorar la eficiencia energética y fomentar la economía circular."
+      ],
+      "a": 2,
+      "e": "La implementación de tecnologías limpias, la mejora de la eficiencia energética y la adopción de principios de economía circular son estrategias clave para reducir el impacto ambiental de los sectores productivos."
+    },
+    {
+      "q": "¿Cuál de las siguientes acciones se considera más eficaz para combatir la desigualdad de género en el ámbito de la Formación Profesional y el empleo?",
+      "o": [
+        "Establecer un salario mínimo común para todos los sectores laborales.",
+        "Implementar planes de igualdad y fomentar la presencia de mujeres en sectores tradicionalmente masculinizados.",
+        "Ofrecer más formación técnica únicamente a los varones con bajo rendimiento escolar."
+      ],
+      "a": 1,
+      "e": "Los planes de igualdad y el fomento de la participación de mujeres en sectores masculinizados son medidas efectivas para combatir la desigualdad de género, promoviendo la equidad de oportunidades."
+    },
+    {
+      "q": "¿Cuál de los siguientes documentos internacionales establece 17 Objetivos de Desarrollo Sostenible como hoja de ruta global hacia la sostenibilidad?",
+      "o": [
+        "El Protocolo de Kioto.",
+        "El Acuerdo de París.",
+        "La Agenda 2030 de la ONU.",
+        "El Pacto Verde Europeo."
+      ],
+      "a": 2,
+      "e": "La Agenda 2030 para el Desarrollo Sostenible, adoptada por la ONU, incluye los 17 Objetivos de Desarrollo Sostenible (ODS) como marco global para alcanzar la sostenibilidad."
+    },
+    {
+      "q": "El ODS 13 se centra en garantizar una educación de calidad para todos. ¿Verdadero o Falso?",
+      "o": [
+        "Verdadero",
+        "Falso"
+      ],
+      "a": 1,
+      "e": "El ODS 13 se centra en la Acción por el Clima. El ODS 4 es el que garantiza una educación de calidad para todos."
+    },
+    {
+      "q": "Uno de los objetivos de desarrollo sostenible es promover la igualdad de género. ¿Verdadero o Falso?",
+      "o": [
+        "Verdadero",
+        "Falso"
+      ],
+      "a": 0,
+      "e": "El ODS 5 promueve específicamente la igualdad de género y el empoderamiento de todas las mujeres y niñas."
+    },
+    {
+      "q": "El ODS 12 promueve un mayor consumo y producción sin restricciones para estimular la economía. ¿Verdadero o Falso?",
+      "o": [
+        "Verdadero",
+        "Falso"
+      ],
+      "a": 1,
+      "e": "El ODS 12 promueve la Producción y Consumo Responsables, buscando la eficiencia y la sostenibilidad, no un consumo y producción sin restricciones."
+    },
+    {
+      "q": "¿Cuál de los siguientes enunciados representa un riesgo real asociado a la implementación de los Objetivos de Desarrollo Sostenible (ODS)?",
+      "o": [
+        "Promueven la creación de empleos en sectores verdes y sostenibles.",
+        "Pueden usarse con fines publicitarios sin una verdadera acción sostenible.",
+        "Mejoran la reputación de las empresas comprometidas con la sostenibilidad."
+      ],
+      "a": 1,
+      "e": "El uso de los ODS con fines meramente publicitarios, sin un compromiso real y acciones concretas, es un riesgo conocido como 'ODS-washing' o 'greenwashing'."
+    },
+    {
+      "q": "Según el documento, ¿cuáles son los tres pilares fundamentales de la sostenibilidad?",
+      "o": [
+        "Ambiental, Social y Económico.",
+        "Tecnológico, Científico y Político.",
+        "Local, Nacional e Internacional."
+      ],
+      "a": 0,
+      "e": "Los tres pilares tradicionales de la sostenibilidad, definidos en el Informe Brundtland, son el ambiental, el social y el económico."
+    },
+    {
+      "q": "¿Qué ODS aborda específicamente la igualdad de género?",
+      "o": [
+        "ODS 8: Trabajo decente y crecimiento económico.",
+        "ODS 13: Acción por el clima.",
+        "ODS 5: Igualdad de género."
+      ],
+      "a": 2,
+      "e": "El ODS 5 está dedicado a lograr la igualdad entre los géneros y empoderar a todas las mujeres y niñas."
+    },
+    {
+      "q": "¿Cuál es el principal reto ambiental mencionado en el caso práctico de la empresa de Candela al inicio del documento?",
+      "o": [
+        "La contaminación del agua.",
+        "El aumento en la generación de residuos y quejas de vecinos por ruidos.",
+        "La escasez de recursos naturales."
+      ],
+      "a": 1,
+      "e": "Inicialmente, la empresa de Candela enfrenta problemas como el aumento de residuos y las quejas de vecinos por ruidos, además de la dificultad para contratar personal, indicando retos sociales y ambientales."
+    },
+    {
+      "q": "¿Qué implica el principio de 'Reutilizar' dentro de las 7R de la sostenibilidad?",
+      "o": [
+        "Transformar los residuos en nuevos productos o materiales.",
+        "Minimizar el consumo de recursos desde el origen.",
+        "Dar una segunda vida útil a los objetos o materiales antes de desecharlos."
+      ],
+      "a": 2,
+      "e": "Reutilizar consiste en dar una segunda vida a los objetos o materiales, alargando su uso y evitando la generación de residuos innecesarios."
+    },
+    {
+      "q": "¿Cuál de las siguientes opciones NO es una causa principal de la contaminación del agua según el documento?",
+      "o": [
+        "Vertidos industriales sin tratar.",
+        "Aguas residuales urbanas sin depurar.",
+        "Uso de energías renovables."
+      ],
+      "a": 2,
+      "e": "El uso de energías renovables es una solución para reducir la contaminación, no una causa de la contaminación del agua. Las otras opciones son causas directas."
+    },
+    {
+      "q": "¿Qué se entiende por 'desarrollo sostenible' según la Comisión Mundial sobre el Medio Ambiente y el Desarrollo (Informe Brundtland)?",
+      "o": [
+        "Crecimiento económico ilimitado a través de la explotación intensiva de recursos.",
+        "Satisfacer las necesidades del presente sin comprometer la capacidad de las futuras generaciones para satisfacer las suyas.",
+        "Maximizar la producción industrial sin importar el impacto ambiental."
+      ],
+      "a": 1,
+      "e": "Esta es la definición clásica y más extendida de desarrollo sostenible, enfatizando el equilibrio entre las necesidades actuales y el futuro."
+    }
+  ]
+}

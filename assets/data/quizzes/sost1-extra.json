@@ -1,0 +1,284 @@
+{
+  "questions": [
+    {
+      "q": "¿Cuál es el objetivo principal de la sostenibilidad según el documento?",
+      "o": [
+        "Maximizar beneficios económicos a corto plazo.",
+        "Equilibrar crecimiento económico, equidad social y protección ambiental para las generaciones futuras.",
+        "Priorizar exclusivamente la reducción de costes operativos."
+      ],
+      "a": 1,
+      "e": "El desarrollo sostenible busca satisfacer las necesidades presentes sin comprometer la capacidad de las futuras generaciones para satisfacer las suyas, integrando las dimensiones económica, social y ambiental."
+    },
+    {
+      "q": "¿Qué son los factores ASG en el contexto empresarial?",
+      "o": [
+        "Ambientales, Sociales y de Gestión.",
+        "Ambientales, Salariales y de Gobernanza.",
+        "Ambientales, Sociales y de Gobernanza."
+      ],
+      "a": 2,
+      "e": "Los factores ASG se refieren a las consideraciones Ambientales (impacto en el planeta), Sociales (bienestar de las personas) y de Gobernanza (gestión y ética de la empresa)."
+    },
+    {
+      "q": "¿Cuál de los siguientes es un ejemplo de acción ambiental que una empresa puede implementar?",
+      "o": [
+        "Mejorar las condiciones laborales del personal.",
+        "Reducir el consumo de energía optimizando maquinaria.",
+        "Asegurar la transparencia en los procesos de negocio."
+      ],
+      "a": 1,
+      "e": "Optimizar la maquinaria para reducir el consumo energético es una medida directa para disminuir el impacto ambiental de la empresa."
+    },
+    {
+      "q": "¿Qué informe de la ONU definió el concepto actual de 'desarrollo sostenible'?",
+      "o": [
+        "Informe 'Los Límites del Crecimiento'.",
+        "Informe 'Nuestro Futuro Común' (Informe Brundtland).",
+        "'Silent Spring' de Rachel Carson."
+      ],
+      "a": 1,
+      "e": "El Informe Brundtland, publicado en 1987, popularizó el concepto de desarrollo sostenible y lo definió como aquel que satisface las necesidades del presente sin comprometer las de las futuras generaciones."
+    },
+    {
+      "q": "¿Qué son los Objetivos de Desarrollo Sostenible (ODS)?",
+      "o": [
+        "Un conjunto de metas financieras para empresas.",
+        "Un plan de acción global con 17 objetivos para erradicar la pobreza, proteger el planeta y asegurar la prosperidad.",
+        "Una lista de tecnologías renovables."
+      ],
+      "a": 1,
+      "e": "Los ODS son 17 objetivos adoptados por la ONU en la Agenda 2030 para abordar los desafíos globales más apremiantes."
+    },
+    {
+      "q": "La norma ISO 14001 se enfoca en:",
+      "o": [
+        "La gestión de la energía.",
+        "La evaluación del ciclo de vida de productos.",
+        "Los sistemas de gestión ambiental."
+      ],
+      "a": 2,
+      "e": "La ISO 14001 proporciona un marco para que las organizaciones mejoren su desempeño ambiental y gestionen sus responsabilidades ambientales de manera sistemática."
+    },
+    {
+      "q": "¿Cuál es el objetivo principal del Acuerdo de París?",
+      "o": [
+        "Establecer un impuesto global sobre el carbono.",
+        "Limitar el aumento de la temperatura global por debajo de 2°C, con esfuerzos para no superar 1.5°C.",
+        "Prohibir el uso de combustibles fósiles para 2030."
+      ],
+      "a": 1,
+      "e": "El Acuerdo de París busca mantener el aumento de la temperatura global muy por debajo de los 2 grados Celsius y continuar los esfuerzos para limitarlo a 1.5 grados Celsius."
+    },
+    {
+      "q": "¿Por qué la sostenibilidad es una necesidad estratégica para las empresas?",
+      "o": [
+        "Solo para cumplir con regulaciones estrictas.",
+        "Para mejorar la reputación, generar oportunidades de innovación y fortalecer la competitividad.",
+        "Para obtener subvenciones gubernamentales."
+      ],
+      "a": 1,
+      "e": "La sostenibilidad ofrece ventajas competitivas, mejora la imagen corporativa y abre puertas a la innovación y nuevos mercados."
+    },
+    {
+      "q": "¿Qué implica la dimensión social de la sostenibilidad?",
+      "o": [
+        "La eficiencia en el uso de recursos naturales.",
+        "La equidad, el bienestar de la población y las condiciones laborales.",
+        "La transparencia en la gestión del negocio."
+      ],
+      "a": 1,
+      "e": "La dimensión social se centra en el impacto de la empresa en las personas, incluyendo empleados, comunidades y la sociedad en general."
+    },
+    {
+      "q": "¿Qué es la economía circular en el contexto de la sostenibilidad empresarial?",
+      "o": [
+        "Un modelo que promueve el desecho rápido de productos.",
+        "Un modelo que busca minimizar residuos y optimizar el uso de materiales, promoviendo la reutilización y el reciclaje.",
+        "Un modelo enfocado únicamente en la producción de energía renovable."
+      ],
+      "a": 1,
+      "e": "La economía circular se opone al modelo lineal de 'usar y tirar', promoviendo un ciclo continuo de materiales y productos."
+    },
+    {
+      "q": "¿Qué herramientas se mencionan para medir el desempeño en sostenibilidad?",
+      "o": [
+        "Solo encuestas a empleados.",
+        "GRI, SASB, TCFD y PRI.",
+        "Informes financieros anuales."
+      ],
+      "a": 1,
+      "e": "Estos son marcos y estándares internacionales reconocidos para la elaboración de informes y la medición del desempeño en sostenibilidad."
+    },
+    {
+      "q": "¿Cuál es un beneficio económico de implementar estrategias ambientales en una empresa?",
+      "o": [
+        "Aumento inmediato de la plantilla.",
+        "Reducción de costes operativos mediante eficiencia energética y optimización de recursos.",
+        "Mayor burocracia administrativa."
+      ],
+      "a": 1,
+      "e": "La eficiencia en el uso de recursos como la energía y el agua puede traducirse directamente en ahorros económicos para la empresa."
+    },
+    {
+      "q": "¿Por qué los inversores están priorizando los factores ASG en sus estrategias?",
+      "o": [
+        "Porque buscan empresas con mayores riesgos financieros.",
+        "Porque estas empresas presentan menores riesgos financieros y mejor rendimiento a largo plazo.",
+        "Porque solo les interesa el impacto ambiental y no los otros factores."
+      ],
+      "a": 1,
+      "e": "Los criterios ASG se consideran indicadores de buena gestión y resiliencia, lo que reduce el riesgo financiero y puede mejorar la rentabilidad a largo plazo."
+    },
+    {
+      "q": "¿Qué herramienta se utiliza para identificar y priorizar los temas ASG más relevantes para una empresa y sus grupos de interés?",
+      "o": [
+        "El análisis del ciclo de vida.",
+        "La matriz de materialidad.",
+        "El informe de sostenibilidad."
+      ],
+      "a": 1,
+      "e": "La matriz de materialidad ayuda a visualizar qué aspectos ASG son más importantes tanto para la empresa como para sus stakeholders."
+    },
+    {
+      "q": "¿Cuál es una acción para reducir impactos negativos en el ámbito social?",
+      "o": [
+        "Implementar políticas de eficiencia energética.",
+        "Optimizar el uso del agua.",
+        "Promover condiciones laborales justas y seguras."
+      ],
+      "a": 2,
+      "e": "Garantizar el bienestar y la seguridad de los empleados es fundamental para mitigar impactos sociales negativos."
+    },
+    {
+      "q": "¿Qué es la Inversión Socialmente Responsable (ISR)?",
+      "o": [
+        "Invertir solo en empresas con altos dividendos.",
+        "Invertir en proyectos y empresas que generan beneficios sociales y ambientales medibles, además de rendimientos financieros.",
+        "Invertir únicamente en tecnologías verdes."
+      ],
+      "a": 1,
+      "e": "La ISR combina la búsqueda de rentabilidad financiera con la generación de un impacto positivo en la sociedad y el medio ambiente."
+    },
+    {
+      "q": "Las empresas que adoptan criterios ASG pueden enfrentar sanciones regulatorias si no los gestionan adecuadamente. ¿A qué categoría de riesgo pertenece esto?",
+      "o": [
+        "Riesgo Ambiental.",
+        "Riesgo Social.",
+        "Riesgo de Gobernanza."
+      ],
+      "a": 2,
+      "e": "Las sanciones regulatorias suelen estar asociadas al incumplimiento de normativas, lo cual recae bajo la esfera de la gobernanza y el cumplimiento."
+    },
+    {
+      "q": "¿Qué se entiende por 'rendición de cuentas' en sostenibilidad?",
+      "o": [
+        "Solo la publicación de informes financieros.",
+        "Asumir responsabilidad por las acciones y comunicar el desempeño en materia ambiental, social y de gobernanza.",
+        "Delegar las responsabilidades de sostenibilidad a un departamento externo."
+      ],
+      "a": 1,
+      "e": "La rendición de cuentas implica ser transparente sobre el impacto y el progreso de la empresa en sostenibilidad."
+    },
+    {
+      "q": "La norma ISO 50001 está relacionada con:",
+      "o": [
+        "La gestión ambiental general.",
+        "La gestión de la energía.",
+        "La evaluación de la cadena de suministro."
+      ],
+      "a": 1,
+      "e": "La ISO 50001 se centra en establecer sistemas para mejorar la eficiencia energética, reducir el consumo y las emisiones."
+    },
+    {
+      "q": "¿Qué representa el 'Informe Brundtland' para el desarrollo sostenible?",
+      "o": [
+        "Una guía para la implementación de tecnologías limpias.",
+        "La definición del concepto actual de desarrollo sostenible y el modelo de los tres pilares.",
+        "Un análisis de los riesgos climáticos globales."
+      ],
+      "a": 1,
+      "e": "Este informe fue clave para popularizar y definir el concepto moderno de desarrollo sostenible y su interrelación entre lo ambiental, lo social y lo económico."
+    },
+    {
+      "q": "¿Cuál es una ventaja competitiva para las empresas que integran la sostenibilidad en su estrategia?",
+      "o": [
+        "Una posible disminución de la cuota de mercado.",
+        "Diferenciarse en el mercado y captar consumidores responsables.",
+        "Mayor dificultad para acceder a financiación."
+      ],
+      "a": 1,
+      "e": "Un fuerte compromiso con la sostenibilidad puede ser un factor decisivo para los consumidores y atraer a un segmento de mercado creciente."
+    },
+    {
+      "q": "¿Qué tipo de acciones se incluyen en los factores 'Sociales' ASG?",
+      "o": [
+        "Gestión de residuos y economía circular.",
+        "Derechos humanos, diversidad e inclusión, salud y seguridad laboral.",
+        "Transparencia y lucha contra la corrupción."
+      ],
+      "a": 1,
+      "e": "Los factores sociales se refieren al impacto de la empresa en las personas y las comunidades, incluyendo el bienestar de los empleados y el respeto por los derechos humanos."
+    },
+    {
+      "q": "¿Qué metodología evalúa los impactos ambientales en cada etapa del ciclo de vida de un producto o servicio?",
+      "o": [
+        "La matriz de materialidad.",
+        "El análisis del ciclo de vida (ACV).",
+        "La evaluación de impacto ambiental."
+      ],
+      "a": 1,
+      "e": "El ACV proporciona una visión completa de los impactos ambientales desde la cuna hasta la tumba de un producto o servicio."
+    },
+    {
+      "q": "¿Qué se busca con la 'inversión de impacto'?",
+      "o": [
+        "Evitar empresas de sectores controvertidos.",
+        "Financiar proyectos y empresas que generan beneficios sociales y ambientales medibles.",
+        "Invertir en empresas con alta volatilidad en el mercado."
+      ],
+      "a": 1,
+      "e": "La inversión de impacto se enfoca en la generación de resultados positivos y medibles más allá del retorno financiero."
+    },
+    {
+      "q": "¿Cuál de estas normas ISO se enfoca en la Evaluación del Ciclo de Vida?",
+      "o": [
+        "ISO 14001.",
+        "ISO 50001.",
+        "ISO 14040."
+      ],
+      "a": 2,
+      "e": "La norma ISO 14040 es la principal referencia para la metodología de Evaluación del Ciclo de Vida."
+    },
+    {
+      "q": "La Agenda 2030 para el Desarrollo Sostenible fue adoptada por:",
+      "o": [
+        "El G7.",
+        "La Unión Europea.",
+        "Los 193 Estados miembros de la Organización de las Naciones Unidas (ONU)."
+      ],
+      "a": 2,
+      "e": "La Agenda 2030 y sus 17 ODS son un compromiso global adoptado por la mayoría de los países del mundo."
+    },
+    {
+      "q": "¿Por qué es importante que las empresas comuniquen sus informes de sostenibilidad?",
+      "o": [
+        "Para aumentar la complejidad de sus procesos internos.",
+        "Para demostrar a clientes e inversores su compromiso con la responsabilidad social y generar confianza.",
+        "Para cumplir únicamente con requisitos de auditoría."
+      ],
+      "a": 1,
+      "e": "Los informes de sostenibilidad son una herramienta clave para la transparencia y la comunicación del desempeño ASG, fortaleciendo la reputación y la relación con los stakeholders."
+    },
+    {
+      "q": "¿Cuál es un riesgo asociado a la falta de gestión proactiva de los ASG?",
+      "o": [
+        "Mejora del acceso a financiamiento.",
+        "Daños en la credibilidad y pérdidas financieras.",
+        "Mayor atractivo para inversores."
+      ],
+      "a": 1,
+      "e": "Ignorar los factores ASG puede llevar a problemas reputacionales, multas y, en última instancia, a pérdidas económicas."
+    }
+  ]
+}

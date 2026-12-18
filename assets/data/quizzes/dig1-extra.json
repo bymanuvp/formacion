@@ -1,0 +1,442 @@
+{
+  "questions": [
+    {
+      "q": "¿Qué implica la digitalización además de la implementación de tecnologías digitales en los procesos productivos?",
+      "o": [
+        "La transformación de la cultura organizacional y la forma en que se interactúa con los clientes.",
+        "La reducción de la fuerza laboral.",
+        "La limitación de la producción a bienes tangibles."
+      ],
+      "a": 0,
+      "e": "La digitalización abarca no solo la tecnología, sino también la cultura de la empresa y la interacción con los clientes."
+    },
+    {
+      "q": "¿Cuál es uno de los beneficios que ofrece la digitalización a los sectores productivos?",
+      "o": [
+        "La optimización de procesos y la reducción de costos.",
+        "El aumento de la dependencia de recursos no renovables.",
+        "La limitación del acceso a mercados internacionales."
+      ],
+      "a": 0,
+      "e": "La digitalización permite mejorar la eficiencia y disminuir los gastos operativos."
+    },
+    {
+      "q": "¿Qué permite la digitalización en términos de acceso a mercados?",
+      "o": [
+        "Acceder a nuevos mercados y llegar a un público más amplio a través de canales digitales.",
+        "Restringir la venta a mercados locales.",
+        "Aumentar los costos de distribución física."
+      ],
+      "a": 0,
+      "e": "Las plataformas digitales facilitan la expansión a nuevos mercados y la conexión con una audiencia global."
+    },
+    {
+      "q": "¿Qué se considera el principal motor para la transformación económica y social en la actualidad?",
+      "o": [
+        "Las nuevas tecnologías digitales.",
+        "La disminución del consumo de energía.",
+        "El retorno a modelos de producción artesanales."
+      ],
+      "a": 0,
+      "e": "La evolución constante de las tecnologías digitales impulsa los cambios económicos y sociales."
+    },
+    {
+      "q": "¿Qué conlleva la revolución digital en términos de modelos de negocio?",
+      "o": [
+        "El desarrollo y cambio de los modelos de negocio.",
+        "La eliminación de la necesidad de modelos de negocio.",
+        "La vuelta a modelos de negocio exclusivamente físicos."
+      ],
+      "a": 0,
+      "e": "Las nuevas tecnologías digitales obligan a las empresas a adaptar o crear nuevos modelos de negocio."
+    },
+    {
+      "q": "¿Qué documento se menciona en relación con la digitalización de la sociedad española?",
+      "o": [
+        "Plan Digital 2025.",
+        "Agenda España 2030.",
+        "Estrategia Digital Nacional."
+      ],
+      "a": 0,
+      "e": "El Plan Digital 2025 es un documento que aborda la digitalización de la sociedad española."
+    },
+    {
+      "q": "¿En qué se basa la economía lineal?",
+      "o": [
+        "En el modelo de tomar, hacer y desechar.",
+        "En la reutilización y el reciclaje de materiales.",
+        "En la minimización de la extracción de recursos."
+      ],
+      "a": 0,
+      "e": "La economía lineal sigue un ciclo de extracción, producción, uso y desecho de los recursos."
+    },
+    {
+      "q": "¿Cuál es una de las desventajas de la economía lineal mencionada en el texto?",
+      "o": [
+        "La falta de recursos y la contaminación ambiental.",
+        "La eficiencia en el uso de materiales.",
+        "La promoción de la reutilización."
+      ],
+      "a": 0,
+      "e": "La economía lineal agota los recursos naturales y genera problemas de contaminación."
+    },
+    {
+      "q": "¿Cuáles son las fases de la economía lineal según el documento?",
+      "o": [
+        "Extracción, producción, distribución, consumo, eliminación de residuos.",
+        "Diseño, producción, reutilización, reciclaje, eliminación.",
+        "Consumo, distribución, reparación, reciclaje, desecho."
+      ],
+      "a": 0,
+      "e": "Estas son las etapas secuenciales del modelo de economía lineal."
+    },
+    {
+      "q": "¿Verdadero o Falso? La economía lineal es el futuro para conseguir eliminar residuos y reutilizarlos.",
+      "o": [
+        "Falso",
+        "Verdadero"
+      ],
+      "a": 0,
+      "e": "La economía lineal se caracteriza por la generación de residuos y el desecho, no por su eliminación y reutilización."
+    },
+    {
+      "q": "¿Qué antecedente histórico se menciona para la economía lineal?",
+      "o": [
+        "La Revolución Industrial.",
+        "La Edad Media.",
+        "La Revolución Neolítica."
+      ],
+      "a": 0,
+      "e": "La Revolución Industrial marcó el inicio de la explotación masiva de recursos y la producción en masa."
+    },
+    {
+      "q": "¿Cuál es una característica de la producción en la economía lineal?",
+      "o": [
+        "Producción de bienes de corta durabilidad diseñados para ser desechados rápidamente.",
+        "Producción de bienes duraderos y reparables.",
+        "Énfasis en la reutilización de componentes."
+      ],
+      "a": 0,
+      "e": "Los productos lineales a menudo se diseñan para tener una vida útil corta."
+    },
+    {
+      "q": "¿Verdadero o Falso? El impacto medioambiental que tiene la economía lineal es una de sus grandes ventajas.",
+      "o": [
+        "Falso",
+        "Verdadero"
+      ],
+      "a": 0,
+      "e": "El impacto medioambiental es una de las principales desventajas de la economía lineal."
+    },
+    {
+      "q": "¿Qué desventaja de la economía lineal se relaciona con la disponibilidad de recursos a largo plazo?",
+      "o": [
+        "Agotamiento de recursos naturales.",
+        "Exceso de recursos naturales.",
+        "Generación de recursos renovables."
+      ],
+      "a": 0,
+      "e": "La extracción continua de recursos sin conservación puede llevar a su agotamiento."
+    },
+    {
+      "q": "¿Por qué la industria alimentaria se considera un ejemplo de economía lineal?",
+      "o": [
+        "Por la deforestación para agricultura, uso de pesticidas y generación de residuos orgánicos.",
+        "Por el fomento de la agricultura regenerativa y envases biodegradables.",
+        "Por la minimización del desperdicio de alimentos."
+      ],
+      "a": 0,
+      "e": "El sistema actual de producción alimentaria a gran escala a menudo implica prácticas lineales con impactos ambientales negativos."
+    },
+    {
+      "q": "¿Qué organización se menciona como promotora de la economía circular?",
+      "o": [
+        "Ellen MacArthur Foundation.",
+        "World Economic Forum.",
+        "Greenpeace."
+      ],
+      "a": 0,
+      "e": "La Ellen MacArthur Foundation es una organización líder en la promoción de la economía circular."
+    },
+    {
+      "q": "¿Qué es la economía circular?",
+      "o": [
+        "Un modelo económico que se basa en la reducción, reutilización, reciclaje y renovación de los recursos.",
+        "Un modelo que prioriza la extracción ilimitada de recursos naturales.",
+        "Un sistema de producción enfocado únicamente en la fabricación de productos desechables."
+      ],
+      "a": 0,
+      "e": "La economía circular busca mantener los recursos en uso el mayor tiempo posible."
+    },
+    {
+      "q": "¿Cuál es el objetivo principal de la economía circular?",
+      "o": [
+        "Minimizar el desperdicio y mantener los productos y materiales en uso el mayor tiempo posible.",
+        "Maximizar la extracción de recursos naturales.",
+        "Fomentar el consumo de productos de un solo uso."
+      ],
+      "a": 0,
+      "e": "El objetivo central es crear un sistema más sostenible y eficiente."
+    },
+    {
+      "q": "¿Qué organización promueve la transición hacia una economía circular y ofrece informes sobre el tema?",
+      "o": [
+        "La Fundación para la economía circular.",
+        "La Organización Mundial de la Salud.",
+        "El Fondo Monetario Internacional."
+      ],
+      "a": 0,
+      "e": "La Fundación para la economía circular se dedica a promover prácticas sostenibles."
+    },
+    {
+      "q": "¿Qué busca el 'Ciclo cerrado de materiales' en la economía circular?",
+      "o": [
+        "Reducir la extracción de recursos y fomentar la reutilización y reciclaje.",
+        "Aumentar la extracción de materias primas vírgenes.",
+        "Concentrarse en la eliminación de residuos."
+      ],
+      "a": 0,
+      "e": "Este principio busca mantener los materiales en circulación y minimizar la necesidad de nuevas extracciones."
+    },
+    {
+      "q": "¿Qué implica el 'Diseño sostenible' en la economía circular?",
+      "o": [
+        "Crear productos duraderos, reparables y reciclables con el menor impacto ambiental.",
+        "Diseñar productos para una vida útil corta.",
+        "Utilizar materiales no reciclables."
+      ],
+      "a": 0,
+      "e": "El diseño circular considera el ciclo de vida completo del producto desde su concepción."
+    },
+    {
+      "q": "¿Qué significa 'Residuo como recurso' en la economía circular?",
+      "o": [
+        "Que los residuos pueden ser utilizados como materias primas secundarias en otros procesos.",
+        "Que todos los residuos deben ser enterrados.",
+        "Que los residuos no tienen valor económico."
+      ],
+      "a": 0,
+      "e": "Este concepto transforma lo que antes se consideraba basura en un insumo valioso."
+    },
+    {
+      "q": "¿Cuál es una desventaja de la economía circular mencionada?",
+      "o": [
+        "Costos iniciales elevados para la transición.",
+        "Fácil implementación en todos los sectores.",
+        "Baja necesidad de innovación tecnológica."
+      ],
+      "a": 0,
+      "e": "Adaptar infraestructuras y procesos a un modelo circular puede requerir una inversión significativa."
+    },
+    {
+      "q": "¿Qué característica adicional de la economía circular fomenta la colaboración entre actores económicos?",
+      "o": [
+        "Economía colaborativa.",
+        "Producción masiva.",
+        "Consumo individualista."
+      ],
+      "a": 0,
+      "e": "La economía colaborativa promueve sinergias entre empresas, consumidores y otras entidades."
+    },
+    {
+      "q": "¿Indica cuál de las siguientes características es una ventaja de la economía circular?",
+      "o": [
+        "Economía colaborativa.",
+        "Residuo sin reutilizar.",
+        "No hay limitaciones tecnológicas."
+      ],
+      "a": 0,
+      "e": "La colaboración entre diferentes actores es clave para el éxito de la economía circular."
+    },
+    {
+      "q": "¿Cuál es una de las fases de la economía circular?",
+      "o": [
+        "Diseño sostenible.",
+        "Extracción masiva.",
+        "Producción de bienes desechables."
+      ],
+      "a": 0,
+      "e": "El diseño sostenible es la primera fase crucial para asegurar la circularidad de un producto."
+    },
+    {
+      "q": "¿Qué busca la fase de 'Consumo responsable' en la economía circular?",
+      "o": [
+        "Fomentar el consumo de productos sostenibles y la reutilización.",
+        "Promover el consumo excesivo.",
+        "Ignorar la vida útil de los productos."
+      ],
+      "a": 0,
+      "e": "Los consumidores juegan un papel activo en la economía circular al elegir productos y prácticas sostenibles."
+    },
+    {
+      "q": "¿Cómo se diferencia la economía circular de la economía lineal en cuanto a la gestión de residuos?",
+      "o": [
+        "La economía circular busca minimizar el desperdicio y maximizar la eficiencia, mientras que la lineal desecha los residuos.",
+        "Ambas economías manejan los residuos de la misma manera.",
+        "La economía lineal promueve la reutilización de residuos."
+      ],
+      "a": 0,
+      "e": "La diferencia fundamental radica en el enfoque hacia los residuos: minimización y valorización en la circular, desecho en la lineal."
+    },
+    {
+      "q": "¿Cuál es la principal ventaja de la economía circular sobre la lineal en términos ambientales?",
+      "o": [
+        "Reduce la extracción de recursos naturales, disminuye la contaminación y minimiza la generación de residuos.",
+        "Aumenta la extracción de recursos naturales y la contaminación.",
+        "Se basa en el modelo de 'usar y tirar'."
+      ],
+      "a": 0,
+      "e": "La economía circular es más sostenible al reducir el impacto ambiental."
+    },
+    {
+      "q": "¿Qué son las ODS (Objetivos de Desarrollo Sostenible)?",
+      "o": [
+        "17 metas globales establecidas por la ONU para abordar desafíos sociales, económicos y ambientales.",
+        "Un conjunto de objetivos exclusivamente económicos para países desarrollados.",
+        "Metas para la digitalización de la industria."
+      ],
+      "a": 0,
+      "e": "Las ODS son un plan de acción universal para un futuro más sostenible."
+    },
+    {
+      "q": "¿Cuál es una característica de los ODS?",
+      "o": [
+        "Universales, integrados y ambiciosos.",
+        "Exclusivamente aplicables a países en desarrollo.",
+        "Centrados únicamente en aspectos ambientales."
+      ],
+      "a": 0,
+      "e": "Estas características definen el alcance y la naturaleza de los Objetivos de Desarrollo Sostenible."
+    },
+    {
+      "q": "¿Qué ejemplo de caso práctico se relaciona con la reducción de la pobreza y la promoción de la igualdad de género?",
+      "o": [
+        "Programas de capacitación para mujeres en áreas rurales y acceso a microcréditos.",
+        "Implementación de inteligencia artificial en fábricas.",
+        "Diseño de productos para la reutilización."
+      ],
+      "a": 0,
+      "e": "Estas acciones contribuyen directamente a mejorar las condiciones de vida y la equidad de género."
+    },
+    {
+      "q": "¿Qué se busca con la 'promoción de la igualdad de género en todos los ámbitos' dentro de las ODS?",
+      "o": [
+        "Garantizar la igualdad de oportunidades y sensibilizar sobre la equidad.",
+        "Limitar las oportunidades para las mujeres.",
+        "Mantener las brechas de género existentes."
+      ],
+      "a": 0,
+      "e": "Es un objetivo clave para lograr un desarrollo sostenible e inclusivo."
+    },
+    {
+      "q": "¿Qué es la Revolución Industrial 4.0?",
+      "o": [
+        "La integración de tecnologías digitales en los procesos industriales.",
+        "Un retorno a la producción artesanal.",
+        "Un modelo económico basado en el reciclaje."
+      ],
+      "a": 0,
+      "e": "La Industria 4.0 se define por la convergencia de tecnologías digitales en la producción."
+    },
+    {
+      "q": "¿Qué tecnologías caracterizan la Revolución Industrial 4.0?",
+      "o": [
+        "Inteligencia artificial, IoT, robótica, impresión 3D, realidad aumentada.",
+        "Máquinas de vapor y telégrafos.",
+        "Energía eólica y solar exclusivamente."
+      ],
+      "a": 0,
+      "e": "Estas tecnologías son pilares fundamentales de la cuarta revolución industrial."
+    },
+    {
+      "q": "¿Qué permite la migración a entornos 4.0 en una fábrica?",
+      "o": [
+        "Aumentar la eficiencia, reducir costos y mejorar la calidad de los productos.",
+        "Disminuir la productividad y aumentar los costos.",
+        "Volver a procesos manuales y analógicos."
+      ],
+      "a": 0,
+      "e": "La adopción de tecnologías 4.0 optimiza las operaciones industriales."
+    },
+    {
+      "q": "¿Cuál es un ejemplo de empresa que integra la economía circular en la Revolución Industrial 4.0 según el texto?",
+      "o": [
+        "Philips, Dell, Unilever.",
+        "Empresas que solo utilizan combustibles fósiles.",
+        "Compañías de manufactura tradicional sin tecnología digital."
+      ],
+      "a": 0,
+      "e": "Estas empresas son citadas como ejemplos de aplicación de principios circulares en la industria moderna."
+    },
+    {
+      "q": "¿Cómo impacta la Revolución Industrial 4.0 en la experiencia del cliente?",
+      "o": [
+        "A través de la personalización y la adaptación de productos y servicios a sus necesidades.",
+        "Limitando las opciones disponibles para el cliente.",
+        "Aumentando la distancia entre empresa y cliente."
+      ],
+      "a": 0,
+      "e": "Las tecnologías 4.0 permiten una mayor comprensión y adaptación a las preferencias del cliente."
+    },
+    {
+      "q": "¿Qué modelos de negocio surgen con la Revolución Industrial 4.0?",
+      "o": [
+        "Modelos de economía colaborativa y servicios bajo demanda.",
+        "Modelos de monopolio y producción masiva.",
+        "Modelos de producción exclusiva y consumo limitado."
+      ],
+      "a": 0,
+      "e": "La tecnología facilita nuevas formas de compartir recursos y acceder a servicios."
+    },
+    {
+      "q": "¿Cuál es un posible desafío en el mercado laboral debido a la Revolución Industrial 4.0?",
+      "o": [
+        "La necesidad de reentrenamiento de la fuerza laboral y posible reemplazo de empleos por automatización.",
+        "La creación masiva de empleos manuales.",
+        "La disminución de la importancia de las habilidades digitales."
+      ],
+      "a": 0,
+      "e": "La automatización y la IA transforman la naturaleza del trabajo, requiriendo adaptación."
+    },
+    {
+      "q": "¿Qué son los metadatos?",
+      "o": [
+        "Información adicional que se añade a un conjunto de datos para facilitar su organización, búsqueda y análisis.",
+        "Datos que se eliminan después de su uso.",
+        "Información que solo se aplica a datos físicos."
+      ],
+      "a": 0,
+      "e": "Los metadatos describen y contextualizan otros datos."
+    },
+    {
+      "q": "¿Cuál es una característica de los metadatos?",
+      "o": [
+        "Proporcionan información descriptiva sobre un recurso digital.",
+        "Son irrelevantes para la organización de la información.",
+        "Solo se aplican a archivos de texto."
+      ],
+      "a": 0,
+      "e": "Los metadatos incluyen detalles como título, autor, fecha, formato, etc."
+    },
+    {
+      "q": "¿Para qué facilitan los metadatos la preservación a largo plazo de los recursos digitales?",
+      "o": [
+        "Registrando información relevante sobre su origen y características técnicas.",
+        "Ocultando la información sobre su origen.",
+        "Ignorando sus características técnicas."
+      ],
+      "a": 0,
+      "e": "Al documentar su procedencia y atributos, se asegura su conservación y accesibilidad futuras."
+    },
+    {
+      "q": "¿Por qué los metadatos permiten la interoperabilidad entre diferentes sistemas?",
+      "o": [
+        "Porque siguen estándares y normativas específicas que facilitan el intercambio de información.",
+        "Porque cada sistema utiliza formatos de metadatos únicos e incompatibles.",
+        "Porque los metadatos solo son útiles dentro de un único sistema."
+      ],
+      "a": 0,
+      "e": "La estandarización de metadatos es crucial para que diferentes plataformas puedan comunicarse y compartir datos."
+    }
+  ]
+}

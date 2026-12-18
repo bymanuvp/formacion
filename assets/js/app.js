@@ -625,6 +625,82 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       }
     };
 
+    const ADDITIONAL_QUIZZES = {
+      'sost1-extra': {
+        title: 'Sostenibilidad T1: Sistema productivo',
+        mod: 'sust',
+        file: 'sost1-extra.json'
+      },
+      'sost2-extra': {
+        title: 'Sostenibilidad T2: Retos ambientales y sociales',
+        mod: 'sust',
+        file: 'sost2-extra.json'
+      },
+      'dig1-extra': {
+        title: 'Digitalización T1: Evolución de la economía',
+        mod: 'digi',
+        file: 'dig1-extra.json'
+      },
+      'dig2-extra': {
+        title: 'Digitalización T2: Sistemas en la nube',
+        mod: 'digi',
+        file: 'dig2-extra.json'
+      }
+    };
+
+    function loadAdditionalQuiz(quizId) {
+      var config = ADDITIONAL_QUIZZES[quizId];
+      var box = document.getElementById('quiz-box');
+      var url = window.SITE_BASEURL + '/assets/data/quizzes/' + config.file;
+
+      fetch(url).then(function (response) {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      }).then(function (data) {
+        if (!Array.isArray(data.questions) || data.questions.length < 15) {
+          throw new Error('El banco debe contener al menos 15 preguntas.');
+        }
+        data.questions.forEach(function (item) {
+          if (!item || typeof item.q !== 'string' || !Array.isArray(item.o) ||
+              item.o.length < 2 || item.o.length > 4 ||
+              !Number.isInteger(item.a) || item.a < 0 || item.a >= item.o.length ||
+              typeof item.e !== 'string' ||
+              item.o.some(function (option) { return typeof option !== 'string'; })) {
+            throw new Error('El banco contiene una pregunta con formato no válido.');
+          }
+        });
+
+        var questions = data.questions.slice();
+        for (var i = questions.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var question = questions[i];
+          questions[i] = questions[j];
+          questions[j] = question;
+        }
+        QUIZZES[quizId] = {
+          title: config.title,
+          mod: config.mod,
+          questions: questions.slice(0, 15)
+        };
+        startQuiz(quizId);
+      }).catch(function (error) {
+        console.error('No se pudo cargar el cuestionario ' + quizId + ':', error);
+        if (box) box.textContent = 'No se pudo cargar este cuestionario. Comprueba tu conexión e inténtalo de nuevo.';
+      });
+    }
+
+    function escapeQuizText(value) {
+      return String(value).replace(/[&<>"']/g, function (character) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[character];
+      });
+    }
+
     function startQuiz(quizId) {
       if (!QUIZZES[quizId]) return;
       qState = { id: quizId, idx: 0, score: 0, wrongs: [] };
@@ -652,7 +728,7 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
         var hasWrongs = qState.wrongs.length > 0;
         box.innerHTML = '<div class="stack" style="text-align:center;padding:1.25rem 0;">' +
           '<div><span class="badge ' + (quiz.mod === 'sust' ? 'badge-sust' : 'badge-digi') + '">Quiz Completado</span>' +
-          '<h3 style="font-size:1.5rem;margin-top:0.5rem;">' + quiz.title + '</h3></div>' +
+          '<h3 style="font-size:1.5rem;margin-top:0.5rem;">' + escapeQuizText(quiz.title) + '</h3></div>' +
           '<div style="font-size:3.25rem;font-weight:800;line-height:1;">' + pct + '%</div>' +
           '<p style="font-size:0.95rem;color:var(--text-muted);">Has acertado <strong>' + qState.score + '</strong> de <strong>' + total + '</strong> preguntas (' + qState.wrongs.length + ' fallos).</p>' +
           '<div class="row" style="justify-content:center;">' +
@@ -670,13 +746,13 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
 
       box.innerHTML = '<div class="stack-sm" style="gap:1rem;">' +
         '<div class="between" style="font-size:0.78rem;font-weight:700;color:var(--text-soft);">' +
-          '<span>' + quiz.title + '</span><span>Pregunta ' + (qState.idx + 1) + ' de ' + total + '</span>' +
+          '<span>' + escapeQuizText(quiz.title) + '</span><span>Pregunta ' + (qState.idx + 1) + ' de ' + total + '</span>' +
         '</div>' +
         '<div class="progress-track"><div style="height:100%;width:' + pctBar + '%;background:' + fillColor + ';transition:width 0.3s ease;"></div></div>' +
-        '<h3 style="font-size:1.12rem;line-height:1.4;margin-top:0.25rem;">' + item.q + '</h3>' +
+        '<h3 style="font-size:1.12rem;line-height:1.4;margin-top:0.25rem;">' + escapeQuizText(item.q) + '</h3>' +
         '<div id="q-options" class="stack-sm">' +
           item.o.map(function (opt, i) {
-            return '<button class="quiz-opt" onclick="selectAnswer(' + i + ')"><span class="opt-letter">' + letters[i] + '</span><span>' + opt + '</span></button>';
+            return '<button class="quiz-opt" onclick="selectAnswer(' + i + ')"><span class="opt-letter">' + letters[i] + '</span><span>' + escapeQuizText(opt) + '</span></button>';
           }).join('') +
         '</div>' +
         '<div id="q-feedback" style="display:none;"></div>' +
@@ -700,7 +776,7 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       var fb = document.getElementById('q-feedback');
       fb.style.display = 'flex';
       fb.className = 'feedback-box ' + (ok ? 'feedback-ok' : 'feedback-err');
-      fb.innerHTML = '<div><strong>' + (ok ? '¡Correcto!' : 'Respuesta incorrecta.') + '</strong> ' + item.e + '</div>' +
+      fb.innerHTML = '<div><strong>' + (ok ? '¡Correcto!' : 'Respuesta incorrecta.') + '</strong> ' + escapeQuizText(item.e) + '</div>' +
         '<div><button class="btn btn-primary btn-sm" onclick="nextQuestion()">' +
         (qState.idx + 1 < quiz.questions.length ? 'Siguiente pregunta →' : 'Ver resultado final') + '</button></div>';
     }
@@ -711,14 +787,14 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       var box = document.getElementById('quiz-box');
       var quiz = QUIZZES[qState.id];
       box.innerHTML = '<div class="stack-sm" style="gap:1rem;">' +
-        '<div class="between"><h3>Revisión de fallos · ' + quiz.title + '</h3>' +
+        '<div class="between"><h3>Revisión de fallos · ' + escapeQuizText(quiz.title) + '</h3>' +
         '<button class="btn btn-primary btn-sm" onclick="startQuiz(\'' + qState.id + '\')">Reintentar Quiz</button></div>' +
         qState.wrongs.map(function (w) {
           return '<div class="review-item">' +
-            '<div style="font-weight:800;color:var(--text);">Pregunta ' + w.num + ': ' + w.q + '</div>' +
-            '<div style="color:var(--danger-dark);"><strong>Tu respuesta:</strong> ' + w.chosen + '</div>' +
-            '<div style="color:var(--sust-dark);"><strong>Correcta:</strong> ' + w.correct + '</div>' +
-            '<div style="color:var(--text-muted);margin-top:0.2rem;"><em>Explicación:</em> ' + w.exp + '</div>' +
+            '<div style="font-weight:800;color:var(--text);">Pregunta ' + w.num + ': ' + escapeQuizText(w.q) + '</div>' +
+            '<div style="color:var(--danger-dark);"><strong>Tu respuesta:</strong> ' + escapeQuizText(w.chosen) + '</div>' +
+            '<div style="color:var(--sust-dark);"><strong>Correcta:</strong> ' + escapeQuizText(w.correct) + '</div>' +
+            '<div style="color:var(--text-muted);margin-top:0.2rem;"><em>Explicación:</em> ' + escapeQuizText(w.exp) + '</div>' +
           '</div>';
         }).join('') +
       '</div>';
@@ -729,21 +805,26 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       var prog = getProgress();
       var reads = getReadTopics();
       var exercises = getExerciseProgress();
-      var ids = ['sost1', 'sost2', 'dig1', 'dig2'];
+      var ids = ['sost1', 'sost2', 'dig1', 'dig2', 'sost1-extra', 'sost2-extra', 'dig1-extra', 'dig2-extra'];
+      var coreIds = ['sost1', 'sost2', 'dig1', 'dig2'];
       var done = 0, readCount = 0, exerciseCount = 0, totalPct = 0;
       ids.forEach(function (id) {
-        if (reads[id]) readCount++;
-        if (exercises[id] && exercises[id].done) exerciseCount++;
         var el = document.getElementById('qscore-' + id);
         if (typeof prog[id] === 'number') {
-          done++;
-          totalPct += prog[id];
           if (el) el.textContent = 'Mejor: ' + prog[id] + '%';
         } else {
           if (el) el.textContent = 'Sin hacer';
         }
       });
-      var globalPct = Math.round(((done + readCount + exerciseCount) / (ids.length * 3)) * 100);
+      coreIds.forEach(function (id) {
+        if (reads[id]) readCount++;
+        if (exercises[id] && exercises[id].done) exerciseCount++;
+        if (typeof prog[id] === 'number') {
+          done++;
+          totalPct += prog[id];
+        }
+      });
+      var globalPct = Math.round(((done + readCount + exerciseCount) / (coreIds.length * 3)) * 100);
       var bar = document.getElementById('dash-bar');
       var pctEl = document.getElementById('dash-pct');
       var readEl = document.getElementById('dash-read');
@@ -776,5 +857,6 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       }
       var quizId = document.body.getAttribute('data-quiz-id');
       if (quizId && QUIZZES[quizId]) startQuiz(quizId);
+      else if (quizId && ADDITIONAL_QUIZZES[quizId]) loadAdditionalQuiz(quizId);
       refreshProgressUI();
     });

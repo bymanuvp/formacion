@@ -1,0 +1,454 @@
+{
+  "questions": [
+    {
+      "q": "¿Qué permite principalmente un sistema basado en la nube para una empresa de diseño gráfico según el caso práctico?",
+      "o": [
+        "Almacenar archivos y acceder a ellos desde cualquier lugar.",
+        "Reducir el número de empleados necesarios.",
+        "Aumentar el precio de los servicios ofrecidos."
+      ],
+      "a": 0,
+      "e": "Los sistemas en la nube permiten a los empleados acceder a archivos y recursos de diseño desde cualquier lugar y en cualquier momento, facilitando la colaboración."
+    },
+    {
+      "q": "¿Cuál es una ventaja de digitalizar los servicios de una empresa de diseño gráfico?",
+      "o": [
+        "Incrementar la complejidad para los clientes.",
+        "Simplificar el proceso de contratación para los clientes.",
+        "Disminuir la calidad del servicio."
+      ],
+      "a": 1,
+      "e": "Al ofrecer servicios de contratación y pago en línea, se simplifica el proceso para los clientes, haciéndolo más rápido y cómodo."
+    },
+    {
+      "q": "Según el texto, ¿qué tipo de sistemas son los basados en la nube y servicios digitalizados?",
+      "o": [
+        "Herramientas que solo funcionan en oficinas.",
+        "Herramientas tecnológicas para almacenar y gestionar datos remotamente.",
+        "Sistemas que requieren hardware específico en cada dispositivo."
+      ],
+      "a": 1,
+      "e": "Son herramientas tecnológicas que permiten almacenar, gestionar y acceder a datos e información de forma remota a través de internet."
+    },
+    {
+      "q": "¿Cuál de los siguientes es un ejemplo de almacenamiento en la nube mencionado en el texto?",
+      "o": [
+        "Microsoft Office 365",
+        "Salesforce",
+        "Google Drive"
+      ],
+      "a": 2,
+      "e": "Google Drive es mencionado como un ejemplo de servicio de almacenamiento en la nube."
+    },
+    {
+      "q": "¿Qué se entiende por 'Software como servicio' (SaaS)?",
+      "o": [
+        "Software que se instala localmente y se paga una vez.",
+        "Aplicaciones empresariales basadas en la nube para mejorar la productividad.",
+        "Servicios de consultoría para la implementación de software."
+      ],
+      "a": 1,
+      "e": "SaaS se refiere a aplicaciones empresariales basadas en la nube, como Microsoft Office 365, que mejoran la productividad y colaboración."
+    },
+    {
+      "q": "¿Cuál es el objetivo de una Plataforma de Gestión de Relaciones con el Cliente (CRM)?",
+      "o": [
+        "Gestionar el inventario de una empresa.",
+        "Ayudar a las empresas a gestionar sus relaciones con los clientes de manera más eficiente.",
+        "Automatizar la contabilidad de una empresa."
+      ],
+      "a": 1,
+      "e": "Las plataformas CRM están diseñadas para ayudar a las empresas a gestionar y mejorar la relación con sus clientes."
+    },
+    {
+      "q": "En el contexto de 'Sistemas basados en cloud/nube', ¿qué significa que se puede 'escalar fácilmente'?",
+      "o": [
+        "Que se pueden reducir los costos de personal.",
+        "Que se puede aumentar o disminuir la capacidad de almacenamiento y procesamiento según la necesidad.",
+        "Que el software se actualiza automáticamente."
+      ],
+      "a": 1,
+      "e": "Escalar fácilmente se refiere a la capacidad de ajustar la capacidad de los recursos informáticos (como almacenamiento y procesamiento) según las demandas del negocio."
+    },
+    {
+      "q": "¿Qué ventaja principal ofrecen los sistemas en la nube en términos de infraestructura?",
+      "o": [
+        "Requieren una inversión inicial muy alta en hardware propio.",
+        "Reducen los costos de infraestructura al no necesitar servidores físicos propios.",
+        "Dependen exclusivamente de la conexión a internet local."
+      ],
+      "a": 1,
+      "e": "Una de las ventajas clave de la nube es la reducción de costos en infraestructura física, ya que los recursos están alojados en servidores remotos."
+    },
+    {
+      "q": "¿Es necesario internet para trabajar en la nube?",
+      "o": [
+        "Verdadero",
+        "Falso"
+      ],
+      "a": 0,
+      "e": "Para acceder y utilizar recursos en la nube, generalmente se requiere una conexión a internet."
+    },
+    {
+      "q": "¿Cuál es una función principal de iCloud, según el texto?",
+      "o": [
+        "Permitir la instalación de software local.",
+        "Sincronizar datos entre dispositivos Apple.",
+        "Realizar copias de seguridad solo en dispositivos físicos."
+      ],
+      "a": 1,
+      "e": "iCloud permite sincronizar datos como fotos, contactos y documentos entre dispositivos Apple para mantenerlos actualizados."
+    },
+    {
+      "q": "¿Qué permite la función de 'Copias de seguridad automáticas' en iCloud?",
+      "o": [
+        "Guardar copias solo en un disco duro externo.",
+        "Evitar la pérdida de información importante en caso de daño o robo del dispositivo.",
+        "Realizar copias de seguridad manualmente cada vez."
+      ],
+      "a": 1,
+      "e": "Las copias de seguridad automáticas en iCloud ayudan a proteger los datos del usuario ante la pérdida o el robo del dispositivo."
+    },
+    {
+      "q": "¿Cuál de estas herramientas de Google es un servicio de correo electrónico?",
+      "o": [
+        "Google Drive",
+        "Google Maps",
+        "Gmail"
+      ],
+      "a": 2,
+      "e": "Gmail es el servicio de correo electrónico gratuito ofrecido por Google."
+    },
+    {
+      "q": "¿Qué característica destaca de Google Docs, Sheets y Slides?",
+      "o": [
+        "Son aplicaciones de escritorio que no requieren conexión.",
+        "Permiten la creación de documentos, hojas de cálculo y presentaciones colaborativas en tiempo real.",
+        "Solo pueden ser utilizadas por una persona a la vez."
+      ],
+      "a": 1,
+      "e": "Estas herramientas de Google están diseñadas para la colaboración en tiempo real, permitiendo que varios usuarios trabajen en el mismo documento simultáneamente."
+    },
+    {
+      "q": "¿Qué es el 'edge computing'?",
+      "o": [
+        "Una arquitectura que centraliza todo el procesamiento en un único servidor.",
+        "Una arquitectura que traslada el procesamiento de datos más cerca del origen de los datos.",
+        "Un sistema que solo funciona con dispositivos físicos en la nube."
+      ],
+      "a": 1,
+      "e": "El edge computing acerca el procesamiento de datos al lugar donde se generan, reduciendo la latencia y el ancho de banda."
+    },
+    {
+      "q": "¿En qué tipo de entornos es especialmente útil el edge computing?",
+      "o": [
+        "Entornos donde la latencia no es un problema.",
+        "Aplicaciones que requieren una respuesta rápida en tiempo real, como IoT.",
+        "Sistemas que envían todos los datos a un centro de datos remoto."
+      ],
+      "a": 1,
+      "e": "El edge computing es crucial en aplicaciones que demandan respuestas rápidas, como en el Internet de las Cosas (IoT) o vehículos autónomos."
+    },
+    {
+      "q": "Según el ejemplo del sector de la salud, ¿qué beneficio aporta el edge computing en la monitorización de pacientes?",
+      "o": [
+        "Aumentar la cantidad de datos enviados a la nube.",
+        "Reducir la latencia en el procesamiento de datos para una respuesta más rápida en emergencias.",
+        "Depender completamente de servidores remotos."
+      ],
+      "a": 1,
+      "e": "Al procesar datos localmente, el edge computing permite una respuesta más rápida ante eventos críticos en la monitorización de pacientes."
+    },
+    {
+      "q": "¿Cuál es la diferencia principal entre Fog computing y Mist computing?",
+      "o": [
+        "Fog computing se enfoca en IoT, Mist computing en redes de telecomunicaciones.",
+        "Mist computing se centra más en entornos de IoT para procesamiento en tiempo real.",
+        "No hay diferencia entre ambos."
+      ],
+      "a": 1,
+      "e": "Ambos se sitúan entre la nube y los dispositivos, pero Mist computing se enfoca específicamente en entornos IoT y procesamiento en tiempo real."
+    },
+    {
+      "q": "¿Qué es un servicio digitalizado?",
+      "o": [
+        "Un servicio que solo se puede obtener de forma presencial.",
+        "Un servicio adaptado para funcionar a través de plataformas digitales y accesibles por internet.",
+        "Un servicio que requiere el uso de tecnología obsoleta."
+      ],
+      "a": 1,
+      "e": "Un servicio digitalizado se ha adaptado para ser ofrecido y accedido a través de medios digitales e internet."
+    },
+    {
+      "q": "¿Cuál de los siguientes es un ejemplo de servicio digitalizado?",
+      "o": [
+        "Ir a una tienda física para pagar una factura.",
+        "Utilizar una plataforma de telemedicina para una consulta médica.",
+        "Recibir un folleto impreso en lugar de un correo electrónico."
+      ],
+      "a": 1,
+      "e": "La telemedicina es un claro ejemplo de servicio digitalizado, permitiendo la atención médica remota."
+    },
+    {
+      "q": "¿Qué son las aplicaciones IoT?",
+      "o": [
+        "Software para gestionar redes de computadoras antiguas.",
+        "Software diseñado para acceder y controlar dispositivos o sistemas conectados a la red.",
+        "Aplicaciones que solo funcionan sin conexión a internet."
+      ],
+      "a": 1,
+      "e": "Las aplicaciones IoT son programas que permiten interactuar y controlar dispositivos conectados a internet."
+    },
+    {
+      "q": "¿Cuál es una característica común de las aplicaciones IoT mencionadas en el contexto de gestión de estacionamientos?",
+      "o": [
+        "Permitir el pago exclusivo en efectivo.",
+        "Incluir funciones de navegación GPS.",
+        "Solo notificar sobre espacios ocupados."
+      ],
+      "a": 1,
+      "e": "Las aplicaciones de IoT para estacionamientos a menudo incluyen navegación GPS para guiar a los usuarios a espacios disponibles."
+    },
+    {
+      "q": "¿Qué permite la inteligencia artificial (IA)?",
+      "o": [
+        "Desarrollar sistemas que imitan la inteligencia humana para realizar tareas.",
+        "Crear sistemas que solo realizan cálculos matemáticos simples.",
+        "Desarrollar software que solo puede ser utilizado por expertos."
+      ],
+      "a": 0,
+      "e": "La IA se enfoca en crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana, como aprender o razonar."
+    },
+    {
+      "q": "¿Cuál de estas es una característica clave de la Inteligencia Artificial?",
+      "o": [
+        "Incapacidad de aprender de la experiencia.",
+        "Capacidad para aprender y adaptarse con el tiempo.",
+        "Dependencia total de la intervención humana para cada decisión."
+      ],
+      "a": 1,
+      "e": "Una característica fundamental de la IA es su capacidad para aprender de los datos y la experiencia, mejorando su desempeño."
+    },
+    {
+      "q": "¿Qué es Big Data?",
+      "o": [
+        "Conjuntos de datos pequeños y fáciles de procesar.",
+        "Conjuntos de datos extremadamente numerosos y complejos que requieren tecnologías especiales.",
+        "Datos que solo se generan en formato de texto."
+      ],
+      "a": 1,
+      "e": "Big Data se refiere a volúmenes masivos de datos, tan grandes y complejos que requieren herramientas y tecnologías avanzadas para su análisis."
+    },
+    {
+      "q": "¿Cuál de las siguientes es una característica de Big Data?",
+      "o": [
+        "Volumen, Velocidad, Variedad.",
+        "Solo Volumen.",
+        "Solo Variedad."
+      ],
+      "a": 0,
+      "e": "Las 'V' de Big Data, como Volumen, Velocidad y Variedad, son características fundamentales que definen su naturaleza."
+    },
+    {
+      "q": "¿Qué permite el análisis de Big Data a las organizaciones?",
+      "o": [
+        "Ignorar tendencias del mercado.",
+        "Obtener información valiosa y tomar decisiones informadas.",
+        "Reducir la cantidad de datos que generan."
+      ],
+      "a": 1,
+      "e": "El análisis de Big Data proporciona insights que ayudan a las organizaciones a tomar decisiones estratégicas y mejorar sus operaciones."
+    },
+    {
+      "q": "¿Qué ofrece la tecnología 5G en comparación con tecnologías anteriores como 4G LTE?",
+      "o": [
+        "Menores velocidades de descarga y mayor latencia.",
+        "Mayor velocidad de descarga y carga, y menor latencia.",
+        "Menor capacidad para conectar dispositivos simultáneamente."
+      ],
+      "a": 1,
+      "e": "El 5G se caracteriza por ofrecer velocidades significativamente más altas y una latencia mucho menor que el 4G."
+    },
+    {
+      "q": "¿Qué beneficio aporta la tecnología 5G a la conectividad masiva de dispositivos?",
+      "o": [
+        "Permite conectar menos dispositivos IoT.",
+        "Facilita la creación de redes inteligentes y la automatización de procesos.",
+        "Requiere más energía por dispositivo conectado."
+      ],
+      "a": 1,
+      "e": "El 5G habilita la conexión de un gran número de dispositivos IoT, impulsando la creación de entornos y procesos automatizados."
+    },
+    {
+      "q": "¿Cuál es una aplicación clave de la tecnología 5G en la industria?",
+      "o": [
+        "Aumentar la latencia en la comunicación entre máquinas.",
+        "Permitir la Industria 4.0 con mayor automatización y eficiencia.",
+        "Reducir la capacidad de red para procesos industriales."
+      ],
+      "a": 1,
+      "e": "La combinación de 5G con IA y Big Data está transformando la industria, permitiendo mayor automatización y eficiencia."
+    },
+    {
+      "q": "¿Qué es la robótica colaborativa (cobots)?",
+      "o": [
+        "Robots diseñados para trabajar aislados de los humanos en celdas de seguridad.",
+        "Robots diseñados para interactuar de forma segura y directa con humanos en un entorno de trabajo compartido.",
+        "Robots exclusivamente para tareas de ensamblaje pesado."
+      ],
+      "a": 1,
+      "e": "Los cobots están diseñados para colaborar de manera segura con los trabajadores humanos, a diferencia de los robots industriales tradicionales."
+    },
+    {
+      "q": "¿Cuál es una ventaja de los cobots sobre los robots industriales tradicionales?",
+      "o": [
+        "Son más rígidos y difíciles de programar.",
+        "Requieren jaulas de seguridad más grandes.",
+        "Son más flexibles, fáciles de programar y se adaptan a diferentes tareas."
+      ],
+      "a": 2,
+      "e": "Los cobots son diseñados para ser más adaptables, flexibles y sencillos de programar, facilitando su integración en diversos procesos."
+    },
+    {
+      "q": "¿En qué sector se pueden utilizar cobots para tareas como la distribución de medicamentos o el transporte de equipos médicos?",
+      "o": [
+        "Agricultura",
+        "Sector de la salud",
+        "Industria automotriz"
+      ],
+      "a": 1,
+      "e": "En el sector de la salud, los cobots pueden asistir en tareas logísticas y de soporte dentro de hospitales y centros médicos."
+    },
+    {
+      "q": "¿Qué es Blockchain (cadena de bloques)?",
+      "o": [
+        "Una base de datos centralizada y modificable.",
+        "Una tecnología de registro distribuido que mantiene un registro común e inmutable de transacciones.",
+        "Un sistema de pago que requiere un intermediario bancario."
+      ],
+      "a": 1,
+      "e": "Blockchain es una tecnología descentralizada que registra transacciones de forma segura, transparente e inmutable."
+    },
+    {
+      "q": "¿Cuál es una característica fundamental de Blockchain?",
+      "o": [
+        "Centralización de datos.",
+        "Inmutabilidad de los registros.",
+        "Facilidad para modificar transacciones pasadas."
+      ],
+      "a": 1,
+      "e": "Una vez que una transacción se registra en un bloque, esta se vuelve inmutable, lo que garantiza la integridad del historial."
+    },
+    {
+      "q": "¿Qué ventaja principal ofrece Blockchain al eliminar intermediarios?",
+      "o": [
+        "Aumentar los costos de transacción.",
+        "Reducir los costos y aumentar la eficiencia en las transacciones.",
+        "Centralizar el control de las transacciones."
+      ],
+      "a": 1,
+      "e": "Al eliminar la necesidad de intermediarios, Blockchain puede hacer que las transacciones sean más rápidas y menos costosas."
+    },
+    {
+      "q": "¿Qué es la ciberseguridad?",
+      "o": [
+        "La protección de sistemas informáticos, redes y datos contra ataques y accesos no autorizados.",
+        "Un programa antivirus que se instala una sola vez.",
+        "La creación de redes informáticas."
+      ],
+      "a": 0,
+      "e": "La ciberseguridad se enfoca en proteger los activos digitales de amenazas, asegurando la integridad, confidencialidad y disponibilidad de la información."
+    },
+    {
+      "q": "¿Cuál de las siguientes es una medida básica de ciberseguridad?",
+      "o": [
+        "Usar la misma contraseña para todas las cuentas.",
+        "Utilizar contraseñas seguras y únicas para cada cuenta.",
+        "No instalar actualizaciones de software."
+      ],
+      "a": 1,
+      "e": "Crear y usar contraseñas fuertes y únicas es una práctica fundamental para proteger las cuentas en línea."
+    },
+    {
+      "q": "¿Qué significa la 'Veracidad' en el contexto de Big Data?",
+      "o": [
+        "La velocidad a la que se generan los datos.",
+        "La calidad y fiabilidad de los datos.",
+        "La gran cantidad de datos generados."
+      ],
+      "a": 1,
+      "e": "La veracidad se refiere a asegurar que los datos sean precisos y confiables para poder extraer conclusiones válidas."
+    },
+    {
+      "q": "¿Cuál es una de las principales desventajas de la ciberseguridad mencionada?",
+      "o": [
+        "Mejora la accesibilidad y comodidad para los usuarios.",
+        "Puede ser costoso implementar medidas de seguridad efectivas.",
+        "Las amenazas cibernéticas son fáciles de predecir."
+      ],
+      "a": 1,
+      "e": "Implementar soluciones robustas de ciberseguridad a menudo implica una inversión económica considerable."
+    },
+    {
+      "q": "¿Qué son las Tecnologías Habilitadoras Digitales (THD)?",
+      "o": [
+        "Tecnologías que solo se aplican en el sector industrial.",
+        "Herramientas y soluciones tecnológicas que permiten a las organizaciones modernizarse y transformarse digitalmente.",
+        "Sistemas que solo sirven para el almacenamiento de datos."
+      ],
+      "a": 1,
+      "e": "Las THD son la base tecnológica que permite a las empresas adoptar modelos de negocio digitales y mejorar sus operaciones."
+    },
+    {
+      "q": "¿Cuál de estas es una tecnología habilitadora digital?",
+      "o": [
+        "Máquinas de escribir antiguas.",
+        "Computación en la Nube.",
+        "Disquetes."
+      ],
+      "a": 1,
+      "e": "La computación en la nube es una THD fundamental que ofrece flexibilidad, escalabilidad y acceso a recursos informáticos."
+    },
+    {
+      "q": "¿Cómo ayudan las tecnologías habilitadoras a la productividad y eficiencia?",
+      "o": [
+        "Automatizando tareas repetitivas y mejorando la gestión de la información.",
+        "Aumentando la necesidad de intervención manual en todos los procesos.",
+        "Reduciendo la capacidad de colaboración entre equipos."
+      ],
+      "a": 0,
+      "e": "La automatización y una mejor gestión de la información son beneficios clave que las THD aportan a la eficiencia operativa."
+    },
+    {
+      "q": "¿Qué diferencia a la Realidad Aumentada (AR) de la Realidad Virtual (VR)?",
+      "o": [
+        "AR crea entornos completamente digitales, VR superpone elementos digitales al mundo real.",
+        "VR crea entornos completamente digitales e inmersivos, AR combina el mundo físico con elementos digitales superpuestos.",
+        "No hay diferencia, son lo mismo."
+      ],
+      "a": 1,
+      "e": "La VR sumerge al usuario en un entorno virtual, mientras que la AR añade elementos digitales al mundo real visible."
+    },
+    {
+      "q": "¿Qué es la analítica de datos?",
+      "o": [
+        "El proceso de recopilar datos sin analizarlos.",
+        "El proceso de examinar datos para obtener información útil y tomar decisiones informadas.",
+        "La creación de bases de datos sin propósito."
+      ],
+      "a": 1,
+      "e": "La analítica de datos utiliza técnicas para extraer conocimiento y valor de los datos, guiando la toma de decisiones."
+    },
+    {
+      "q": "¿Cuál es un área de aplicación de la Inteligencia Artificial (IA)?",
+      "o": [
+        "Automatización de procesos.",
+        "Diagnóstico médico.",
+        "Vehículos autónomos.",
+        "Todas las anteriores."
+      ],
+      "a": 3,
+      "e": "La IA tiene amplias aplicaciones, incluyendo la automatización, el apoyo en diagnósticos médicos y el desarrollo de vehículos autónomos."
+    }
+  ]
+}

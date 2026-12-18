@@ -7,7 +7,7 @@ layout: default
   <section class="view active stack">
     <div class="sec-head">
       <a class="btn btn-outline btn-sm" href="{{ '/quizzes/' | relative_url }}">← Volver a los cuestionarios</a>
-      <span class="badge {% if page.quiz_id contains 'sost' %}badge-sust{% else %}badge-digi{% endif %}">Cuestionario individual · 15 preguntas</span>
+      <span class="badge {% if page.quiz_id contains 'sost' %}badge-sust{% else %}badge-digi{% endif %}">Cuestionario individual · {{ page.quiz_questions | default: 15 }} preguntas</span>
       <h1>{{ page.quiz_title }}</h1>
       <p>Responde una pregunta cada vez, consulta la explicación y revisa tus errores al terminar.</p>
     </div>
