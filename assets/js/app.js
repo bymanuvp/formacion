@@ -1,12 +1,9 @@
 const STORE_KEY = 'fp_sd_quiz_progress_v3';
     const READ_KEY = 'fp_sd_read_topics_v3';
     const THEME_KEY = 'fp_sd_theme_v3';
-    const EXERCISE_KEY = 'fp_sd_exercises_v1';
-
     var currentTopicId = 'sost1';
     var currentFontSize = 16;
     var currentSumFilter = 'all';
-    var currentExerciseId = null;
     var qState = { id: null, idx: 0, score: 0, wrongs: [] };
 
     function getProgress() {
@@ -21,21 +18,12 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
     function setReadTopics(obj) {
       try { localStorage.setItem(READ_KEY, JSON.stringify(obj)); } catch (e) {}
     }
-    function getExerciseProgress() {
-      try { return JSON.parse(localStorage.getItem(EXERCISE_KEY) || '{}'); } catch (e) { return {}; }
-    }
-    function setExerciseProgress(obj) {
-      try { localStorage.setItem(EXERCISE_KEY, JSON.stringify(obj)); } catch (e) {}
-    }
-
     function resetAllProgress() {
       try {
         localStorage.removeItem(STORE_KEY);
         localStorage.removeItem(READ_KEY);
-        localStorage.removeItem(EXERCISE_KEY);
       } catch (e) {}
       refreshProgressUI();
-      renderExercisePicker();
       updateReaderReadButton();
     }
 
@@ -69,7 +57,6 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
         esquemas: '/esquemas/',
         flashcards: '/flashcards/',
         chuleta: '/chuleta/',
-        ejercicios: '/ejercicios/',
         quizzes: '/quizzes/'
       };
       if (routes[viewId]) window.location.href = window.SITE_BASEURL + routes[viewId];
@@ -93,113 +80,6 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       if (QUIZZES[quizId]) {
         window.location.href = window.SITE_BASEURL + '/quizzes/' + encodeURIComponent(quizId) + '/';
       }
-    }
-
-    const EXERCISES = {
-      sost1: {
-        title: 'Diagnóstico de sostenibilidad y ASG',
-        module: 'Sostenibilidad · Lección 1',
-        prompt: 'Elige una empresa u organización que conozcas. Identifica un impacto ambiental, uno social y uno de gobernanza. Propón un indicador medible para cada impacto y relaciona una de tus propuestas con un ODS. Explica brevemente cómo la organización puede evaluar tanto su impacto en el entorno como los riesgos que la sostenibilidad supone para ella.'
-      },
-      sost2: {
-        title: 'Plan de economía circular',
-        module: 'Sostenibilidad · Lección 2',
-        prompt: 'Elige un producto de uso cotidiano y plantea cómo rediseñarlo para alargar su vida útil. Aplica al menos tres de las 7R, describe una etapa del ciclo de vida que quieras mejorar y propone un indicador para comprobar si tu plan reduce el impacto ambiental.'
-      },
-      dig1: {
-        title: 'Digitalización de un proceso productivo',
-        module: 'Digitalización · Lección 1',
-        prompt: 'Imagina un pequeño taller que registra la producción en papel y sufre paradas inesperadas. Describe cómo conectarías los sistemas IT y OT, qué datos recogerías de las máquinas y cómo convertirías esos datos en información útil para prevenir una parada. Incluye una precaución básica de seguridad.'
-      },
-      dig2: {
-        title: 'Diseño de una solución digital segura',
-        module: 'Digitalización · Lección 2',
-        prompt: 'Diseña una solución para monitorizar en tiempo real una instalación con sensores. Elige dónde procesar los datos (Cloud, Fog, Edge o Mist) y justifica tu decisión según latencia y capacidad. Indica qué servicio cloud usarías si hace falta y dos medidas de ciberseguridad, aplicando el principio Zero Trust.'
-      }
-    };
-
-    function openExercise(exerciseId) {
-      if (!EXERCISES[exerciseId]) return;
-      window.location.href = window.SITE_BASEURL + '/ejercicios/?exercise=' + encodeURIComponent(exerciseId);
-    }
-
-    function renderExercisePicker() {
-      var picker = document.getElementById('exercise-picker');
-      if (!picker) return;
-      var progress = getExerciseProgress();
-      var selectedId = new URLSearchParams(window.location.search).get('exercise');
-      var subject = EXERCISES[selectedId] ? (selectedId.indexOf('sost') === 0 ? 'sost' : 'dig') : null;
-      var exerciseIds = Object.keys(EXERCISES).filter(function (id) {
-        return !subject || id.indexOf(subject) === 0;
-      });
-      picker.innerHTML = exerciseIds.map(function (id) {
-        var exercise = EXERCISES[id];
-        var isDone = !!(progress[id] && progress[id].done);
-        return '<button class="quiz-selector" onclick="openExercise(\'' + id + '\')">' +
-          '<span class="badge ' + (id.indexOf('sost') === 0 ? 'badge-sust' : 'badge-digi') + '">' + exercise.module + '</span>' +
-          '<div style="font-weight:800;font-size:0.88rem;margin-top:0.45rem;">' + exercise.title + '</div>' +
-          '<div style="font-size:0.74rem;color:var(--text-soft);margin-top:0.2rem;">' + (isDone ? '✓ Completado' : 'Pendiente') + '</div>' +
-        '</button>';
-      }).join('');
-    }
-
-    function renderExercise(exerciseId) {
-      var exercise = EXERCISES[exerciseId];
-      var box = document.getElementById('exercise-box');
-      if (!exercise || !box) return;
-      currentExerciseId = exerciseId;
-      var progress = getExerciseProgress();
-      var saved = progress[exerciseId] || { answer: '', done: false };
-      box.innerHTML = '<div class="between"><div><span class="badge ' +
-        (exerciseId.indexOf('sost') === 0 ? 'badge-sust' : 'badge-digi') + '">' + exercise.module +
-        '</span><h3 style="margin-top:0.55rem;">' + exercise.title + '</h3></div>' +
-        '<span class="badge ' + (saved.done ? 'badge-sust' : 'badge-amber') + '">' +
-        (saved.done ? 'Completado' : 'Pendiente') + '</span></div>' +
-        '<p style="color:var(--text-muted);">' + exercise.prompt + '</p>' +
-        '<label for="exercise-answer" style="font-weight:700;">Tu respuesta</label>' +
-        '<textarea id="exercise-answer" class="exercise-answer" placeholder="Escribe aquí tus ideas..."></textarea>' +
-        '<div class="between"><span id="exercise-save-status" style="font-size:0.78rem;color:var(--text-soft);">Se guarda automáticamente</span>' +
-        '<button id="exercise-done-btn" class="btn ' + (exerciseId.indexOf('sost') === 0 ? 'btn-sust' : 'btn-digi') +
-        '" onclick="toggleExerciseDone(\'' + exerciseId + '\')">' +
-        (saved.done ? 'Marcar como pendiente' : 'Marcar como completado') + '</button></div>';
-      var answer = document.getElementById('exercise-answer');
-      answer.value = saved.answer || '';
-      answer.addEventListener('input', function () {
-        saveExerciseAnswer(exerciseId, answer.value);
-      });
-      updateExerciseCompletionButton();
-    }
-
-    function saveExerciseAnswer(exerciseId, answer) {
-      var progress = getExerciseProgress();
-      var entry = progress[exerciseId] || { answer: '', done: false };
-      entry.answer = answer;
-      progress[exerciseId] = entry;
-      setExerciseProgress(progress);
-      var status = document.getElementById('exercise-save-status');
-      if (status) status.textContent = 'Respuesta guardada en este dispositivo';
-      updateExerciseCompletionButton();
-    }
-
-    function updateExerciseCompletionButton() {
-      var answer = document.getElementById('exercise-answer');
-      var button = document.getElementById('exercise-done-btn');
-      if (!answer || !button) return;
-      var progress = getExerciseProgress();
-      var isDone = !!(progress[currentExerciseId] && progress[currentExerciseId].done);
-      button.disabled = !isDone && !answer.value.trim();
-    }
-
-    function toggleExerciseDone(exerciseId) {
-      var progress = getExerciseProgress();
-      var entry = progress[exerciseId] || { answer: '', done: false };
-      if (!entry.answer.trim() && !entry.done) return;
-      entry.done = !entry.done;
-      progress[exerciseId] = entry;
-      setExerciseProgress(progress);
-      renderExercise(exerciseId);
-      renderExercisePicker();
-      refreshProgressUI();
     }
 
     /* ==================== FULL TOPICS DATA ==================== */
@@ -809,10 +689,9 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
     function refreshProgressUI() {
       var prog = getProgress();
       var reads = getReadTopics();
-      var exercises = getExerciseProgress();
       var ids = ['sost1', 'sost2', 'dig1', 'dig2', 'sost1-extra', 'sost2-extra', 'dig1-extra', 'dig2-extra'];
       var coreIds = ['sost1', 'sost2', 'dig1', 'dig2'];
-      var done = 0, readCount = 0, exerciseCount = 0, totalPct = 0;
+      var done = 0, readCount = 0, totalPct = 0;
       ids.forEach(function (id) {
         var el = document.getElementById('qscore-' + id);
         if (typeof prog[id] === 'number') {
@@ -823,25 +702,22 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       });
       coreIds.forEach(function (id) {
         if (reads[id]) readCount++;
-        if (exercises[id] && exercises[id].done) exerciseCount++;
         if (typeof prog[id] === 'number') {
           done++;
           totalPct += prog[id];
         }
       });
-      var globalPct = Math.round(((done + readCount + exerciseCount) / (coreIds.length * 3)) * 100);
+      var globalPct = Math.round(((done + readCount) / (coreIds.length * 2)) * 100);
       var bar = document.getElementById('dash-bar');
       var pctEl = document.getElementById('dash-pct');
       var readEl = document.getElementById('dash-read');
       var doneEl = document.getElementById('dash-done');
       var avgEl = document.getElementById('dash-avg');
-      var exerciseEl = document.getElementById('dash-exercises');
       if (bar) bar.style.width = globalPct + '%';
       if (pctEl) pctEl.textContent = globalPct + '%';
       if (readEl) readEl.textContent = readCount + '/4';
       if (doneEl) doneEl.textContent = done + '/4';
       if (avgEl) avgEl.textContent = done ? Math.round(totalPct / done) + '%' : '--';
-      if (exerciseEl) exerciseEl.textContent = exerciseCount + '/4';
     }
 
     /* ==================== INIT ==================== */
@@ -860,11 +736,6 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       }
       if (document.getElementById('flashcards-grid')) renderFlashcards('all');
       if (document.getElementById('chuleta-list')) renderChuleta();
-      if (document.getElementById('exercise-picker')) {
-        renderExercisePicker();
-        var exerciseId = new URLSearchParams(window.location.search).get('exercise');
-        if (exerciseId && EXERCISES[exerciseId]) renderExercise(exerciseId);
-      }
       var quizId = document.body.getAttribute('data-quiz-id');
       if (quizId && QUIZZES[quizId]) startQuiz(quizId);
       else if (quizId && ADDITIONAL_QUIZZES[quizId]) loadAdditionalQuiz(quizId);

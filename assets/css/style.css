@@ -603,12 +603,7 @@
     .feedback-err { background: var(--danger-soft); border-color: var(--danger-border); }
     .review-item { border: 1px solid var(--border); border-radius: 12px; padding: 0.95rem 1.1rem; background: var(--surface-alt); font-size: 0.86rem; display: flex; flex-direction: column; gap: 0.35rem; }
 
-    /* ==================== MODULES & EXERCISES ==================== */
+    /* ==================== MODULES ==================== */
     .module-topic { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-alt); }
-    .exercise-answer {
-      width: 100%; min-height: 180px; resize: vertical; padding: 0.85rem 1rem; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font: inherit;
-    }
-    .exercise-answer:focus { outline: 2px solid var(--digi); outline-offset: 2px; }
 
     footer { border-top: 1px solid var(--border); padding: 1.15rem 1rem; text-align: center; font-size: 0.76rem; color: var(--text-soft); background: var(--surface); }
