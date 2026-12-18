@@ -1,0 +1,39 @@
+<section class="view active stack landing-page">
+  <div class="landing-heading">
+    <span class="landing-kicker">PLAN DE ESTUDIO · FORMACIÓN PROFESIONAL</span>
+    <h1>¿Qué quieres estudiar?</h1>
+    <p>Elige un itinerario para acceder a sus lecciones, ejercicios y cuestionarios sin mezclar contenidos.</p>
+  </div>
+
+  <div class="grid grid-2 subject-grid">
+    <a class="subject-choice subject-choice-sust" href="{{ '/sostenibilidad/' | relative_url }}">
+      <span class="subject-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M37 9C24 9 13 14 12 26c-.6 7 4 12 11 11 12-1 16-12 14-28Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M9 39c6-10 13-16 24-22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M22 30c-1-4-1-7 0-10m1 10c4 0 7 1 9 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="subject-label">ITINERARIO 01</span>
+      <h2>Sostenibilidad</h2>
+      <p>Desarrollo sostenible, criterios ASG, economía circular, huellas y gestión ambiental.</p>
+      <span class="subject-link">Entrar en el itinerario <span aria-hidden="true">→</span></span>
+    </a>
+
+    <a class="subject-choice subject-choice-digi" href="{{ '/digitalizacion/' | relative_url }}">
+      <span class="subject-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="9" width="32" height="23" rx="3.5" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M17 39h14m-7-7v7M15 20h5l3-5 4 11 3-6h4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="subject-label">ITINERARIO 02</span>
+      <h2>Digitalización</h2>
+      <p>Industria 4.0, datos, tecnologías digitales, inteligencia artificial y ciberseguridad.</p>
+      <span class="subject-link">Entrar en el itinerario <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+
+  <p class="landing-note">Tu progreso de estudio se guarda en este dispositivo.</p>
+  <button class="landing-reset" onclick="resetAllProgress()">Borrar progreso guardado</button>
+</section>

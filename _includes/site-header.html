@@ -3,18 +3,14 @@
     <a class="brand" href="{{ '/' | relative_url }}">
       <span class="brand-logo">SD</span>
       <span>
-        <span class="brand-title">Plan de Estudio · S&amp;D</span>
-        <span class="brand-sub">Sostenibilidad &amp; Digitalización · FP</span>
+        <span class="brand-title">Plan de Estudio</span>
+        <span class="brand-sub">Formación Profesional</span>
       </span>
     </a>
     <nav class="nav-desktop" aria-label="Navegación principal">
       <a class="nav-btn {% if page.nav_key == 'dashboard' %}active{% endif %}" href="{{ '/' | relative_url }}">Inicio</a>
-      <a class="nav-btn {% if page.nav_key == 'modulos' %}active{% endif %}" href="{{ '/modulos/' | relative_url }}">Módulos</a>
-      <a class="nav-btn {% if page.nav_key == 'resumenes' %}active{% endif %}" href="{{ '/resumenes/' | relative_url }}">Resúmenes</a>
-      <a class="nav-btn {% if page.nav_key == 'esquemas' %}active{% endif %}" href="{{ '/esquemas/' | relative_url }}">Esquemas SVG</a>
-      <a class="nav-btn {% if page.nav_key == 'flashcards' %}active{% endif %}" href="{{ '/flashcards/' | relative_url }}">Flashcards</a>
-      <a class="nav-btn {% if page.nav_key == 'chuleta' %}active{% endif %}" href="{{ '/chuleta/' | relative_url }}">Chuleta</a>
-      <a class="nav-btn {% if page.nav_key == 'quizzes' %}active{% endif %}" href="{{ '/quizzes/' | relative_url }}">Quizzes (60)</a>
+      <a class="nav-btn {% if page.nav_key == 'sostenibilidad' %}active{% endif %}" href="{{ '/sostenibilidad/' | relative_url }}">Sostenibilidad</a>
+      <a class="nav-btn {% if page.nav_key == 'digitalizacion' %}active{% endif %}" href="{{ '/digitalizacion/' | relative_url }}">Digitalización</a>
     </nav>
     <div class="row">
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro">
@@ -29,12 +25,8 @@
   <nav id="mobile-menu" class="mobile-menu" aria-label="Navegación móvil">
     <div class="mobile-grid">
       <a class="btn btn-outline btn-sm" href="{{ '/' | relative_url }}">Inicio</a>
-      <a class="btn btn-sust btn-sm" href="{{ '/modulos/' | relative_url }}">Módulos</a>
-      <a class="btn btn-sust-soft btn-sm" href="{{ '/resumenes/' | relative_url }}">Resúmenes</a>
-      <a class="btn btn-digi-soft btn-sm" href="{{ '/esquemas/' | relative_url }}">Esquemas SVG</a>
-      <a class="btn btn-outline btn-sm" href="{{ '/flashcards/' | relative_url }}">Flashcards</a>
-      <a class="btn btn-outline btn-sm" href="{{ '/chuleta/' | relative_url }}">Chuleta</a>
-      <a class="btn btn-primary btn-sm" style="grid-column:span 2;" href="{{ '/quizzes/' | relative_url }}">Quizzes (60)</a>
+      <a class="btn btn-outline btn-sm" href="{{ '/sostenibilidad/' | relative_url }}">Sostenibilidad</a>
+      <a class="btn btn-outline btn-sm" href="{{ '/digitalizacion/' | relative_url }}">Digitalización</a>
     </div>
   </nav>
 </header>

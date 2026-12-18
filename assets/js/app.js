@@ -127,7 +127,12 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
       var picker = document.getElementById('exercise-picker');
       if (!picker) return;
       var progress = getExerciseProgress();
-      picker.innerHTML = Object.keys(EXERCISES).map(function (id) {
+      var selectedId = new URLSearchParams(window.location.search).get('exercise');
+      var subject = EXERCISES[selectedId] ? (selectedId.indexOf('sost') === 0 ? 'sost' : 'dig') : null;
+      var exerciseIds = Object.keys(EXERCISES).filter(function (id) {
+        return !subject || id.indexOf(subject) === 0;
+      });
+      picker.innerHTML = exerciseIds.map(function (id) {
         var exercise = EXERCISES[id];
         var isDone = !!(progress[id] && progress[id].done);
         return '<button class="quiz-selector" onclick="openExercise(\'' + id + '\')">' +
@@ -845,8 +850,13 @@ const STORE_KEY = 'fp_sd_quiz_progress_v3';
         if (localStorage.getItem(THEME_KEY) === 'dark') applyTheme('dark');
       } catch (e) {}
       if (document.getElementById('reader-content')) {
-        var topicId = new URLSearchParams(window.location.search).get('topic') || 'sost1';
-        renderFullTopic(FULL_TOPICS[topicId] ? topicId : 'sost1');
+        var requestedTopicId = new URLSearchParams(window.location.search).get('topic') || 'sost1';
+        var topicId = FULL_TOPICS[requestedTopicId] ? requestedTopicId : 'sost1';
+        var topicGroup = topicId.indexOf('dig') === 0 ? 'dig' : 'sost';
+        document.querySelectorAll('.reader-tab').forEach(function (tab) {
+          tab.hidden = tab.id.indexOf('rtab-' + topicGroup) !== 0;
+        });
+        renderFullTopic(topicId);
       }
       if (document.getElementById('flashcards-grid')) renderFlashcards('all');
       if (document.getElementById('chuleta-list')) renderChuleta();
